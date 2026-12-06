@@ -18,10 +18,10 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `schema`
+-- Database: `mydiary`
 --
-CREATE DATABASE IF NOT EXISTS `schema` DEFAULT CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci;
-USE `schema`;
+CREATE DATABASE IF NOT EXISTS `mydiary` DEFAULT CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci;
+USE `mydiary`;
 
 -- --------------------------------------------------------
 

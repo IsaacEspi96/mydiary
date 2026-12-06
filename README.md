@@ -40,7 +40,7 @@ Si importas la base de datos `sql/MyDiary.sql`, la cual contiene datos de ejempl
 
 ## Configuración
 
-1. Instalar un entorno de desarrollo local compatible con PHP que incluya Apache, como Laragon o XAMPP.
+1. Instalar un entorno de desarrollo local compatible con PHP 8 que incluya Apache y MySQL 8 o superior, como Laragon o XAMPP.
 2. Importar `sql/schema.sql` a cualquier gestor de base de datos, como phpMyAdmin. También puedes importar `sql/MyDiary.sql`, el cual viene con datos de ejemplo incluidos.
 3. Obtener los datos necesarios para usar cada API pública de terceros: token de TMDB, clientId y clientSecret de IGDB y un correo electrónico personal para OpenLibrary.
 4. Asegurarse de tener Composer instalado. Desde la carpeta del entorno local, ejecutar `composer require vlucas/phpdotenv` para instalar la dependencia necesaria.
