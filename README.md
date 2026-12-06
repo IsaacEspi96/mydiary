@@ -41,16 +41,17 @@ Si importas la base de datos `sql/MyDiary.sql`, la cual contiene datos de ejempl
 ## Configuración
 
 1. Instalar un entorno de desarrollo local compatible con PHP 8 que incluya Apache y MySQL 8 o superior, como Laragon o XAMPP.
-2. Importar `sql/schema.sql` a cualquier gestor de base de datos, como phpMyAdmin. También puedes importar `sql/MyDiary.sql`, el cual viene con datos de ejemplo incluidos.
+2. Importar `sql/schema.sql` desde cualquier gestor de base de datos, como phpMyAdmin. También puedes importar `sql/MyDiary.sql`, el cual viene con datos de ejemplo incluidos.
 3. Obtener los datos necesarios para usar cada API pública de terceros: token de TMDB, clientId y clientSecret de IGDB y un correo electrónico personal para OpenLibrary.
 4. Asegurarse de tener Composer instalado. Desde la carpeta del entorno local, ejecutar `composer require vlucas/phpdotenv` para instalar la dependencia necesaria.
-5. Crear un archivo `MyDiary.env` al mismo nivel que `composer.json`, en la carpeta del entorno local, y rellenarlo con los datos sensibles (abajo hay una plantilla)
-6. Acceder a MyDiary desde el entorno local.
+5. Crear un archivo `MyDiary.env` fuera de la carpeta pública, una carpeta por encima de la raíz del servidor web y al mismo nivel que la carpeta `vendor`, y rellenarlo con los datos de la base de datos (abajo hay una plantilla).
+6. Copiar el proyecto en la carpeta pública del entorno local, como `www` en Laragon.
+7. Acceder a MyDiary desde el entorno local.
 
 ## Tecnologías utilizadas
 
-- PHP 8.3.30
-- MySQL
+- PHP 8.3
+- MySQL 8
 - PDO
 - HTML5
 - CSS3
@@ -67,9 +68,9 @@ Si importas la base de datos `sql/MyDiary.sql`, la cual contiene datos de ejempl
 ## Plantilla para MyDiary.env
 
 ```env
-bDatosServer=""
+bDatosServer="localhost"
 bDatos="mydiary"
-bDatosUser=""
+bDatosUser="root"
 bDatosPass=""
 
 tokenTMDB=""
@@ -77,6 +78,15 @@ clientIdIGDB=""
 clientSecretIGDB=""
 emailOpenLibrary=""
 ```
+
+| Variable | Valor | Qué es |
+|---|---|---|
+| `bDatosServer` | `localhost` | Dónde está MySQL. Es el valor por defecto en Laragon y XAMPP |
+| `bDatos` | `mydiary` | Nombre de la base de datos creada al importar `sql/mydiary.sql` o `sql/schema.sql` |
+| `bDatosUser` | `root` | Usuario por defecto en Laragon y XAMPP |
+| `bDatosPass` | vacío | Contraseña por defecto en Laragon y XAMPP. Si has puesto una, escríbela aquí |
+
+> Estos valores son los de un entorno local con Laragon o XAMPP. En un servidor real, usa un usuario propio con contraseña y permisos únicamente sobre la base de datos del proyecto.
 
 ## Datos
 
