@@ -83,4 +83,5 @@ emailOpenLibrary=""
 Autor: Isaac Espinosa Acevedo.  
 Correo electrónico: isaacespi96@gmail.com  
 
-Este proyecto es de uso personal y educativo. Todos los derechos reservados.  
+Este proyecto es de uso personal y educativo. Totalmente realizado a mano, sin código proporcionado por ninguna inteligencia artificial, solo como herramienta.
+Todos los derechos reservados.
