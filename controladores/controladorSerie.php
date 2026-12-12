@@ -288,4 +288,10 @@ switch ($_POST['orden']) {
         $usuarioxSerie->idUsuario = $_SESSION['idUsuario'];
         echo json_encode($usuarioxSerie->eliminar());
         break;
+
+    default:
+        echo json_encode([
+            'error' => 'Orden no válida.'
+        ]);
+        break;
 } // Fin de switch

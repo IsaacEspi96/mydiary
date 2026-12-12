@@ -11,6 +11,11 @@ class ApiSerie
         $this->token = $_ENV['tokenTMDB'];
     } // Fin __construct()
 
+    private function idValido($valor, $minimo = 0)
+    {
+        return ctype_digit((string) $valor) && (int) $valor >= $minimo;
+    } // Fin idValido()
+
     private function peticion($url)
     {
 
@@ -68,6 +73,12 @@ class ApiSerie
 
     public function detalles($idApi)
     {
+
+        if (!$this->idValido($idApi, 1)) {
+            return [
+                'error' => 'El identificador de la serie no es válido.'
+            ];
+        }
 
         $url = 'https://api.themoviedb.org/3/tv/' . $idApi . '?append_to_response=aggregate_credits,watch/providers';
 
@@ -283,6 +294,12 @@ class ApiSerie
     public function temporada($idSerie, $numeroTemporada)
     {
 
+        if (!$this->idValido($idSerie, 1) || !$this->idValido($numeroTemporada)) {
+            return [
+                'error' => 'La serie o la temporada indicadas no son válidas.'
+            ];
+        }
+
         $url = 'https://api.themoviedb.org/3/tv/' . $idSerie . '/season/' . $numeroTemporada . '?append_to_response=aggregate_credits';
 
         $datos = $this->peticion($url);
@@ -437,6 +454,12 @@ class ApiSerie
 
     public function episodio($idSerie, $numeroTemporada, $numeroEpisodio)
     {
+
+        if (!$this->idValido($idSerie, 1) || !$this->idValido($numeroTemporada) || !$this->idValido($numeroEpisodio)) {
+            return [
+                'error' => 'La serie, la temporada o el episodio indicados no son válidos.'
+            ];
+        }
 
         $url =
             'https://api.themoviedb.org/3/tv/'

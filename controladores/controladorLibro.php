@@ -68,14 +68,33 @@ switch ($_POST['orden']) {
         $libro = new Libro();
         $api = new ApiLibro();
 
-        $libro->idLibro = $_POST['idLibro'];
+        $libro->idLibro = $_POST['idLibro'] ?? 0;
 
-        $url = $_POST['posterLibro'] ?? '';
+        // Usamos la portada guardada en la Base de Datos, no la que llegue desde el navegador
+        $datosLibro = $libro->comprobar();
 
-        /*
-        * Descargamos la portada desde Open Library.
-        */
-        $posterLocal = $api->descargarPortada($url);
+        if (isset($datosLibro['error'])) {
+            echo json_encode($datosLibro);
+            break;
+        }
+
+        if (empty($datosLibro)) {
+            echo json_encode([
+                'error' => 'No se encontró el libro.'
+            ]);
+            break;
+        }
+
+        $poster = $datosLibro[0]['posterLibro'] ?? '';
+
+        // Si la portada ya está descargada, no hay nada más que hacer
+        if (strpos($poster, 'images/libros/') === 0) {
+            echo json_encode($poster);
+            break;
+        }
+
+        // Descargamos la portada desde Open Library.
+        $posterLocal = $api->descargarPortada($poster);
 
         if (empty($posterLocal)) {
             echo json_encode([
@@ -314,5 +333,11 @@ switch ($_POST['orden']) {
 
         echo json_encode($usuarioxLibro->eliminar());
 
+        break;
+
+    default:
+        echo json_encode([
+            'error' => 'Orden no válida.'
+        ]);
         break;
 } // Fin de switch

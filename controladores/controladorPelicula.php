@@ -245,4 +245,9 @@ switch ($_POST['orden']) {
         echo json_encode($usuarioxPelicula->eliminar());
         break;
 
+    default:
+        echo json_encode([
+            'error' => 'Orden no válida.'
+        ]);
+        break;
 } // Fin de switch

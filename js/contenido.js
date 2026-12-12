@@ -1440,21 +1440,23 @@ $(document).ready(function(){
                 let modalPendiente = document.getElementById('modalPendiente');
                 bootstrap.Modal.getInstance(modalPendiente).hide();
 
-                $.ajax({
-                    method: "POST",
-                    url: config.controlador,
-                    dataType: "json",
-                    data: {
-                        orden: 'descargarPoster',
-                        [config.idContenido]: respuesta[config.idContenido],
-                        [config.poster]: contenidoSeleccionado[config.poster]
-                    }
-                }).done(function(respuesta){
-                    if(respuesta.error){
-                        mostrarError(respuesta.error);
-                        console.log(respuesta.error_tecnico);
-                    }
-                });
+                if(config.nombreContenido == 'Libro'){
+                    $.ajax({
+                        method: "POST",
+                        url: config.controlador,
+                        dataType: "json",
+                        data: {
+                            orden: 'descargarPoster',
+                            [config.idContenido]: respuesta[config.idContenido],
+                            [config.poster]: contenidoSeleccionado[config.poster]
+                        }
+                    }).done(function(respuesta){
+                        if(respuesta.error){
+                            mostrarError(respuesta.error);
+                            console.log(respuesta.error_tecnico);
+                        }
+                    });
+                } // Fin if
 
             } // Fin else
         }).fail(function(jqXHR, textStatus, errorThrown) {

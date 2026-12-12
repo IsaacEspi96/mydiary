@@ -99,4 +99,10 @@ switch ($_POST['orden']) {
             'libros' => $usuarioxLibro->listarTodo()
         ]);
         break;
+
+    default:
+        echo json_encode([
+            'error' => 'Orden no válida.'
+        ]);
+        break;
 } // Fin de switch

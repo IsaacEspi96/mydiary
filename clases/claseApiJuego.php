@@ -179,7 +179,9 @@ class ApiJuego
     public function buscar($nombre)
     {
 
-        $nombre = addslashes($nombre);
+        // Escapamos las barras y las comillas para que no se salgan de la cadena de la consulta
+        $nombre = mb_substr($nombre, 0, 100);
+        $nombre = str_replace(['\\', '"'], ['\\\\', '\\"'], $nombre);
 
         $consulta = '
             fields id,name,first_release_date,cover.image_id;
@@ -194,6 +196,15 @@ class ApiJuego
 
     public function detalles($idApi)
     {
+
+        // El id de IGDB tiene que ser un número entero positivo
+        if (!ctype_digit((string) $idApi) || (int) $idApi < 1) {
+            return [
+                'error' => 'El identificador del videojuego no es válido.'
+            ];
+        }
+
+        $idApi = (int) $idApi;
 
         $consulta = '
             fields

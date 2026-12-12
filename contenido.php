@@ -5,6 +5,8 @@ if (!isset($_SESSION['idUsuario'])) {
     header("Location: index.php");
     exit;
 }
+require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/comprobarSesion.php';
+$tokenCSRF = generarTokenCSRF();
 ?>
 
 <!DOCTYPE html>
@@ -13,6 +15,7 @@ if (!isset($_SESSION['idUsuario'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="<?php echo $tokenCSRF; ?>">
     <title>MyDiary</title>
 
     <!-- Bootstrap -->
@@ -25,6 +28,7 @@ if (!isset($_SESSION['idUsuario'])) {
 
     <!-- js Útiles-->
     <script src="js/jquery-4.0.0.min.js"></script>
+    <script src="js/csrf.js"></script>
     <script src="js/configContenido.js"></script>
     <script src="js/funciones.js"></script>
     <!-- js Principal -->

@@ -71,10 +71,16 @@ class ApiLibro
     public function detalles($idApi)
     {
 
+        // El id de Open Library es del tipo OL123W, con o sin el prefijo /works/
+        if (!preg_match('#^(/works/)?OL\d+W$#', $idApi)) {
+            return [
+                'error' => 'El identificador del libro no es válido.'
+            ];
+        }
+
         if (strpos($idApi, '/works/') !== 0) {
             $idApi = '/works/' . $idApi;
         }
-
 
         /// Obtenemos la work
         $urlWork = 'https://openlibrary.org' . $idApi . '.json';
@@ -532,6 +538,13 @@ class ApiLibro
             return '';
         }
 
+        // Solo aceptamos portadas de Open Library, y nos quedamos solo con su id
+        if (!preg_match('#^https://covers\.openlibrary\.org/b/id/(\d+)-[SML]\.jpg$#i', $url, $coincidencias)) {
+            return '';
+        }
+
+        $idPortada = $coincidencias[1];
+
         $carpeta = $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/images/libros/';
 
         // Creamos la carpeta si no existe.
@@ -541,13 +554,6 @@ class ApiLibro
                 return '';
             }
         }
-
-        // Extraemos el id de la portada de Open Library
-        if (!preg_match('/\/id\/(\d+)-[SML]\.jpg/i', $url, $coincidencias)) {
-            return '';
-        }
-
-        $idPortada = $coincidencias[1];
 
         // Nombre y ruta física del archivo.
         $nombreArchivo = $idPortada . '.jpg';
@@ -562,13 +568,21 @@ class ApiLibro
             return $rutaBD;
         }
 
+        // No usamos la URL recibida: construimos nosotros la dirección a partir del id.
+        $urlPortada = 'https://covers.openlibrary.org/b/id/' . $idPortada . '-L.jpg';
+
         // Descargamos la imagen.
-        $ch = curl_init($url);
+        $ch = curl_init($urlPortada);
 
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+        curl_setopt($ch, CURLOPT_MAXREDIRS, 3);
         curl_setopt($ch, CURLOPT_TIMEOUT, 15);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+
+        // Solo permitimos HTTPS, también en las redirecciones (Open Library redirige a archive.org)
+        curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTPS);
+        curl_setopt($ch, CURLOPT_REDIR_PROTOCOLS, CURLPROTO_HTTPS);
 
         $imagen = curl_exec($ch);
 
@@ -577,6 +591,17 @@ class ApiLibro
 
         // Comprobamos que la descarga haya funcionado.
         if ($imagen === false || $codigoHTTP < 200 || $codigoHTTP >= 300 || empty($imagen)) {
+            return '';
+        }
+
+        // Comprobamos que no pese demasiado y que realmente sea una imagen JPG.
+        if (strlen($imagen) > 5 * 1024 * 1024) {
+            return '';
+        }
+
+        $datosImagen = @getimagesizefromstring($imagen);
+
+        if ($datosImagen === false || $datosImagen['mime'] !== 'image/jpeg') {
             return '';
         }
 

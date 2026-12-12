@@ -67,6 +67,13 @@ class ApiPelicula
     public function detalles($idApi)
     {
 
+        // El id de TMDB tiene que ser un número entero positivo
+        if (!ctype_digit((string) $idApi) || (int) $idApi < 1) {
+            return [
+                'error' => 'El identificador de la película no es válido.'
+            ];
+        }
+
         /*
         * Obtenemos los detalles y los créditos
         * en una única petición.

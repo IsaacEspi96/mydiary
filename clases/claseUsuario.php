@@ -76,6 +76,9 @@ class Usuario
 
                 $consulta->execute();
 
+                // Cambiamos el id de sesión al registrarse
+                session_regenerate_id(true);
+
                 // Inciamos la sesión al registrarse
                 $this->idUsuario = $conexion->lastInsertId();
 
