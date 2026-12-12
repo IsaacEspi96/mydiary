@@ -11,14 +11,6 @@ require_once __DIR__ . '/../clases/claseUsuarioxEpisodio.php';
 require_once __DIR__ . '/../clases/claseEpisodio.php';
 require_once __DIR__ . '/../clases/claseApiSerie.php';
 
-require_once __DIR__ . '/../clases/claseUsuarioxJuego.php';
-require_once __DIR__ . '/../clases/claseJuego.php';
-require_once __DIR__ . '/../clases/claseApiJuego.php';
-
-require_once __DIR__ . '/../clases/claseUsuarioxLibro.php';
-require_once __DIR__ . '/../clases/claseLibro.php';
-require_once __DIR__ . '/../clases/claseApiLibro.php';
-
 comprobarSesion();
 
 switch ($_POST['orden']) {
@@ -129,71 +121,12 @@ switch ($_POST['orden']) {
         echo json_encode($historial->listarSerie());
         break;
 
-    case 'agregarJuego':
-        $historial = new Historial();
-        $historial->idUsuario = $_SESSION['idUsuario'];
-        $historial->accionHistorial = $_POST['accion'];
-        $historial->idUsuarioJuego = empty($_POST['idUsuarioJuego']) ? null : $_POST['idUsuarioJuego'];
-
-        $usuarioxJuego = new UsuarioxJuego();
-        $usuarioxJuego->idUsuarioJuego = $_POST['idUsuarioJuego'];
-        $usuarioxJuego->idUsuario = $_SESSION['idUsuario'];
-        $resultado1 = $usuarioxJuego->comprobar();
-
-        if (isset($resultado1['error'])) {
-            echo json_encode($resultado1);
-            break;
-        }
-
-        $juego = new Juego();
-        $juego->idJuego = $resultado1[0]['idJuego'];
-        $resultado2 = $juego->comprobar();
-
-        if (isset($resultado2['error'])) {
-            echo json_encode($resultado2);
-            break;
-        }
-
-        $historial->nombreHistorial = $resultado2[0]['nombreJuego'];
-        echo json_encode($historial->agregarJuego());
-
-        break;
 
     case 'listarJuego':
         $historial = new Historial();
         $historial->idUsuario = $_SESSION['idUsuario'];
 
         echo json_encode($historial->listarJuego());
-        break;
-
-    case 'agregarLibro':
-        $historial = new Historial();
-        $historial->idUsuario = $_SESSION['idUsuario'];
-        $historial->accionHistorial = $_POST['accion'];
-        $historial->idUsuarioLibro = empty($_POST['idUsuarioLibro']) ? null : $_POST['idUsuarioLibro'];
-
-        $usuarioxLibro = new UsuarioxLibro();
-        $usuarioxLibro->idUsuarioLibro = $_POST['idUsuarioLibro'];
-        $usuarioxLibro->idUsuario = $_SESSION['idUsuario'];
-        $resultado1 = $usuarioxLibro->comprobar();
-
-        if (isset($resultado1['error'])) {
-            echo json_encode($resultado1);
-            break;
-        }
-
-        $libro = new Libro();
-        $libro->idLibro = $resultado1[0]['idLibro'];
-        $resultado2 = $libro->comprobar();
-
-        if (isset($resultado2['error'])) {
-            echo json_encode($resultado2);
-            break;
-        }
-
-        $historial->nombreHistorial = $resultado2[0]['nombreLibro'];
-        echo json_encode($historial->agregarLibro());
-
         break;
 
     case 'listarLibro':

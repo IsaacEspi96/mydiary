@@ -4,6 +4,31 @@ require_once __DIR__ . '/../includes/comprobarSesion.php';
 require_once __DIR__ . '/../clases/claseLibro.php';
 require_once __DIR__ . '/../clases/claseUsuarioxLibro.php';
 require_once __DIR__ . '/../clases/claseApiLibro.php';
+require_once __DIR__ . '/../clases/claseHistorial.php';
+
+function guardarHistorial($accion, $idUsuarioLibro, $nombre = null)
+{
+
+    if ($nombre === null) {
+        $usuarioxLibro = new UsuarioxLibro();
+        $usuarioxLibro->idUsuarioLibro = $idUsuarioLibro;
+        $usuarioxLibro->idUsuario = $_SESSION['idUsuario'];
+        $nombre = $usuarioxLibro->nombre();
+    }
+
+    // Si no se encuentra el nombre o hubo un error, no se guarda nada en el historial
+    if (!$nombre || is_array($nombre)) {
+        return false;
+    }
+
+    $historial = new Historial();
+    $historial->idUsuario = $_SESSION['idUsuario'];
+    $historial->accionHistorial = $accion;
+    $historial->idUsuarioLibro = $idUsuarioLibro;
+    $historial->nombreHistorial = $nombre;
+
+    return $historial->agregarLibro();
+} // Fin guardarHistorial()
 
 comprobarSesion();
 
@@ -50,6 +75,14 @@ switch ($_POST['orden']) {
             $usuarioxLibro->notasLibro = empty($_POST['notasLibro']) ? null : $_POST['notasLibro'];
             $usuarioxLibro->favLibro = $_POST['favLibro'];
             $resultado = $usuarioxLibro->agregar();
+
+            // agregar() devuelve el id del nuevo registro, o un array si hubo un error
+            if (is_array($resultado)) {
+                echo json_encode($resultado);
+                break;
+            }
+
+            guardarHistorial('añadir', $resultado);
 
             echo json_encode([
                 'idLibro' => $idLibro,
@@ -222,6 +255,13 @@ switch ($_POST['orden']) {
         if (!$resultado) {
             $resultado = $usuarioxLibro->agregarPend();
 
+            if (is_array($resultado)) {
+                echo json_encode($resultado);
+                break;
+            }
+
+            guardarHistorial('añadirPend', $resultado);
+
             echo json_encode([
                 'idLibro' => $idLibro,
                 'idUsuarioLibro' => $resultado
@@ -248,7 +288,12 @@ switch ($_POST['orden']) {
         $usuarioxLibro->idUsuarioLibro = $_POST['idUsuarioLibro'];
         $usuarioxLibro->idUsuario = $_SESSION['idUsuario'];
         $usuarioxLibro->favLibro = $_POST['favLibro'];
+
         $resultado = $usuarioxLibro->favorita();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial($_POST['favLibro'] == 1 ? 'fav' : 'desfav', $_POST['idUsuarioLibro']);
+        }
 
         echo json_encode($resultado);
 
@@ -281,9 +326,13 @@ switch ($_POST['orden']) {
         $usuarioxLibro->idUsuario = $_SESSION['idUsuario'];
         $usuarioxLibro->ratingLibro = $_POST['ratingLibro'];
 
-        echo json_encode($usuarioxLibro->editarVal());
+        $resultado = $usuarioxLibro->editarVal();
 
-        break;
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarVal', $_POST['idUsuarioLibro']);
+        }
+
+        echo json_encode($resultado);
 
     case 'editarFecha':
 
@@ -293,9 +342,13 @@ switch ($_POST['orden']) {
         $usuarioxLibro->fechaLibro = empty($_POST['fechaLibro']) ? null : $_POST['fechaLibro'];
         $usuarioxLibro->fechaInicioLibro = empty($_POST['fechaInicioLibro']) ? null : $_POST['fechaInicioLibro'];
 
-        echo json_encode($usuarioxLibro->editarFecha());
+        $resultado = $usuarioxLibro->editarFecha();
 
-        break;
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarFecha', $_POST['idUsuarioLibro']);
+        }
+
+        echo json_encode($resultado);
 
     case 'editarNotas':
 
@@ -304,9 +357,13 @@ switch ($_POST['orden']) {
         $usuarioxLibro->idUsuario = $_SESSION['idUsuario'];
         $usuarioxLibro->notasLibro = empty($_POST['notasLibro']) ? null : $_POST['notasLibro'];
 
-        echo json_encode($usuarioxLibro->editarNotas());
+        $resultado = $usuarioxLibro->editarNotas();
 
-        break;
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarNotas', $_POST['idUsuarioLibro']);
+        }
+
+        echo json_encode($resultado);
 
     case 'agregarPendTabla':
 
@@ -319,7 +376,13 @@ switch ($_POST['orden']) {
         $usuarioxLibro->favLibro = $_POST['favLibro'];
         $usuarioxLibro->idUsuario = $_SESSION['idUsuario'];
 
-        echo json_encode($usuarioxLibro->agregarPendTabla());
+        $resultado = $usuarioxLibro->agregarPendTabla();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('añadir', $_POST['idUsuarioLibro']);
+        }
+
+        echo json_encode($resultado);
 
         break;
 
@@ -329,7 +392,22 @@ switch ($_POST['orden']) {
         $usuarioxLibro->idUsuarioLibro = $_POST['idUsuarioLibro'];
         $usuarioxLibro->idUsuario = $_SESSION['idUsuario'];
 
-        echo json_encode($usuarioxLibro->eliminar());
+        // Guardamos el nombre antes de eliminar, porque después ya no se podrá consultar
+        $nombre = $usuarioxLibro->nombre();
+
+        if (is_array($nombre)) {
+            echo json_encode($nombre);
+            break;
+        }
+
+        $resultado = $usuarioxLibro->eliminar();
+
+        // Solo se guarda en el historial si realmente se eliminó
+        if (!isset($resultado['error']) && $nombre) {
+            guardarHistorial('eliminar', $_POST['idUsuarioLibro'], $nombre);
+        }
+
+        echo json_encode($resultado);
 
         break;
 
