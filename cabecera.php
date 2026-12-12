@@ -1,3 +1,8 @@
+<?php
+$nombreMostrar = htmlspecialchars(!empty($_SESSION['nombreUsuario']) ? $_SESSION['nombreUsuario'] : $_SESSION['username'], ENT_QUOTES, 'UTF-8');
+$avatarMostrar = !empty($_SESSION['avatar']) ? htmlspecialchars($_SESSION['avatar'], ENT_QUOTES, 'UTF-8') : 'images/noAvatar.jpg';
+?>
+
 <div id="cabecera">
 
     <!-- Header -->
@@ -33,7 +38,7 @@
             <div class="modal-body p-4">
 
                 <div class="position-relative d-inline-block mb-3">
-                    <img id="avatarPerfil" src="<?php echo !empty($_SESSION['avatar']) ? $_SESSION['avatar'] : 'images/noAvatar.jpg'; ?>" style="width: 180px; height: 180px;" alt="avatar" class="rounded-circle object-fit-cover" />
+                    <img id="avatarPerfil" src="<?php echo $avatarMostrar; ?>" style="width: 180px; height: 180px;" alt="avatar" class="rounded-circle object-fit-cover" />
 
                     <button type="button" id="editarAvatar" class="btn btn-dark rounded-circle position-absolute bottom-0 end-0 me-1 mb-1" title="Editar Avatar"> <i class="bi bi-pencil-fill"></i> </button>
 
@@ -42,7 +47,7 @@
 
                 <form>
                     <div>
-                        <h2 class="text-warning"><?php echo $_SESSION['nombreUsuario'] ?></h2>
+                        <h2 class="text-warning"><?php echo $nombreMostrar ?></h2>
                         <div class="row border border-3 border-warning my-3">
                             <div class="col-6">
                                 <ul class="list-unstyled mb-0 text-start">

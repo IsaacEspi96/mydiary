@@ -1,5 +1,10 @@
 <?php
 session_start();
+$nombreMostrar = '';
+if (isset($_SESSION['idUsuario'])) {
+	$nombreMostrar = htmlspecialchars(!empty($_SESSION['nombreUsuario']) ? $_SESSION['nombreUsuario'] : $_SESSION['username'], ENT_QUOTES, 'UTF-8');
+}
+$avatarMostrar = !empty($_SESSION['avatar']) ? htmlspecialchars($_SESSION['avatar'], ENT_QUOTES, 'UTF-8') : 'images/noAvatar.jpg';
 ?>
 
 <!DOCTYPE HTML>
@@ -43,7 +48,7 @@ session_start();
 							</ul>
 						</nav>
 					<?php else:
-						echo '<p>Bienvenido, ' . (!empty($_SESSION['nombreUsuario']) ? $_SESSION['nombreUsuario'] : $_SESSION['username']) . '</p>'; ?>
+						echo '<p>Bienvenido, ' . $nombreMostrar . '</p>'; ?>
 						<nav id="navStats">
 							<ul>
 								<li>
@@ -131,7 +136,8 @@ session_start();
 						<div class=" my-3">
 							<label for="contraFormRegistro">Contraseña:</label>
 							<input class="form-control" id="contraFormRegistro" name="contraFormRegistro" type="password" required />
-							<div class="invalid-feedback" data-sb-feedback="name:required">Introduzca una contraseña válida por favor.</div>
+							<div id="invalidContraRegistro" class="invalid-feedback" data-sb-feedback="name:required">Introduzca una contraseña válida por favor.</div>
+							<div id="invalidContra2Registro" class="invalid-feedback" data-sb-feedback="name:required">La contraseña no coincide.</div>
 						</div>
 						<div class=" my-3">
 							<label for="confirmarContraFormRegistro">Confirmar Contraseña:</label>
@@ -163,7 +169,6 @@ session_start();
 							<input class="form-control" id="FormNombre" name="FormNombre" type="text" required />
 							<div id="invalidNombre" class="invalid-feedback" data-sb-feedback="name:required">Introduzca un nombre válido por favor.</div>
 						</div>
-						<input type="hidden" id="idFormNombre" name="idFormNombre">
 					</form>
 				</div>
 				<div class="modal-footer mt-0 pt-0">
@@ -181,7 +186,7 @@ session_start();
 				<div class="modal-body p-4">
 
 					<div class="position-relative d-inline-block">
-						<img id="avatarPerfil" src="<?php echo !empty($_SESSION['avatar']) ? $_SESSION['avatar'] : 'images/noAvatar.jpg'; ?>" style="width: 180px; height: 180px;" alt="avatar" class="rounded-circle object-fit-cover" />
+						<img id="avatarPerfil" src="<?php echo $avatarMostrar; ?>" style="width: 180px; height: 180px;" alt="avatar" class="rounded-circle object-fit-cover" />
 
 						<button type="button" id="editarAvatar" class="btn btn-dark rounded-circle position-absolute bottom-0 end-0 me-1 mb-1" title="Editar Avatar"> <i class="bi bi-pencil-fill"></i> </button>
 
@@ -190,7 +195,7 @@ session_start();
 
 					<form>
 						<div>
-							<h2 class="text-warning"><?php echo !empty($_SESSION['nombreUsuario']) ? $_SESSION['nombreUsuario'] : $_SESSION['username'] ?></h2>
+							<h2 class="text-warning"><?php echo $nombreMostrar ?></h2>
 							<div class="row border border-3 border-warning my-3">
 								<div class="col-6">
 									<ul class="list-unstyled mb-0 text-start">
@@ -329,8 +334,15 @@ session_start();
 							$('#emailFormRegistro').addClass('is-invalid');
 							$('#invalidEmailRegistro').text(respuesta.error);
 						}
+						if (respuesta.caso == 'contrasena') {
+							$('#contraFormRegistro').addClass('is-invalid');
+							$('#invalidContraRegistro').text(respuesta.error);
+						}
+						if (respuesta.caso == 'contrasena2') {
+							$('#confirmarContraFormRegistro').addClass('is-invalid');
+							$('#invalidContra2Registro').text(respuesta.error);
+						}
 					} else {
-						$('#idFormNombre').val(respuesta.id);
 						let modalRegistro = bootstrap.Modal.getInstance(document.getElementById('modalRegistro'));
 						modalRegistro.hide();
 
@@ -347,7 +359,6 @@ session_start();
 				$('.form-control').removeClass('is-invalid');
 
 				let nombre = $('#FormNombre').val();
-				let id = $('#idFormNombre').val();
 
 				let valido = true;
 				if (nombre.trim() === '') {
@@ -364,12 +375,13 @@ session_start();
 					dataType: "json",
 					data: {
 						"nombreUsuario": nombre,
-						"idUsuario": id,
 						"orden": 'editarNombre'
 					},
 				}).done(function(respuesta) {
 					if (respuesta.error) {
 						console.log(respuesta.error);
+						$('#FormNombre').addClass('is-invalid');
+						$('#invalidNombre').text(respuesta.error);
 					} else {
 						location.reload();
 					} // Fin else

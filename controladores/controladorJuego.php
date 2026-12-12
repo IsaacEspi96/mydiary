@@ -1,11 +1,13 @@
 <?php
 session_start();
+require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/comprobarSesion.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/limpiaFormulario.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseJuego.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxJuego.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseApiJuego.php';
 
 //$_POST = limpiaFormulario($_POST);
+comprobarSesion();
 
 switch ($_POST['orden']) {
 

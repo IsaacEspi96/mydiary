@@ -128,6 +128,9 @@ class Usuario
                 if (password_verify($this->contrasena, $pass)) {
                     // La pass es correcta, el usuario está validado
 
+                    // Cambiamos el id de sesión para que no se reutilice uno anterior
+                    session_regenerate_id(true);
+
                     // Actualizamos variables y también el objeto actual, para que se sepa qué usuario tiene sesión iniciado en cualquier página del proyecto
                     $_SESSION['idUsuario'] = $resultado[0]['idUsuario'];
                     $_SESSION['username'] = $resultado[0]['username'];
@@ -175,6 +178,41 @@ class Usuario
             }
         } // Fin else
     } // Fin validar()
+
+    public function validarDatos($contrasena2)
+    {
+
+        if (!preg_match('/^[A-Za-z0-9_.-]{3,30}$/', $this->username)) {
+            return [
+                'error' => 'El usuario debe tener entre 3 y 30 caracteres: letras, números, punto, guion o guion bajo.',
+                'caso' => 'username'
+            ];
+        }
+
+        if (!filter_var($this->email, FILTER_VALIDATE_EMAIL) || strlen($this->email) > 100) {
+            return [
+                'error' => 'Introduzca un correo electrónico válido.',
+                'caso' => 'email'
+            ];
+        }
+
+        // bcrypt solo usa los primeros 72 bytes de la contraseña
+        if (strlen($this->contrasena) < 8 || strlen($this->contrasena) > 72) {
+            return [
+                'error' => 'La contraseña debe tener entre 8 y 72 caracteres.',
+                'caso' => 'contrasena'
+            ];
+        }
+
+        if ($this->contrasena !== $contrasena2) {
+            return [
+                'error' => 'La contraseña no coincide.',
+                'caso' => 'contrasena2'
+            ];
+        }
+
+        return null;
+    } // Fin validarDatos()
 
     public function editarNombre()
     {
@@ -322,6 +360,13 @@ class Usuario
     {
 
         $_SESSION = [];
+
+        // Eliminamos también la cookie de sesión del navegador
+        if (ini_get('session.use_cookies')) {
+            $parametros = session_get_cookie_params();
+            setcookie(session_name(), '', time() - 42000, $parametros['path'], $parametros['domain'], $parametros['secure'], $parametros['httponly']);
+        }
+
         session_destroy();
 
         $respuesta = [

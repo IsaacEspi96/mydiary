@@ -1,14 +1,13 @@
 <?php
 session_start();
-
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/limpiaFormulario.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/comprobarSesion.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuario.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxPelicula.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxSerie.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxJuego.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxLibro.php';
 
-$_POST = limpiaFormulario($_POST);
+comprobarPeticion();
 
 switch ($_POST['orden']) {
 
@@ -25,18 +24,34 @@ switch ($_POST['orden']) {
 
     case 'insertar':
         $usuario = new Usuario();
-        $usuario->username = $_POST['username'];
-        $usuario->email = $_POST['email'];
-        $usuario->contrasena = $_POST['contrasena'];
+        $usuario->username = trim($_POST['username'] ?? '');
+        $usuario->email = trim($_POST['email'] ?? '');
+        $usuario->contrasena = $_POST['contrasena'] ?? '';
 
-        $resultado = $usuario->insertar();
+        // Validamos los datos en el servidor, no solo en el navegador
+        $resultado = $usuario->validarDatos($_POST['contrasena2'] ?? '');
+
+        if ($resultado === null) {
+            $resultado = $usuario->insertar();
+        }
+
         echo json_encode($resultado);
         break;
 
     case 'editarNombre':
+        comprobarSesion();
+
+        $nombre = trim($_POST['nombreUsuario'] ?? '');
+
+        if ($nombre === '' || mb_strlen($nombre) > 50) {
+            echo json_encode(['error' => 'El nombre debe tener entre 1 y 50 caracteres.']);
+            break;
+        }
+
+        // El id sale de la sesión, nunca del navegador
         $usuario = new Usuario();
-        $usuario->idUsuario = $_POST['idUsuario'];
-        $usuario->nombreUsuario = $_POST['nombreUsuario'];
+        $usuario->idUsuario = $_SESSION['idUsuario'];
+        $usuario->nombreUsuario = $nombre;
 
         $resultado = $usuario->editarNombre();
         echo json_encode($resultado);
@@ -44,6 +59,7 @@ switch ($_POST['orden']) {
         break;
 
     case 'editarAvatar':
+        comprobarSesion();
 
         $usuario = new Usuario();
         $usuario->idUsuario = $_SESSION['idUsuario'];
@@ -61,6 +77,9 @@ switch ($_POST['orden']) {
         break;
 
     case 'numeroTotal':
+
+        comprobarSesion();
+
         $usuarioxPelicula = new UsuarioxPelicula();
         $usuarioxPelicula->idUsuario = $_SESSION['idUsuario'];
 
@@ -79,44 +98,5 @@ switch ($_POST['orden']) {
             'juegos' => $usuarioxJuego->listarTodo(),
             'libros' => $usuarioxLibro->listarTodo()
         ]);
-        break;
-
-    case 'revisarCookies':
-
-        if (isset($_COOKIE['autentificadoEnBlog'])) {
-            $usuario = new Usuario();
-            $usuario->cookie = $_COOKIE['autentificadoEnBlog'];
-            $respuesta = $usuario->compruebaCookie();
-
-            if (isset($respuesta['sinCoincidencias'])) {
-                if ($_SESSION['validadoPorCookie']) {
-                    $usuario->cerrarSesion();
-                }
-                echo json_encode($respuesta);
-            } else {
-                // Almacenamos datos del usuario para que javascript los utilice, pero no pasamos datos sensibles
-                $datosUsuario = [
-                    'nombreUsuario' => $usuario->nombreUsuario,
-                    'avatar' => $usuario->avatar
-                ];
-                echo json_encode($datosUsuario);
-            }
-        } else {
-            // Si hay un usuario autentificado por cookie pero ya no está la cookie
-            if (isset($_SESSION['idUsuario'])) {
-                if (isset($_SESSION['validadoPorCookie']) && $_SESSION['validadoPorCookie']) {
-                    $usuario = new Usuario();
-                    $usuario->cerrarSesion();
-                }
-            }
-        }
-
-        if (!isset($_COOKIE['autentificadoEnBlog'])) {
-            $respuesta = [
-                'estado' => 'No hay cookies de autentificación en el navegador'
-            ];
-            echo json_encode($respuesta);
-        }
-
         break;
 } // Fin de switch

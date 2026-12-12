@@ -1,11 +1,13 @@
 <?php
 session_start();
+require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/comprobarSesion.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/limpiaFormulario.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/clasePelicula.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxPelicula.php';
 require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseApiPelicula.php';
 
 //$_POST = limpiaFormulario($_POST);
+comprobarSesion();
 
 switch ($_POST['orden']) {
 
@@ -243,90 +245,4 @@ switch ($_POST['orden']) {
         echo json_encode($usuarioxPelicula->eliminar());
         break;
 
-    case 'actualizarDetalles':
-
-        $pelicula = new Pelicula();
-
-        $peliculas = $pelicula->listarIdApi();
-
-        if (isset($peliculas['error'])) {
-            echo json_encode($peliculas);
-            break;
-        }
-
-        $api = new ApiPelicula();
-
-        $actualizadas = 0;
-        $errores = 0;
-
-        foreach ($peliculas as $fila) {
-
-            /*
-            * Obtenemos los detalles de TMDB
-            */
-            $resultado = $api->detalles($fila['idApi']);
-
-            if (isset($resultado['error'])) {
-
-                $errores++;
-                continue;
-            }
-
-
-            /*
-            * Transformamos los datos
-            */
-            $datos = $api->transformarDatos($resultado);
-
-
-            /*
-            * Preparamos la película
-            */
-            $pelicula->idPelicula = $fila['idPelicula'];
-
-            $pelicula->actorPelicula =
-                $datos['actorPelicula'] ?? '';
-
-            $pelicula->guionistaPelicula =
-                $datos['guionistaPelicula'] ?? '';
-
-            $pelicula->generoPelicula =
-                $datos['generoPelicula'] ?? '';
-
-            $pelicula->duracionPelicula =
-                $datos['duracionPelicula'] ?? null;
-
-            $pelicula->companiaPelicula =
-                $datos['companiaPelicula'] ?? '';
-
-            $pelicula->paisPelicula =
-                $datos['paisPelicula'] ?? '';
-
-            $pelicula->idiomaPelicula =
-                $datos['idiomaPelicula'] ?? '';
-
-
-            /*
-            * Actualizamos la BD
-            */
-            $resultadoUpdate =
-                $pelicula->actualizarDetalles();
-
-            if ($resultadoUpdate === true) {
-
-                $actualizadas++;
-            } else {
-
-                $errores++;
-            }
-        }
-
-
-        echo json_encode([
-            'actualizadas' => $actualizadas,
-            'errores' => $errores,
-            'total' => count($peliculas)
-        ]);
-
-        break;
 } // Fin de switch
