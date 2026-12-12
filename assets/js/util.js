@@ -1,3 +1,5 @@
+/* assets/js/util.js */
+
 (function($) {
 
 	/**

@@ -330,20 +330,3 @@ class Usuario
     } // Fin cerrarSesion()
 
 } // Fin de la clase Usuario
-
-
-/*
-$usuario = new Usuario();
-$usuario->username = 'isaac';
-$usuario->nombreUsuario = 'Isaac';
-$usuario->email = 'isaac.espi@hotmail.es';
-$usuario->contrasena = '1234';
-
-$resultado = $usuario->insertar();
-var_dump($resultado);
-
-echo '<br>';
-
-$resultado = $usuario->validar();
-var_dump($resultado);
-*/

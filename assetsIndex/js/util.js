@@ -1,3 +1,5 @@
+/* assetsIndex/js/util.js */
+
 (function($) {
 
 	/**
