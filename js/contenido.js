@@ -44,7 +44,7 @@ $(document).ready(function(){
     });
 
     // Funcionalidad boton pendientes
-    $('#botPendientes').click(function(){
+    $('#botPendientes').click(function(event){
         event.preventDefault();
         tablaPendientes();
     });
@@ -636,7 +636,7 @@ $(document).ready(function(){
     });
 
     // Funcionalidad volver serie
-    $('#modalAgregar').on('click','.volverSeries',function(){
+    $('#modalAgregar').on('click','.volverSeries',function(event){
         event.preventDefault();
 
         let info = mostrarDetalles(contenidoSeleccionado, config.detallesSerie, 'posterSerie');
@@ -759,7 +759,7 @@ $(document).ready(function(){
                 'guionistaSerie': contenidoSeleccionado['guionistaSerie'],
                 'generoSerie': contenidoSeleccionado['generoSerie'],
                 'anoSerie': contenidoSeleccionado['anoSerie'],
-                'temporadasSerie': contenidoSeleccionado['episodiosSerie'],
+                'temporadasSerie': contenidoSeleccionado['temporadasSerie'],
                 'episodiosSerie': contenidoSeleccionado['episodiosSerie'],
                 'ratingAvgSerie': contenidoSeleccionado['ratingAvgSerie'],
                 'paisSerie': contenidoSeleccionado['paisSerie'],
@@ -885,7 +885,7 @@ $(document).ready(function(){
                 'guionistaSerie': contenidoSeleccionado['guionistaSerie'],
                 'generoSerie': contenidoSeleccionado['generoSerie'],
                 'anoSerie': contenidoSeleccionado['anoSerie'],
-                'temporadasSerie': contenidoSeleccionado['episodiosSerie'],
+                'temporadasSerie': contenidoSeleccionado['temporadasSerie'],
                 'episodiosSerie': contenidoSeleccionado['episodiosSerie'],
                 'ratingAvgSerie': contenidoSeleccionado['ratingAvgSerie'],
                 'paisSerie': contenidoSeleccionado['paisSerie'],
@@ -912,7 +912,7 @@ $(document).ready(function(){
     });
 
     // Funcionalidad volver serie pendiente
-    $('#modalPendiente').on('click','.volverSeries',function(){
+    $('#modalPendiente').on('click','.volverSeries',function(event){
         event.preventDefault();
 
         let info = mostrarDetalles(contenidoSeleccionado, config.detallesSerie, 'posterSerie');
@@ -1592,35 +1592,37 @@ $(document).ready(function(){
         event.preventDefault();
 
         let id = $('#idFormEliminar').val();
-        agregarHistorial('eliminar', id);
-        
-        $.ajax({
-            method: "POST",
-            url: config.controlador,
-            dataType: "json",
-            data: {
-                [config.idUsuarioContenido]: id,
-                "orden": 'eliminar'
-            },
-        }).done(function(respuesta){
-            if(respuesta.error){
-                mostrarError(respuesta.error);
-                console.log(respuesta.error_tecnico);
-            }else{
-                mostrarExito(respuesta.exito);
-                if(tablaActual=='pendientes'){
-                    tablaPendientes();
+        agregarHistorial('eliminar', id).always(function(){
+            
+            $.ajax({
+                method: "POST",
+                url: config.controlador,
+                dataType: "json",
+                data: {
+                    [config.idUsuarioContenido]: id,
+                    "orden": 'eliminar'
+                },
+            }).done(function(respuesta){
+                if(respuesta.error){
+                    mostrarError(respuesta.error);
+                    console.log(respuesta.error_tecnico);
                 }else{
-                    $('#idFormEliminar').val('');
+                    mostrarExito(respuesta.exito);
+                    if(tablaActual=='pendientes'){
+                        tablaPendientes();
+                    }else{
+                        $('#idFormEliminar').val('');
 
-                    window.tabla.deleteRow(id);
-                    actualizarNumero();
-                }
+                        window.tabla.deleteRow(id);
+                        actualizarNumero();
+                    }
 
-                let modalElemento = $('#modalEliminar');
-                bootstrap.Modal.getInstance(modalElemento).hide();
-            } // Fin else
-        }) // Fin ajax
+                    let modalElemento = $('#modalEliminar');
+                    bootstrap.Modal.getInstance(modalElemento).hide();
+                } // Fin else
+            }); // Fin ajax
+
+        });
     });
 
     
@@ -1666,7 +1668,7 @@ $(document).ready(function(){
     });
 
     // Movilidad de las estrellas de los formularios
-    $('form').on('mousemove', '.estrella', function(){
+    $('form').on('mousemove', '.estrella', function(event){
 
         let estrella = $(this);
         let valor = estrella.data('valor');

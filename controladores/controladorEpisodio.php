@@ -114,6 +114,11 @@ switch ($_POST['orden']) {
         $api = new ApiSerie();
         $resultado = $api->buscar($_POST['nombreEpisodio']);
 
+        if (isset($resultado['error'])) {
+            echo json_encode($resultado);
+            break;
+        }
+
         $series = [];
         foreach ($resultado as $item) {
             $series[] = $api->transformarDatos($item);

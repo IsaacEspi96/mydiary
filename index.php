@@ -43,7 +43,7 @@ session_start();
 							</ul>
 						</nav>
 					<?php else:
-						echo '<p>Bienvenido, ' . $_SESSION['nombreUsuario'] . '</p>'; ?>
+						echo '<p>Bienvenido, ' . (!empty($_SESSION['nombreUsuario']) ? $_SESSION['nombreUsuario'] : $_SESSION['username']) . '</p>'; ?>
 						<nav id="navStats">
 							<ul>
 								<li>
@@ -190,7 +190,7 @@ session_start();
 
 					<form>
 						<div>
-							<h2 class="text-warning"><?php echo $_SESSION['nombreUsuario'] ?></h2>
+							<h2 class="text-warning"><?php echo !empty($_SESSION['nombreUsuario']) ? $_SESSION['nombreUsuario'] : $_SESSION['username'] ?></h2>
 							<div class="row border border-3 border-warning my-3">
 								<div class="col-6">
 									<ul class="list-unstyled mb-0 text-start">

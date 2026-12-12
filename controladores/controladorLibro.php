@@ -96,6 +96,11 @@ switch ($_POST['orden']) {
 
         $resultado = $api->buscar($_POST['nombreLibro']);
 
+        if (isset($resultado['error'])) {
+            echo json_encode($resultado);
+            break;
+        }
+
         $libros = [];
         foreach ($resultado as $item) {
             $libros[] = $api->transformarDatos($item);

@@ -67,6 +67,11 @@ switch ($_POST['orden']) {
         $api = new ApiJuego();
         $resultado = $api->buscar($_POST['nombreJuego']);
 
+        if (isset($resultado['error'])) {
+            echo json_encode($resultado);
+            break;
+        }
+
         $juegos = [];
         foreach ($resultado as $item) {
             $juegos[] = $api->transformarDatos($item);

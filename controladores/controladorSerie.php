@@ -68,6 +68,11 @@ switch ($_POST['orden']) {
         $api = new ApiSerie();
         $resultado = $api->buscar($_POST['nombreSerie']);
 
+        if (isset($resultado['error'])) {
+            echo json_encode($resultado);
+            break;
+        }
+
         $series = [];
         foreach ($resultado as $item) {
             $series[] = $api->transformarDatos($item);
@@ -281,5 +286,4 @@ switch ($_POST['orden']) {
         $usuarioxSerie->idUsuario = $_SESSION['idUsuario'];
         echo json_encode($usuarioxSerie->eliminar());
         break;
-
 } // Fin de switch

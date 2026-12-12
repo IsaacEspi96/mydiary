@@ -23,8 +23,12 @@ class ApiPelicula
         $respuesta = curl_exec($curl);
 
         if (curl_errno($curl)) {
+            $error = curl_error($curl);
+            curl_close($curl);
+
             return [
-                "error" => curl_error($curl)
+                'error' => 'No se pudo realizar la petición a TMDB.',
+                'error_tecnico' => $error
             ];
         }
 
@@ -42,7 +46,22 @@ class ApiPelicula
 
         $respuesta = $this->peticion($url);
 
-        return json_decode($respuesta, true);
+        // Si peticion() devolvió un array, hubo un error de conexión
+        if (is_array($respuesta)) {
+            return $respuesta;
+        }
+
+        $resultado = json_decode($respuesta, true);
+
+        // Si TMDB devuelve un error (token incorrecto, límite de peticiones...)
+        if (isset($resultado['status_code'])) {
+            return [
+                'error' => 'TMDB devolvió un error.',
+                'error_tecnico' => $resultado
+            ];
+        }
+
+        return $resultado;
     } // Fin buscar()
 
     public function detalles($idApi)
@@ -58,10 +77,17 @@ class ApiPelicula
 
         $datos = $this->peticion($url);
 
+        if (is_array($datos)) {
+            return $datos;
+        }
+
         $respuesta = json_decode($datos, true);
 
         if (isset($respuesta['status_code'])) {
-            return $respuesta;
+            return [
+                'error' => 'TMDB devolvió un error.',
+                'error_tecnico' => $respuesta
+            ];
         }
 
 

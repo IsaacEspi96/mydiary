@@ -120,7 +120,7 @@
 
             $.ajax({
                 method: "POST",
-                url: controlador,
+                url: controladorUsuario,
                 data: datos,
                 dataType: "json",
                 processData: false,

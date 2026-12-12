@@ -81,6 +81,8 @@ class Usuario
 
                 $_SESSION['idUsuario'] = $this->idUsuario;
                 $_SESSION['username'] = $this->username;
+                $_SESSION['nombreUsuario'] = $this->nombreUsuario;
+                $_SESSION['avatar'] = $this->avatar;
 
                 $respuesta = [
                     'exito' => 'El usuario se registró correctamente.',

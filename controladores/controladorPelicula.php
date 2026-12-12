@@ -63,6 +63,11 @@ switch ($_POST['orden']) {
         $api = new ApiPelicula();
         $resultado = $api->buscar($_POST['nombrePelicula']);
 
+        if (isset($resultado['error'])) {
+            echo json_encode($resultado);
+            break;
+        }
+
         $peliculas = [];
         foreach ($resultado["results"] as $item) {
             $peliculas[] = $api->transformarDatos($item);
@@ -75,6 +80,12 @@ switch ($_POST['orden']) {
 
         $api = new ApiPelicula();
         $resultado = $api->detalles($_POST["idApi"]);
+
+        if (isset($resultado['error'])) {
+            echo json_encode($resultado);
+            break;
+        }
+
         $resultado = $api->transformarDatos($resultado);
 
         echo json_encode($resultado);
@@ -255,7 +266,7 @@ switch ($_POST['orden']) {
             */
             $resultado = $api->detalles($fila['idApi']);
 
-            if (isset($resultado['status_code'])) {
+            if (isset($resultado['error'])) {
 
                 $errores++;
                 continue;

@@ -1108,7 +1108,7 @@ function mostrarHistorial() {
 } // Fin mostrarHistorial()
 
 function agregarHistorial(accion, id) {
-  $.ajax({
+  return $.ajax({
     method: "POST",
     url: "controladores/controladorHistorial.php",
     dataType: "json",
