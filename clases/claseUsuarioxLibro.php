@@ -1,7 +1,7 @@
 <?php
 
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/conexionBD.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseApiLibro.php';
+require_once __DIR__ . '/../includes/conexionBD.php';
+require_once __DIR__ . '/claseApiLibro.php';
 
 class UsuarioxLibro
 {

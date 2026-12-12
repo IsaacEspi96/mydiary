@@ -1,9 +1,5 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/conexionBD.php';
+require_once __DIR__ . '/../includes/conexionBD.php';
 
 class ApiLibro
 {
@@ -545,7 +541,7 @@ class ApiLibro
 
         $idPortada = $coincidencias[1];
 
-        $carpeta = $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/images/libros/';
+        $carpeta = __DIR__ . '/../images/libros/';
 
         // Creamos la carpeta si no existe.
         if (!is_dir($carpeta)) {

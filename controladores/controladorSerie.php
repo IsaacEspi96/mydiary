@@ -1,12 +1,10 @@
 <?php
-session_start();
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/comprobarSesion.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/limpiaFormulario.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseSerie.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxSerie.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseApiSerie.php';
+require_once __DIR__ . '/../includes/arranque.php';
+require_once __DIR__ . '/../includes/comprobarSesion.php';
+require_once __DIR__ . '/../clases/claseSerie.php';
+require_once __DIR__ . '/../clases/claseUsuarioxSerie.php';
+require_once __DIR__ . '/../clases/claseApiSerie.php';
 
-//$_POST = limpiaFormulario($_POST);
 comprobarSesion();
 
 switch ($_POST['orden']) {

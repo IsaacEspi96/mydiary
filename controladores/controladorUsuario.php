@@ -1,11 +1,11 @@
 <?php
-session_start();
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/comprobarSesion.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuario.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxPelicula.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxSerie.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxJuego.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxLibro.php';
+require_once __DIR__ . '/../includes/arranque.php';
+require_once __DIR__ . '/../includes/comprobarSesion.php';
+require_once __DIR__ . '/../clases/claseUsuario.php';
+require_once __DIR__ . '/../clases/claseUsuarioxPelicula.php';
+require_once __DIR__ . '/../clases/claseUsuarioxSerie.php';
+require_once __DIR__ . '/../clases/claseUsuarioxJuego.php';
+require_once __DIR__ . '/../clases/claseUsuarioxLibro.php';
 
 comprobarPeticion();
 

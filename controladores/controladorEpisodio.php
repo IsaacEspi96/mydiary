@@ -1,14 +1,12 @@
 <?php
-session_start();
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/comprobarSesion.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/limpiaFormulario.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseSerie.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseTemporada.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseEpisodio.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxEpisodio.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseApiSerie.php';
+require_once __DIR__ . '/../includes/arranque.php';
+require_once __DIR__ . '/../includes/comprobarSesion.php';
+require_once __DIR__ . '/../clases/claseSerie.php';
+require_once __DIR__ . '/../clases/claseTemporada.php';
+require_once __DIR__ . '/../clases/claseEpisodio.php';
+require_once __DIR__ . '/../clases/claseUsuarioxEpisodio.php';
+require_once __DIR__ . '/../clases/claseApiSerie.php';
 
-//$_POST = limpiaFormulario($_POST);
 comprobarSesion();
 
 switch ($_POST['orden']) {

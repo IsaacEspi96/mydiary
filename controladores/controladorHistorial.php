@@ -1,30 +1,28 @@
 <?php
-session_start();
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/comprobarSesion.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/limpiaFormulario.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseHistorial.php';
+require_once __DIR__ . '/../includes/arranque.php';
+require_once __DIR__ . '/../includes/comprobarSesion.php';
+require_once __DIR__ . '/../clases/claseHistorial.php';
 
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxPelicula.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/clasePelicula.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseApiPelicula.php';
+require_once __DIR__ . '/../clases/claseUsuarioxPelicula.php';
+require_once __DIR__ . '/../clases/clasePelicula.php';
+require_once __DIR__ . '/../clases/claseApiPelicula.php';
 
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxSerie.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseSerie.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxTemporada.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseTemporada.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxEpisodio.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseEpisodio.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseApiSerie.php';
+require_once __DIR__ . '/../clases/claseUsuarioxSerie.php';
+require_once __DIR__ . '/../clases/claseSerie.php';
+require_once __DIR__ . '/../clases/claseUsuarioxTemporada.php';
+require_once __DIR__ . '/../clases/claseTemporada.php';
+require_once __DIR__ . '/../clases/claseUsuarioxEpisodio.php';
+require_once __DIR__ . '/../clases/claseEpisodio.php';
+require_once __DIR__ . '/../clases/claseApiSerie.php';
 
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxJuego.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseJuego.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseApiJuego.php';
+require_once __DIR__ . '/../clases/claseUsuarioxJuego.php';
+require_once __DIR__ . '/../clases/claseJuego.php';
+require_once __DIR__ . '/../clases/claseApiJuego.php';
 
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseUsuarioxLibro.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseLibro.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/clases/claseApiLibro.php';
+require_once __DIR__ . '/../clases/claseUsuarioxLibro.php';
+require_once __DIR__ . '/../clases/claseLibro.php';
+require_once __DIR__ . '/../clases/claseApiLibro.php';
 
-//$_POST = limpiaFormulario($_POST);
 comprobarSesion();
 
 switch ($_POST['orden']) {

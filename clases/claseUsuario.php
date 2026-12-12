@@ -1,6 +1,6 @@
 <?php
 
-require_once $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/includes/conexionBD.php';
+require_once __DIR__ . '/../includes/conexionBD.php';
 
 class Usuario
 {
@@ -304,7 +304,7 @@ class Usuario
             }
 
             // Creamos la carpeta física
-            $carpeta = $_SERVER['DOCUMENT_ROOT'] . '/MyDiary/images/avatars/';
+            $carpeta = __DIR__ . '/../images/avatars/';
 
             if (!is_dir($carpeta)) {
                 if (!mkdir($carpeta, 0755, true)) {
