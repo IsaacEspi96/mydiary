@@ -217,7 +217,6 @@ const contenidoConfig = {
     ],
 
     historial: {
-      agregar: "agregarPelicula",
       listar: "listarPelicula",
     },
 
@@ -738,7 +737,6 @@ const contenidoConfig = {
     ],
 
     historial: {
-      agregar: "agregarSerie",
       listar: "listarSerie",
     },
 
@@ -1187,7 +1185,6 @@ const contenidoConfig = {
     ],
 
     historial: {
-      agregar: "agregarTemporada",
       listar: "listarSerie",
     },
 
@@ -1631,7 +1628,6 @@ const contenidoConfig = {
     ],
 
     historial: {
-      agregar: "agregarEpisodio",
       listar: "listarSerie",
     },
 
@@ -1934,7 +1930,6 @@ const contenidoConfig = {
     ],
 
     historial: {
-      agregar: "agregarJuego",
       listar: "listarJuego",
     },
 
@@ -2236,7 +2231,6 @@ const contenidoConfig = {
     ],
 
     historial: {
-      agregar: "agregarLibro",
       listar: "listarLibro",
     },
 

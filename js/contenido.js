@@ -98,7 +98,7 @@ $(document).ready(function(){
                 mostrarError(respuesta.error);
                 console.log(respuesta.error_tecnico);
             }else{
-                corazon.hasClass('bi-heart-fill') ? agregarHistorial('desfav', id) : agregarHistorial('fav', id);
+                mostrarHistorial();
 
                 corazon.toggleClass('bi-heart bi-heart-fill');
                 if (tablaActual == 'favoritas'){
@@ -305,7 +305,7 @@ $(document).ready(function(){
                 console.log(respuesta.error_tecnico);
             }else{
                 tablaGeneral();
-                agregarHistorial('añadir', respuesta[config.idUsuarioContenido]);
+                mostrarHistorial();
 
                 let modalAgregar = document.getElementById('modalAgregar');
                 bootstrap.Modal.getInstance(modalAgregar).hide();
@@ -482,7 +482,7 @@ $(document).ready(function(){
                 mostrarError(respuesta.error);
                 console.log(respuesta.error_tecnico);
             }else{
-                agregarHistorial('añadir', respuesta['idUsuarioTemporada']);
+                mostrarHistorial();
 
                 let modalAgregar = document.getElementById('modalAgregar');
                 bootstrap.Modal.getInstance(modalAgregar).hide();
@@ -622,7 +622,7 @@ $(document).ready(function(){
                 mostrarError(respuesta.error);
                 console.log(respuesta.error_tecnico);
             }else{
-                agregarHistorial('añadir', respuesta['idUsuarioEpisodio']);
+                mostrarHistorial();
 
                 let modalAgregar = document.getElementById('modalAgregar');
                 bootstrap.Modal.getInstance(modalAgregar).hide();
@@ -773,7 +773,7 @@ $(document).ready(function(){
                 mostrarError(respuesta.error);
                 console.log(respuesta.error_tecnico);
             }else{
-                agregarHistorial('añadirPend', respuesta['idUsuarioTemporada']);
+                mostrarHistorial();
 
                 let modalAgregarPend = document.getElementById('modalPendiente');
                 bootstrap.Modal.getInstance(modalAgregarPend).hide();
@@ -899,7 +899,7 @@ $(document).ready(function(){
                 mostrarError(respuesta.error);
                 console.log(respuesta.error_tecnico);
             }else{
-                agregarHistorial('añadirPend', respuesta['idUsuarioEpisodio']);
+                mostrarHistorial();
 
                 let modalAgregarPend = document.getElementById('modalPendiente');
                 bootstrap.Modal.getInstance(modalAgregarPend).hide();
@@ -1002,7 +1002,7 @@ $(document).ready(function(){
                 console.log(respuesta.error_tecnico);
             }else{
                 mostrarExito(respuesta.exito);
-                agregarHistorial('editarVal', id);
+                mostrarHistorial();
                 window.tabla.updateData([{
                     [config.idUsuarioContenido]: id,
                     [config.rating]: rating
@@ -1083,7 +1083,7 @@ $(document).ready(function(){
                 console.log(respuesta.error_tecnico);
             }else{
                 mostrarExito(respuesta.exito);
-                agregarHistorial('editarFecha', id);
+                mostrarHistorial();
 
                 window.tabla.updateData([datos]).then(function(){
                     if(window.tabla.getRow(id)){
@@ -1159,7 +1159,7 @@ $(document).ready(function(){
                 console.log(respuesta.error_tecnico);
             }else{
                 mostrarExito(respuesta.exito);
-                agregarHistorial('editarEstado', id);
+                mostrarHistorial();
 
                 window.tabla.updateData([{
                     [config.idUsuarioContenido]: id,
@@ -1234,7 +1234,7 @@ $(document).ready(function(){
                 console.log(respuesta.error_tecnico);
             }else{
                 mostrarExito(respuesta.exito);
-                agregarHistorial('editarPlataforma', id);
+                mostrarHistorial();
 
                 window.tabla.updateData([{
                     [config.idUsuarioContenido]: id,
@@ -1290,7 +1290,7 @@ $(document).ready(function(){
                 console.log(respuesta.error_tecnico);
             }else{
                 mostrarExito(respuesta.exito);
-                agregarHistorial('editarNotas', id);
+                mostrarHistorial();
 
                 $('#editorNotas').addClass('d-none');
                 $('#textoNotas').removeClass('d-none');
@@ -1434,7 +1434,7 @@ $(document).ready(function(){
                 mostrarError(respuesta.error);
                 console.log(respuesta.error_tecnico);
             }else{
-                agregarHistorial('añadirPend', respuesta[config.idUsuarioContenido]);
+                mostrarHistorial();
                 tablaPendientes();
 
                 let modalPendiente = document.getElementById('modalPendiente');
@@ -1528,7 +1528,7 @@ $(document).ready(function(){
                 mostrarError(respuesta.error);
                 console.log(respuesta.error_tecnico);
             }else{
-                agregarHistorial('añadir', id);
+                mostrarHistorial();
                 tablaGeneral();
 
                 let modalAgregar = document.getElementById('modalAgregar');
@@ -1594,38 +1594,35 @@ $(document).ready(function(){
         event.preventDefault();
 
         let id = $('#idFormEliminar').val();
-        agregarHistorial('eliminar', id).always(function(){
-            
-            $.ajax({
-                method: "POST",
-                url: config.controlador,
-                dataType: "json",
-                data: {
-                    [config.idUsuarioContenido]: id,
-                    "orden": 'eliminar'
-                },
-            }).done(function(respuesta){
-                if(respuesta.error){
-                    mostrarError(respuesta.error);
-                    console.log(respuesta.error_tecnico);
+
+        $.ajax({
+            method: "POST",
+            url: config.controlador,
+            dataType: "json",
+            data: {
+                [config.idUsuarioContenido]: id,
+                "orden": 'eliminar'
+            },
+        }).done(function(respuesta){
+            if(respuesta.error){
+                mostrarError(respuesta.error);
+                console.log(respuesta.error_tecnico);
+            }else{
+                mostrarExito(respuesta.exito);
+                mostrarHistorial();
+                if(tablaActual=='pendientes'){
+                    tablaPendientes();
                 }else{
-                    mostrarExito(respuesta.exito);
-                    mostrarHistorial();
-                    if(tablaActual=='pendientes'){
-                        tablaPendientes();
-                    }else{
-                        $('#idFormEliminar').val('');
+                    $('#idFormEliminar').val('');
 
-                        window.tabla.deleteRow(id);
-                        actualizarNumero();
-                    }
+                    window.tabla.deleteRow(id);
+                    actualizarNumero();
+                }
 
-                    let modalElemento = $('#modalEliminar');
-                    bootstrap.Modal.getInstance(modalElemento).hide();
-                } // Fin else
-            }); // Fin ajax
-
-        });
+                let modalElemento = $('#modalEliminar');
+                bootstrap.Modal.getInstance(modalElemento).hide();
+            } // Fin else
+        }) // Fin ajax
     });
 
     

@@ -4,6 +4,31 @@ require_once __DIR__ . '/../includes/comprobarSesion.php';
 require_once __DIR__ . '/../clases/claseSerie.php';
 require_once __DIR__ . '/../clases/claseUsuarioxSerie.php';
 require_once __DIR__ . '/../clases/claseApiSerie.php';
+require_once __DIR__ . '/../clases/claseHistorial.php';
+
+function guardarHistorial($accion, $idUsuarioSerie, $nombre = null)
+{
+
+    if ($nombre === null) {
+        $usuarioxSerie = new UsuarioxSerie();
+        $usuarioxSerie->idUsuarioSerie = $idUsuarioSerie;
+        $usuarioxSerie->idUsuario = $_SESSION['idUsuario'];
+        $nombre = $usuarioxSerie->nombre();
+    }
+
+    // Si no se encuentra el nombre o hubo un error, no se guarda nada en el historial
+    if (!$nombre || is_array($nombre)) {
+        return false;
+    }
+
+    $historial = new Historial();
+    $historial->idUsuario = $_SESSION['idUsuario'];
+    $historial->accionHistorial = $accion;
+    $historial->idUsuarioSerie = $idUsuarioSerie;
+    $historial->nombreHistorial = $nombre;
+
+    return $historial->agregarSerie();
+} // Fin guardarHistorial()
 
 comprobarSesion();
 
@@ -53,6 +78,13 @@ switch ($_POST['orden']) {
             $usuarioxSerie->notasSerie = empty($_POST['notasSerie']) ? null : $_POST['notasSerie'];
             $usuarioxSerie->favSerie = $_POST['favSerie'];
             $resultado = $usuarioxSerie->agregar();
+
+            if (is_array($resultado)) {
+                echo json_encode($resultado);
+                break;
+            }
+
+            guardarHistorial('añadir', $resultado);
 
             echo json_encode([
                 'idSerie' => $idSerie,
@@ -193,6 +225,13 @@ switch ($_POST['orden']) {
         if (!$resultado) {
             $resultado = $usuarioxSerie->agregarPend();
 
+            if (is_array($resultado)) {
+                echo json_encode($resultado);
+                break;
+            }
+
+            guardarHistorial('añadirPend', $resultado);
+
             echo json_encode([
                 'idSerie' => $idSerie,
                 'idUsuarioSerie' => $resultado
@@ -215,6 +254,11 @@ switch ($_POST['orden']) {
         $usuarioxSerie->idUsuario = $_SESSION['idUsuario'];
         $usuarioxSerie->favSerie = $_POST['favSerie'];
         $resultado = $usuarioxSerie->favorita();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial($_POST['favSerie'] == 1 ? 'fav' : 'desfav', $_POST['idUsuarioSerie']);
+        }
+
         echo json_encode($resultado);
         break;
 
@@ -238,7 +282,14 @@ switch ($_POST['orden']) {
         $usuarioxSerie->idUsuarioSerie = $_POST['idUsuarioSerie'];
         $usuarioxSerie->idUsuario = $_SESSION['idUsuario'];
         $usuarioxSerie->ratingSerie = $_POST['ratingSerie'];
-        echo json_encode($usuarioxSerie->editarVal());
+
+        $resultado = $usuarioxSerie->editarVal();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarVal', $_POST['idUsuarioSerie']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'editarFecha':
@@ -247,7 +298,13 @@ switch ($_POST['orden']) {
         $usuarioxSerie->idUsuario = $_SESSION['idUsuario'];
         $usuarioxSerie->fechaSerie = empty($_POST['fechaSerie']) ? null : $_POST['fechaSerie'];
 
-        echo json_encode($usuarioxSerie->editarFecha());
+        $resultado = $usuarioxSerie->editarFecha();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarFecha', $_POST['idUsuarioSerie']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'editarEstado':
@@ -255,7 +312,14 @@ switch ($_POST['orden']) {
         $usuarioxSerie->idUsuarioSerie = $_POST['idUsuarioSerie'];
         $usuarioxSerie->idUsuario = $_SESSION['idUsuario'];
         $usuarioxSerie->estadoSerie = $_POST['estadoSerie'];
-        echo json_encode($usuarioxSerie->editarEstado());
+
+        $resultado = $usuarioxSerie->editarEstado();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarEstado', $_POST['idUsuarioSerie']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'editarNotas':
@@ -264,7 +328,13 @@ switch ($_POST['orden']) {
         $usuarioxSerie->idUsuario = $_SESSION['idUsuario'];
         $usuarioxSerie->notasSerie = empty($_POST['notasSerie']) ? null : $_POST['notasSerie'];
 
-        echo json_encode($usuarioxSerie->editarNotas());
+        $resultado = $usuarioxSerie->editarNotas();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarNotas', $_POST['idUsuarioSerie']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'agregarPendTabla':
@@ -277,14 +347,36 @@ switch ($_POST['orden']) {
         $usuarioxSerie->favSerie = $_POST['favSerie'];
         $usuarioxSerie->idUsuario = $_SESSION['idUsuario'];
 
-        echo json_encode($usuarioxSerie->agregarPendTabla());
+        $resultado = $usuarioxSerie->agregarPendTabla();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('añadir', $_POST['idUsuarioSerie']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'eliminar':
         $usuarioxSerie = new UsuarioxSerie();
         $usuarioxSerie->idUsuarioSerie = $_POST['idUsuarioSerie'];
         $usuarioxSerie->idUsuario = $_SESSION['idUsuario'];
-        echo json_encode($usuarioxSerie->eliminar());
+
+        // Guardamos el nombre antes de eliminar, porque después ya no se podrá consultar
+        $nombre = $usuarioxSerie->nombre();
+
+        if (is_array($nombre)) {
+            echo json_encode($nombre);
+            break;
+        }
+
+        $resultado = $usuarioxSerie->eliminar();
+
+        // Solo se guarda en el historial si realmente se eliminó
+        if (!isset($resultado['error']) && $nombre) {
+            guardarHistorial('eliminar', $_POST['idUsuarioSerie'], $nombre);
+        }
+
+        echo json_encode($resultado);
         break;
 
     default:

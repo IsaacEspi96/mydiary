@@ -254,7 +254,7 @@ class UsuarioxEpisodio
             return $conexion;
         } else {
             try {
-                
+
                 if (is_numeric($busqueda)) {
 
                     $consulta = $conexion->prepare("SELECT p.idEpisodio, p.idApi, p.idTemporada, p.nombreEpisodio, p.numeroEpisodio, p.directorEpisodio, p.actorEpisodio, p.guionistaEpisodio, p.anoEpisodio, p.duracionEpisodio, p.ratingAvgEpisodio, p.posterEpisodio, p.sinopsisEpisodio, up.idUsuarioEpisodio, up.idUsuario, up.idEpisodio, up.ratingEpisodio, up.favEpisodio, up.pendienteEpisodio, up.fechaEpisodio, up.notasEpisodio FROM usuariosxepisodios up INNER JOIN seriesepisodios p ON up.idEpisodio = p.idEpisodio WHERE p.anoEpisodio=:ano AND up.idUsuario=:idUsuario ORDER BY up.ratingEpisodio DESC, up.fechaEpisodio DESC, up.idUsuarioEpisodio DESC");
@@ -348,6 +348,40 @@ class UsuarioxEpisodio
             }
         } // Fin else
     } // Fin comprobar()
+
+    public function nombre()
+    {
+
+        $conexion = conexionBD();
+
+        if (is_array($conexion)) {
+            return $conexion;
+        } else {
+            try {
+                $consulta = $conexion->prepare("SELECT p.nombreEpisodio FROM usuariosxepisodios up INNER JOIN seriesepisodios p ON up.idEpisodio = p.idEpisodio WHERE up.idUsuarioEpisodio = :idUsuarioEpisodio AND up.idUsuario = :idUsuario");
+
+                $consulta->bindParam(':idUsuarioEpisodio', $this->idUsuarioEpisodio);
+                $consulta->bindParam(':idUsuario', $this->idUsuario);
+                $consulta->execute();
+
+                $resultado = $consulta->fetch(PDO::FETCH_ASSOC);
+
+                if ($resultado) {
+                    return $resultado['nombreEpisodio'];
+                } else {
+                    return false;
+                }
+            } catch (PDOException $error) {
+                $respuesta = [
+                    'error' => 'Ocurrió un error al recoger el nombre del episodio seleccionado.',
+                    'error_tecnico' => $error
+                ];
+
+                $conexion = null;
+                return $respuesta;
+            }
+        } // Fin else
+    } // Fin nombre()
 
     function editarVal()
     {

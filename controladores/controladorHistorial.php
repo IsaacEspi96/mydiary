@@ -3,18 +3,9 @@ require_once __DIR__ . '/../includes/arranque.php';
 require_once __DIR__ . '/../includes/comprobarSesion.php';
 require_once __DIR__ . '/../clases/claseHistorial.php';
 
-require_once __DIR__ . '/../clases/claseUsuarioxSerie.php';
-require_once __DIR__ . '/../clases/claseSerie.php';
-require_once __DIR__ . '/../clases/claseUsuarioxTemporada.php';
-require_once __DIR__ . '/../clases/claseTemporada.php';
-require_once __DIR__ . '/../clases/claseUsuarioxEpisodio.php';
-require_once __DIR__ . '/../clases/claseEpisodio.php';
-require_once __DIR__ . '/../clases/claseApiSerie.php';
-
 comprobarSesion();
 
 switch ($_POST['orden']) {
-
 
     case 'listarPelicula':
         $historial = new Historial();
@@ -23,104 +14,12 @@ switch ($_POST['orden']) {
         echo json_encode($historial->listarPelicula());
         break;
 
-    case 'agregarSerie':
-
-        $historial = new Historial();
-        $historial->idUsuario = $_SESSION['idUsuario'];
-        $historial->accionHistorial = $_POST['accion'];
-        $historial->idUsuarioSerie = empty($_POST['idUsuarioSerie']) ? null : $_POST['idUsuarioSerie'];
-
-        $usuarioxSerie = new UsuarioxSerie();
-        $usuarioxSerie->idUsuarioSerie = $_POST['idUsuarioSerie'];
-        $usuarioxSerie->idUsuario = $_SESSION['idUsuario'];
-        $resultado1 = $usuarioxSerie->comprobar();
-
-        if (isset($resultado1['error'])) {
-            echo json_encode($resultado1);
-            break;
-        }
-
-        $serie = new Serie();
-        $serie->idSerie = $resultado1[0]['idSerie'];
-        $resultado2 = $serie->comprobar();
-
-        if (isset($resultado2['error'])) {
-            echo json_encode($resultado2);
-            break;
-        }
-
-        $historial->nombreHistorial = $resultado2[0]['nombreSerie'];
-        echo json_encode($historial->agregarSerie());
-
-        break;
-
-    case 'agregarTemporada':
-        $historial = new Historial();
-        $historial->idUsuario = $_SESSION['idUsuario'];
-        $historial->accionHistorial = $_POST['accion'];
-        $historial->idUsuarioTemporada = empty($_POST['idUsuarioTemporada']) ? null : $_POST['idUsuarioTemporada'];
-
-        $usuarioxTemporada = new UsuarioxTemporada();
-        $usuarioxTemporada->idUsuarioTemporada = $_POST['idUsuarioTemporada'];
-        $usuarioxTemporada->idUsuario = $_SESSION['idUsuario'];
-        $resultado1 = $usuarioxTemporada->comprobar();
-
-        if (isset($resultado1['error'])) {
-            echo json_encode($resultado1);
-            break;
-        }
-
-        $temporada = new Temporada();
-        $temporada->idTemporada = $resultado1[0]['idTemporada'];
-        $resultado2 = $temporada->comprobar();
-
-        if (isset($resultado2['error'])) {
-            echo json_encode($resultado2);
-            break;
-        }
-
-        $historial->nombreHistorial = $resultado2[0]['nombreTemporada'];
-        echo json_encode($historial->agregarTemporada());
-
-        break;
-
-    case 'agregarEpisodio':
-        $historial = new Historial();
-        $historial->idUsuario = $_SESSION['idUsuario'];
-        $historial->accionHistorial = $_POST['accion'];
-        $historial->idUsuarioEpisodio = empty($_POST['idUsuarioEpisodio']) ? null : $_POST['idUsuarioEpisodio'];
-
-        $usuarioxEpisodio = new UsuarioxEpisodio();
-        $usuarioxEpisodio->idUsuarioEpisodio = $_POST['idUsuarioEpisodio'];
-        $usuarioxEpisodio->idUsuario = $_SESSION['idUsuario'];
-        $resultado1 = $usuarioxEpisodio->comprobar();
-
-        if (isset($resultado1['error'])) {
-            echo json_encode($resultado1);
-            break;
-        }
-
-        $episodio = new Episodio();
-        $episodio->idEpisodio = $resultado1[0]['idEpisodio'];
-        $resultado2 = $episodio->comprobar();
-
-        if (isset($resultado2['error'])) {
-            echo json_encode($resultado2);
-            break;
-        }
-
-        $historial->nombreHistorial = $resultado2[0]['nombreEpisodio'];
-        echo json_encode($historial->agregarEpisodio());
-
-        break;
-
     case 'listarSerie':
         $historial = new Historial();
         $historial->idUsuario = $_SESSION['idUsuario'];
 
         echo json_encode($historial->listarSerie());
         break;
-
 
     case 'listarJuego':
         $historial = new Historial();

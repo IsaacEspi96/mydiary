@@ -1107,38 +1107,6 @@ function mostrarHistorial() {
   }); // Fin ajax
 } // Fin mostrarHistorial()
 
-function agregarHistorial(accion, id) {
-  
-  if (["pelicula", "juego", "libro"].includes(tipoContenido)) {
-    mostrarHistorial();
-    return $.Deferred().resolve().promise();
-  }
-
-  return $.ajax({
-    method: "POST",
-    url: "controladores/controladorHistorial.php",
-    dataType: "json",
-    data: {
-      accion: accion,
-      [config.idUsuarioContenido]: id,
-      orden: config.historial.agregar,
-    },
-  })
-    .done(function (respuesta) {
-      if (respuesta.error) {
-        mostrarError(respuesta.error);
-        console.log(respuesta.error_tecnico);
-      } else {
-        mostrarHistorial();
-      }
-    })
-    .fail(function (jqXHR, textStatus, errorThrown) {
-      console.log("Error AJAX:", textStatus);
-      console.log("Error:", errorThrown);
-      console.log("Respuesta del servidor:", jqXHR.responseText);
-    }); // Fin ajax
-} // Fin agregarHistorial()
-
 function textoHistorial(accion) {
   switch (accion) {
     case "añadir":

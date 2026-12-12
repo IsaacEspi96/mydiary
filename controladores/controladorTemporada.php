@@ -5,6 +5,31 @@ require_once __DIR__ . '/../clases/claseSerie.php';
 require_once __DIR__ . '/../clases/claseTemporada.php';
 require_once __DIR__ . '/../clases/claseUsuarioxTemporada.php';
 require_once __DIR__ . '/../clases/claseApiSerie.php';
+require_once __DIR__ . '/../clases/claseHistorial.php';
+
+function guardarHistorial($accion, $idUsuarioTemporada, $nombre = null)
+{
+
+    if ($nombre === null) {
+        $usuarioxTemporada = new UsuarioxTemporada();
+        $usuarioxTemporada->idUsuarioTemporada = $idUsuarioTemporada;
+        $usuarioxTemporada->idUsuario = $_SESSION['idUsuario'];
+        $nombre = $usuarioxTemporada->nombre();
+    }
+
+    // Si no se encuentra el nombre o hubo un error, no se guarda nada en el historial
+    if (!$nombre || is_array($nombre)) {
+        return false;
+    }
+
+    $historial = new Historial();
+    $historial->idUsuario = $_SESSION['idUsuario'];
+    $historial->accionHistorial = $accion;
+    $historial->idUsuarioTemporada = $idUsuarioTemporada;
+    $historial->nombreHistorial = $nombre;
+
+    return $historial->agregarTemporada();
+} // Fin guardarHistorial()
 
 comprobarSesion();
 
@@ -75,6 +100,13 @@ switch ($_POST['orden']) {
             $usuarioxTemporada->notasTemporada = empty($_POST['notasTemporada']) ? null : $_POST['notasTemporada'];
             $usuarioxTemporada->favTemporada = $_POST['favTemporada'];
             $resultado = $usuarioxTemporada->agregar();
+
+            if (is_array($resultado)) {
+                echo json_encode($resultado);
+                break;
+            }
+
+            guardarHistorial('añadir', $resultado);
 
             echo json_encode([
                 'idTemporada' => $idTemporada,
@@ -240,6 +272,13 @@ switch ($_POST['orden']) {
         if (!$resultado) {
             $resultado = $usuarioxTemporada->agregarPend();
 
+            if (is_array($resultado)) {
+                echo json_encode($resultado);
+                break;
+            }
+
+            guardarHistorial('añadirPend', $resultado);
+
             echo json_encode([
                 'idTemporada' => $idTemporada,
                 'idUsuarioTemporada' => $resultado
@@ -263,6 +302,11 @@ switch ($_POST['orden']) {
         $usuarioxTemporada->idUsuario = $_SESSION['idUsuario'];
         $usuarioxTemporada->favTemporada = $_POST['favTemporada'];
         $resultado = $usuarioxTemporada->favorita();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial($_POST['favTemporada'] == 1 ? 'fav' : 'desfav', $_POST['idUsuarioTemporada']);
+        }
+
         echo json_encode($resultado);
         break;
 
@@ -286,7 +330,14 @@ switch ($_POST['orden']) {
         $usuarioxTemporada->idUsuarioTemporada = $_POST['idUsuarioTemporada'];
         $usuarioxTemporada->idUsuario = $_SESSION['idUsuario'];
         $usuarioxTemporada->ratingTemporada = $_POST['ratingTemporada'];
-        echo json_encode($usuarioxTemporada->editarVal());
+
+        $resultado = $usuarioxTemporada->editarVal();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarVal', $_POST['idUsuarioTemporada']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'editarFecha':
@@ -295,7 +346,13 @@ switch ($_POST['orden']) {
         $usuarioxTemporada->idUsuario = $_SESSION['idUsuario'];
         $usuarioxTemporada->fechaTemporada = empty($_POST['fechaTemporada']) ? null : $_POST['fechaTemporada'];
 
-        echo json_encode($usuarioxTemporada->editarFecha());
+        $resultado = $usuarioxTemporada->editarFecha();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarFecha', $_POST['idUsuarioTemporada']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'editarNotas':
@@ -304,7 +361,13 @@ switch ($_POST['orden']) {
         $usuarioxTemporada->idUsuario = $_SESSION['idUsuario'];
         $usuarioxTemporada->notasTemporada = empty($_POST['notasTemporada']) ? null : $_POST['notasTemporada'];
 
-        echo json_encode($usuarioxTemporada->editarNotas());
+        $resultado = $usuarioxTemporada->editarNotas();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarNotas', $_POST['idUsuarioTemporada']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'agregarPendTabla':
@@ -316,14 +379,36 @@ switch ($_POST['orden']) {
         $usuarioxTemporada->favTemporada = $_POST['favTemporada'];
         $usuarioxTemporada->idUsuario = $_SESSION['idUsuario'];
 
-        echo json_encode($usuarioxTemporada->agregarPendTabla());
+        $resultado = $usuarioxTemporada->agregarPendTabla();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('añadir', $_POST['idUsuarioTemporada']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'eliminar':
         $usuarioxTemporada = new UsuarioxTemporada();
         $usuarioxTemporada->idUsuarioTemporada = $_POST['idUsuarioTemporada'];
         $usuarioxTemporada->idUsuario = $_SESSION['idUsuario'];
-        echo json_encode($usuarioxTemporada->eliminar());
+
+        // Guardamos el nombre antes de eliminar, porque después ya no se podrá consultar
+        $nombre = $usuarioxTemporada->nombre();
+
+        if (is_array($nombre)) {
+            echo json_encode($nombre);
+            break;
+        }
+
+        $resultado = $usuarioxTemporada->eliminar();
+
+        // Solo se guarda en el historial si realmente se eliminó
+        if (!isset($resultado['error']) && $nombre) {
+            guardarHistorial('eliminar', $_POST['idUsuarioTemporada'], $nombre);
+        }
+
+        echo json_encode($resultado);
         break;
 
     default:

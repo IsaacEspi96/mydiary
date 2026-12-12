@@ -353,6 +353,40 @@ class UsuarioxSerie
         } // Fin else
     } // Fin comprobar()
 
+    public function nombre()
+    {
+
+        $conexion = conexionBD();
+
+        if (is_array($conexion)) {
+            return $conexion;
+        } else {
+            try {
+                $consulta = $conexion->prepare("SELECT p.nombreSerie FROM usuariosxseries up INNER JOIN series p ON up.idSerie = p.idSerie WHERE up.idUsuarioSerie = :idUsuarioSerie AND up.idUsuario = :idUsuario");
+
+                $consulta->bindParam(':idUsuarioSerie', $this->idUsuarioSerie);
+                $consulta->bindParam(':idUsuario', $this->idUsuario);
+                $consulta->execute();
+
+                $resultado = $consulta->fetch(PDO::FETCH_ASSOC);
+
+                if ($resultado) {
+                    return $resultado['nombreSerie'];
+                } else {
+                    return false;
+                }
+            } catch (PDOException $error) {
+                $respuesta = [
+                    'error' => 'Ocurrió un error al recoger el nombre de la serie seleccionada.',
+                    'error_tecnico' => $error
+                ];
+
+                $conexion = null;
+                return $respuesta;
+            }
+        } // Fin else
+    } // Fin nombre()
+
     function editarVal()
     {
         $conexion = conexionBD();

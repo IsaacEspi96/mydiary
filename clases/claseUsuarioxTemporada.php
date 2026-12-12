@@ -263,7 +263,7 @@ class UsuarioxTemporada
             return $conexion;
         } else {
             try {
-                
+
                 if (is_numeric($busqueda)) {
 
                     $consulta = $conexion->prepare("SELECT p.idTemporada, p.idApi, p.idSerie, p.nombreTemporada, p.numeroTemporada, p.directorTemporada, p.guionistaTemporada, p.actorTemporada, p.episodiosTemporada, p.anoTemporada, p.ratingAvgTemporada, p.posterTemporada, p.sinopsisTemporada, up.idUsuarioTemporada, up.idUsuario, up.idTemporada, up.ratingTemporada, up.favTemporada, up.pendienteTemporada, up.fechaTemporada, up.notasTemporada FROM usuariosxtemporadas up INNER JOIN seriestemporadas p ON up.idTemporada = p.idTemporada WHERE p.anoTemporada=:ano AND up.idUsuario=:idUsuario ORDER BY up.ratingTemporada DESC, up.fechaTemporada DESC, up.idUsuarioTemporada DESC");
@@ -357,6 +357,40 @@ class UsuarioxTemporada
             }
         } // Fin else
     } // Fin comprobar()
+
+    public function nombre()
+    {
+
+        $conexion = conexionBD();
+
+        if (is_array($conexion)) {
+            return $conexion;
+        } else {
+            try {
+                $consulta = $conexion->prepare("SELECT p.nombreTemporada FROM usuariosxtemporadas up INNER JOIN seriestemporadas p ON up.idTemporada = p.idTemporada WHERE up.idUsuarioTemporada = :idUsuarioTemporada AND up.idUsuario = :idUsuario");
+
+                $consulta->bindParam(':idUsuarioTemporada', $this->idUsuarioTemporada);
+                $consulta->bindParam(':idUsuario', $this->idUsuario);
+                $consulta->execute();
+
+                $resultado = $consulta->fetch(PDO::FETCH_ASSOC);
+
+                if ($resultado) {
+                    return $resultado['nombreTemporada'];
+                } else {
+                    return false;
+                }
+            } catch (PDOException $error) {
+                $respuesta = [
+                    'error' => 'Ocurrió un error al recoger el nombre de la temporada seleccionada.',
+                    'error_tecnico' => $error
+                ];
+
+                $conexion = null;
+                return $respuesta;
+            }
+        } // Fin else
+    } // Fin nombre()
 
     function editarVal()
     {
