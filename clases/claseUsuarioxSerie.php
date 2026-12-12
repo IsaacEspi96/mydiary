@@ -249,7 +249,7 @@ class UsuarioxSerie
         } // Fin else
     } // Fin agregarPend()
 
-    public function buscar()
+    public function buscar($busqueda)
     {
         $conexion = conexionBD();
 
@@ -257,7 +257,6 @@ class UsuarioxSerie
             return $conexion;
         } else {
             try {
-                $busqueda = $_POST['busqueda'];
 
                 if (is_numeric($busqueda)) {
 
@@ -266,7 +265,7 @@ class UsuarioxSerie
                     $consulta->bindParam(':ano', $busqueda);
                     $consulta->bindParam(':idUsuario', $this->idUsuario);
                 } else {
-                    $busquedaParcial = "%" . $_POST['busqueda'] . "%";
+                    $busquedaParcial = "%" . $busqueda . "%";
 
                     $consulta = $conexion->prepare("SELECT p.idSerie, p.idApi, p.nombreSerie, p.creadorSerie, p.directorSerie, p.actorSerie, p.guionistaSerie, p.companiaSerie, p.generoSerie, p.anoSerie, p.temporadasSerie, p.episodiosSerie, p.ratingAvgSerie, p.paisSerie, p.idiomaSerie, p.posterSerie, p.sinopsisSerie, up.idUsuarioSerie, up.idUsuario, up.idSerie, up.ratingSerie, up.favSerie, up.pendienteSerie, up.fechaSerie, up.estadoSerie, up.notasSerie FROM usuariosxseries up INNER JOIN series p ON up.idSerie = p.idSerie WHERE up.idUsuario=:idUsuario AND (p.nombreSerie LIKE :nombre OR p.creadorSerie LIKE :creador OR p.directorSerie LIKE :director) ORDER BY up.ratingSerie DESC, up.fechaSerie DESC, up.idUsuarioSerie DESC");
 

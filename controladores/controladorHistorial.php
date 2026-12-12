@@ -3,10 +3,6 @@ require_once __DIR__ . '/../includes/arranque.php';
 require_once __DIR__ . '/../includes/comprobarSesion.php';
 require_once __DIR__ . '/../clases/claseHistorial.php';
 
-require_once __DIR__ . '/../clases/claseUsuarioxPelicula.php';
-require_once __DIR__ . '/../clases/clasePelicula.php';
-require_once __DIR__ . '/../clases/claseApiPelicula.php';
-
 require_once __DIR__ . '/../clases/claseUsuarioxSerie.php';
 require_once __DIR__ . '/../clases/claseSerie.php';
 require_once __DIR__ . '/../clases/claseUsuarioxTemporada.php';
@@ -27,35 +23,6 @@ comprobarSesion();
 
 switch ($_POST['orden']) {
 
-    case 'agregarPelicula':
-        $historial = new Historial();
-        $historial->idUsuario = $_SESSION['idUsuario'];
-        $historial->accionHistorial = $_POST['accion'];
-        $historial->idUsuarioPelicula = empty($_POST['idUsuarioPelicula']) ? null : $_POST['idUsuarioPelicula'];
-
-        $usuarioxPelicula = new UsuarioxPelicula();
-        $usuarioxPelicula->idUsuarioPelicula = $_POST['idUsuarioPelicula'];
-        $usuarioxPelicula->idUsuario = $_SESSION['idUsuario'];
-        $resultado1 = $usuarioxPelicula->comprobar();
-
-        if (isset($resultado1['error'])) {
-            echo json_encode($resultado1);
-            break;
-        }
-
-        $peli = new Pelicula();
-        $peli->idPelicula = $resultado1[0]['idPelicula'];
-        $resultado2 = $peli->comprobar();
-
-        if (isset($resultado2['error'])) {
-            echo json_encode($resultado2);
-            break;
-        }
-
-        $historial->nombreHistorial = $resultado2[0]['nombrePelicula'];
-        echo json_encode($historial->agregarPelicula());
-
-        break;
 
     case 'listarPelicula':
         $historial = new Historial();

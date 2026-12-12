@@ -1108,6 +1108,12 @@ function mostrarHistorial() {
 } // Fin mostrarHistorial()
 
 function agregarHistorial(accion, id) {
+  // Las películas ya guardan su historial en el servidor, aquí solo actualizamos la lista
+  if (tipoContenido == "pelicula") {
+    mostrarHistorial();
+    return $.Deferred().resolve().promise();
+  }
+
   return $.ajax({
     method: "POST",
     url: "controladores/controladorHistorial.php",

@@ -1610,6 +1610,7 @@ $(document).ready(function(){
                     console.log(respuesta.error_tecnico);
                 }else{
                     mostrarExito(respuesta.exito);
+                    mostrarHistorial();
                     if(tablaActual=='pendientes'){
                         tablaPendientes();
                     }else{

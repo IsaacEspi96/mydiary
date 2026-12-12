@@ -236,7 +236,7 @@ switch ($_POST['orden']) {
 
         $usuarioxLibro = new UsuarioxLibro();
         $usuarioxLibro->idUsuario = $_SESSION['idUsuario'];
-        $lista = $usuarioxLibro->buscar();
+        $lista = $usuarioxLibro->buscar(trim($_POST['busqueda'] ?? ''));
 
         echo json_encode($lista);
 

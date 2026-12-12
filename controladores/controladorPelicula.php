@@ -4,6 +4,31 @@ require_once __DIR__ . '/../includes/comprobarSesion.php';
 require_once __DIR__ . '/../clases/clasePelicula.php';
 require_once __DIR__ . '/../clases/claseUsuarioxPelicula.php';
 require_once __DIR__ . '/../clases/claseApiPelicula.php';
+require_once __DIR__ . '/../clases/claseHistorial.php';
+
+function guardarHistorial($accion, $idUsuarioPelicula, $nombre = null)
+{
+
+    if ($nombre === null) {
+        $usuarioxPelicula = new UsuarioxPelicula();
+        $usuarioxPelicula->idUsuarioPelicula = $idUsuarioPelicula;
+        $usuarioxPelicula->idUsuario = $_SESSION['idUsuario'];
+        $nombre = $usuarioxPelicula->nombre();
+    }
+
+    // Si no se encuentra el nombre o hubo un error, no se guarda nada en el historial
+    if (!$nombre || is_array($nombre)) {
+        return false;
+    }
+
+    $historial = new Historial();
+    $historial->idUsuario = $_SESSION['idUsuario'];
+    $historial->accionHistorial = $accion;
+    $historial->idUsuarioPelicula = $idUsuarioPelicula;
+    $historial->nombreHistorial = $nombre;
+
+    return $historial->agregarPelicula();
+} // Fin guardarHistorial()
 
 comprobarSesion();
 
@@ -49,6 +74,14 @@ switch ($_POST['orden']) {
             $usuarioxPelicula->notasPelicula = empty($_POST['notasPelicula']) ? null : $_POST['notasPelicula'];
             $usuarioxPelicula->favPelicula = $_POST['favPelicula'];
             $resultado = $usuarioxPelicula->agregar();
+
+            // agregar() devuelve el id del nuevo registro, o un array si hubo un error
+            if (is_array($resultado)) {
+                echo json_encode($resultado);
+                break;
+            }
+
+            guardarHistorial('añadir', $resultado);
 
             echo json_encode([
                 'idPelicula' => $idPelicula,
@@ -158,6 +191,13 @@ switch ($_POST['orden']) {
         if (!$resultado) {
             $resultado = $usuarioxPelicula->agregarPend();
 
+            if (is_array($resultado)) {
+                echo json_encode($resultado);
+                break;
+            }
+
+            guardarHistorial('añadirPend', $resultado);
+
             echo json_encode([
                 'idPelicula' => $idPelicula,
                 'idUsuarioPelicula' => $resultado
@@ -170,7 +210,7 @@ switch ($_POST['orden']) {
     case 'buscar':
         $usuarioxPelicula = new UsuarioxPelicula();
         $usuarioxPelicula->idUsuario = $_SESSION['idUsuario'];
-        $lista = $usuarioxPelicula->buscar();
+        $lista = $usuarioxPelicula->buscar(trim($_POST['busqueda'] ?? ''));
         echo json_encode($lista);
         break;
 
@@ -180,6 +220,11 @@ switch ($_POST['orden']) {
         $usuarioxPelicula->idUsuario = $_SESSION['idUsuario'];
         $usuarioxPelicula->favPelicula = $_POST['favPelicula'];
         $resultado = $usuarioxPelicula->favorita();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial($_POST['favPelicula'] == 1 ? 'fav' : 'desfav', $_POST['idUsuarioPelicula']);
+        }
+
         echo json_encode($resultado);
         break;
 
@@ -203,7 +248,13 @@ switch ($_POST['orden']) {
         $usuarioxPelicula->idUsuarioPelicula = $_POST['idUsuarioPelicula'];
         $usuarioxPelicula->idUsuario = $_SESSION['idUsuario'];
         $usuarioxPelicula->ratingPelicula = $_POST['ratingPelicula'];
-        echo json_encode($usuarioxPelicula->editarVal());
+        $resultado = $usuarioxPelicula->editarVal();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarVal', $_POST['idUsuarioPelicula']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'editarFecha':
@@ -212,7 +263,13 @@ switch ($_POST['orden']) {
         $usuarioxPelicula->idUsuario = $_SESSION['idUsuario'];
         $usuarioxPelicula->fechaPelicula = empty($_POST['fechaPelicula']) ? null : $_POST['fechaPelicula'];
 
-        echo json_encode($usuarioxPelicula->editarFecha());
+        $resultado = $usuarioxPelicula->editarFecha();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarFecha', $_POST['idUsuarioPelicula']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'editarNotas':
@@ -221,7 +278,13 @@ switch ($_POST['orden']) {
         $usuarioxPelicula->idUsuario = $_SESSION['idUsuario'];
         $usuarioxPelicula->notasPelicula = empty($_POST['notasPelicula']) ? null : $_POST['notasPelicula'];
 
-        echo json_encode($usuarioxPelicula->editarNotas());
+        $resultado = $usuarioxPelicula->editarNotas();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarNotas', $_POST['idUsuarioPelicula']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'agregarPendTabla':
@@ -233,14 +296,36 @@ switch ($_POST['orden']) {
         $usuarioxPelicula->favPelicula = $_POST['favPelicula'];
         $usuarioxPelicula->idUsuario = $_SESSION['idUsuario'];
 
-        echo json_encode($usuarioxPelicula->agregarPendTabla());
+        $resultado = $usuarioxPelicula->agregarPendTabla();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('añadir', $_POST['idUsuarioPelicula']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'eliminar':
         $usuarioxPelicula = new UsuarioxPelicula();
         $usuarioxPelicula->idUsuarioPelicula = $_POST['idUsuarioPelicula'];
         $usuarioxPelicula->idUsuario = $_SESSION['idUsuario'];
-        echo json_encode($usuarioxPelicula->eliminar());
+
+        // Guardamos el nombre antes de eliminar, porque después ya no se podrá consultar
+        $nombre = $usuarioxPelicula->nombre();
+
+        if (is_array($nombre)) {
+            echo json_encode($nombre);
+            break;
+        }
+
+        $resultado = $usuarioxPelicula->eliminar();
+
+        // Solo se guarda en el historial si realmente se eliminó
+        if (!isset($resultado['error']) && $nombre) {
+            guardarHistorial('eliminar', $_POST['idUsuarioPelicula'], $nombre);
+        }
+
+        echo json_encode($resultado);
         break;
 
     default:

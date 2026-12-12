@@ -249,7 +249,7 @@ class UsuarioxLibro
         } // Fin else
     } // Fin agregarPend()
 
-    public function buscar()
+    public function buscar($busqueda)
     {
         $conexion = conexionBD();
 
@@ -257,7 +257,6 @@ class UsuarioxLibro
             return $conexion;
         } else {
             try {
-                $busqueda = $_POST['busqueda'];
 
                 if (is_numeric($busqueda)) {
 
@@ -266,7 +265,7 @@ class UsuarioxLibro
                     $consulta->bindParam(':ano', $busqueda);
                     $consulta->bindParam(':idUsuario', $this->idUsuario);
                 } else {
-                    $busquedaParcial = "%" . $_POST['busqueda'] . "%";
+                    $busquedaParcial = "%" . $busqueda . "%";
 
                     $consulta = $conexion->prepare("SELECT p.idLibro, p.idApi, p.nombreLibro, p.autorLibro, p.anoLibro, p.generoLibro, p.temaLibro, p.paginasLibro, p.edicionesLibro, p.idiomaLibro, p.ratingAvgLibro, p.posterLibro, p.sinopsisLibro, up.idUsuarioLibro, up.idUsuario, up.idLibro, up.fechaLibro, up.ratingLibro, up.favLibro, up.pendienteLibro, up.notasLibro, up.fechaInicioLibro FROM usuariosxlibros up INNER JOIN libros p ON up.idLibro = p.idLibro WHERE idUsuario=:idUsuario AND (p.nombreLibro LIKE :nombre OR p.autorLibro LIKE :autor) ORDER BY up.ratingLibro DESC, up.fechaLibro DESC, up.idUsuarioLibro DESC");
 

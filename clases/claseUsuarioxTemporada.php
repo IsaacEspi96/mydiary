@@ -255,7 +255,7 @@ class UsuarioxTemporada
         } // Fin else
     } // Fin agregarPend()
 
-    public function buscar()
+    public function buscar($busqueda)
     {
         $conexion = conexionBD();
 
@@ -263,8 +263,7 @@ class UsuarioxTemporada
             return $conexion;
         } else {
             try {
-                $busqueda = $_POST['busqueda'];
-
+                
                 if (is_numeric($busqueda)) {
 
                     $consulta = $conexion->prepare("SELECT p.idTemporada, p.idApi, p.idSerie, p.nombreTemporada, p.numeroTemporada, p.directorTemporada, p.guionistaTemporada, p.actorTemporada, p.episodiosTemporada, p.anoTemporada, p.ratingAvgTemporada, p.posterTemporada, p.sinopsisTemporada, up.idUsuarioTemporada, up.idUsuario, up.idTemporada, up.ratingTemporada, up.favTemporada, up.pendienteTemporada, up.fechaTemporada, up.notasTemporada FROM usuariosxtemporadas up INNER JOIN seriestemporadas p ON up.idTemporada = p.idTemporada WHERE p.anoTemporada=:ano AND up.idUsuario=:idUsuario ORDER BY up.ratingTemporada DESC, up.fechaTemporada DESC, up.idUsuarioTemporada DESC");
@@ -272,7 +271,7 @@ class UsuarioxTemporada
                     $consulta->bindParam(':ano', $busqueda);
                     $consulta->bindParam(':idUsuario', $this->idUsuario);
                 } else {
-                    $busquedaParcial = "%" . $_POST['busqueda'] . "%";
+                    $busquedaParcial = "%" . $busqueda . "%";
 
                     $consulta = $conexion->prepare("SELECT p.idTemporada, p.idApi, p.idSerie, p.nombreTemporada, p.numeroTemporada, p.directorTemporada, p.guionistaTemporada, p.actorTemporada, p.episodiosTemporada, p.anoTemporada, p.ratingAvgTemporada, p.posterTemporada, p.sinopsisTemporada, up.idUsuarioTemporada, up.idUsuario, up.idTemporada, up.ratingTemporada, up.favTemporada, up.pendienteTemporada, up.fechaTemporada, up.notasTemporada FROM usuariosxtemporadas up INNER JOIN seriestemporadas p ON up.idTemporada = p.idTemporada WHERE up.idUsuario=:idUsuario AND (p.nombreTemporada LIKE :nombre OR p.directorTemporada LIKE :director) ORDER BY up.ratingTemporada DESC, up.fechaTemporada DESC, up.idUsuarioTemporada DESC");
 

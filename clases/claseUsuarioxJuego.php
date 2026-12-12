@@ -252,7 +252,7 @@ class UsuarioxJuego
         } // Fin else
     } // Fin agregarPend()
 
-    public function buscar()
+    public function buscar($busqueda)
     {
         $conexion = conexionBD();
 
@@ -260,7 +260,6 @@ class UsuarioxJuego
             return $conexion;
         } else {
             try {
-                $busqueda = $_POST['busqueda'];
 
                 if (is_numeric($busqueda)) {
 
@@ -269,7 +268,7 @@ class UsuarioxJuego
                     $consulta->bindParam(':ano', $busqueda);
                     $consulta->bindParam(':idUsuario', $this->idUsuario);
                 } else {
-                    $busquedaParcial = "%" . $_POST['busqueda'] . "%";
+                    $busquedaParcial = "%" . $busqueda . "%";
 
                     $consulta = $conexion->prepare("SELECT p.idJuego, p.idApi, p.nombreJuego, p.desarrolladorJuego, p.editorJuego, p.anoJuego, p.franquiciaJuego, p.generoJuego, p.plataformasJuego, p.dlcJuego, p.expansionJuego, p.duracionJuego, p.ratingAvgJuego, p.posterJuego, p.sinopsisJuego, up.idUsuarioJuego, up.idUsuario, up.idJuego, up.fechaJuego, up.ratingJuego, up.favJuego, up.pendienteJuego, up.notasJuego, up.plataformaJuego, up.fechaInicioJuego FROM usuariosxjuegos up INNER JOIN juegos p ON up.idJuego = p.idJuego WHERE up.idUsuario=:idUsuario AND (p.nombreJuego LIKE :nombre OR p.desarrolladorJuego LIKE :desarrollador) ORDER BY up.ratingJuego DESC, up.fechaJuego DESC, up.idUsuarioJuego DESC");
 

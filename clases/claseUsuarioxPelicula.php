@@ -244,7 +244,7 @@ class UsuarioxPelicula
         } // Fin else
     } // Fin agregarPend()
 
-    public function buscar()
+    public function buscar($busqueda)
     {
         $conexion = conexionBD();
 
@@ -252,7 +252,6 @@ class UsuarioxPelicula
             return $conexion;
         } else {
             try {
-                $busqueda = $_POST['busqueda'];
 
                 if (is_numeric($busqueda)) {
 
@@ -261,7 +260,7 @@ class UsuarioxPelicula
                     $consulta->bindParam(':ano', $busqueda);
                     $consulta->bindParam(':idUsuario', $this->idUsuario);
                 } else {
-                    $busquedaParcial = "%" . $_POST['busqueda'] . "%";
+                    $busquedaParcial = "%" . $busqueda . "%";
 
                     $consulta = $conexion->prepare("SELECT p.idPelicula, p.idApi, p.nombrePelicula, p.directorPelicula, p.actorPelicula, p.guionistaPelicula, p.generoPelicula, p.anoPelicula, p.companiaPelicula, p.duracionPelicula, p.posterPelicula, p.ratingAvgPelicula, p.paisPelicula, p.idiomaPelicula, p.sinopsisPelicula, up.idUsuarioPelicula, up.idUsuario, up.idPelicula, up.ratingPelicula, up.favPelicula, up.pendientePelicula, up.fechaPelicula, up.notasPelicula FROM usuariosxpeliculas up INNER JOIN peliculas p ON up.idPelicula = p.idPelicula WHERE up.idUsuario=:idUsuario AND (p.nombrePelicula LIKE :nombre OR p.directorPelicula LIKE :director) ORDER BY up.ratingPelicula DESC, up.fechaPelicula DESC, up.idUsuarioPelicula DESC");
 
@@ -347,6 +346,40 @@ class UsuarioxPelicula
             }
         } // Fin else
     } // Fin comprobar()
+
+    public function nombre()
+    {
+
+        $conexion = conexionBD();
+
+        if (is_array($conexion)) {
+            return $conexion;
+        } else {
+            try {
+                $consulta = $conexion->prepare("SELECT p.nombrePelicula FROM usuariosxpeliculas up INNER JOIN peliculas p ON up.idPelicula = p.idPelicula WHERE up.idUsuarioPelicula = :idUsuarioPelicula AND up.idUsuario = :idUsuario");
+
+                $consulta->bindParam(':idUsuarioPelicula', $this->idUsuarioPelicula);
+                $consulta->bindParam(':idUsuario', $this->idUsuario);
+                $consulta->execute();
+
+                $resultado = $consulta->fetch(PDO::FETCH_ASSOC);
+
+                if ($resultado) {
+                    return $resultado['nombrePelicula'];
+                } else {
+                    return false;
+                }
+            } catch (PDOException $error) {
+                $respuesta = [
+                    'error' => 'Ocurrió un error al recoger el nombre de la película seleccionada.',
+                    'error_tecnico' => $error
+                ];
+
+                $conexion = null;
+                return $respuesta;
+            }
+        } // Fin else
+    } // Fin nombre()
 
     function editarVal()
     {

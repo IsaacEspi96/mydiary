@@ -253,7 +253,7 @@ switch ($_POST['orden']) {
     case 'buscar':
         $usuarioxTemporada = new UsuarioxTemporada();
         $usuarioxTemporada->idUsuario = $_SESSION['idUsuario'];
-        $lista = $usuarioxTemporada->buscar();
+        $lista = $usuarioxTemporada->buscar(trim($_POST['busqueda'] ?? ''));
         echo json_encode($lista);
         break;
 

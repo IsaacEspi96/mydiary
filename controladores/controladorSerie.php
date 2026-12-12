@@ -205,7 +205,7 @@ switch ($_POST['orden']) {
     case 'buscar':
         $usuarioxSerie = new UsuarioxSerie();
         $usuarioxSerie->idUsuario = $_SESSION['idUsuario'];
-        $lista = $usuarioxSerie->buscar();
+        $lista = $usuarioxSerie->buscar(trim($_POST['busqueda'] ?? ''));
         echo json_encode($lista);
         break;
 
