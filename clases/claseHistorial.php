@@ -138,7 +138,7 @@ class Historial
                 return $conexion->lastInsertId();
             } catch (PDOException $error) {
                 $respuesta = [
-                    'error' => 'Ocurrió un error al agregar la acción al historial de series.',
+                    'error' => 'Ocurrió un error al agregar la acción al historial de temporadas.',
                     'error_tecnico' => $error
                 ];
 
@@ -168,7 +168,7 @@ class Historial
                 return $conexion->lastInsertId();
             } catch (PDOException $error) {
                 $respuesta = [
-                    'error' => 'Ocurrió un error al agregar la acción al historial de series.',
+                    'error' => 'Ocurrió un error al agregar la acción al historial de episodios.',
                     'error_tecnico' => $error
                 ];
 

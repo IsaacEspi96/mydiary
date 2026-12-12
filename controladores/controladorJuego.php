@@ -31,6 +31,7 @@ function guardarHistorial($accion, $idUsuarioJuego, $nombre = null)
 } // Fin guardarHistorial()
 
 comprobarSesion();
+validarPeticion();
 
 switch ($_POST['orden']) {
 

@@ -1,7 +1,6 @@
 <?php
 
 require_once __DIR__ . '/../includes/conexionBD.php';
-require_once __DIR__ . '/claseApiLibro.php';
 
 class UsuarioxLibro
 {
@@ -405,7 +404,7 @@ class UsuarioxLibro
                 $consulta->execute();
 
                 $respuesta = [
-                    'exito' => 'Se editó correctamente la valoración del vlibro.',
+                    'exito' => 'Se editó correctamente la valoración del libro.',
                     'exito_tecnico' => $this->ratingLibro
                 ];
                 return $respuesta;
@@ -441,13 +440,13 @@ class UsuarioxLibro
                 $consulta->execute();
 
                 $respuesta = [
-                    'exito' => 'Se editó correctamente la fecha de visualización del libro.',
+                    'exito' => 'Se editó correctamente las fechas de visualización del libro.',
                     'exito_tecnico' => $this->fechaLibro
                 ];
                 return $respuesta;
             } catch (PDOException $error) {
                 $respuesta = [
-                    'error' => 'Ocurrió un error al editar la fecha de visualización del libro.',
+                    'error' => 'Ocurrió un error al editar las fechas de visualización del libro.',
                     'error_tecnico' => $error
                 ];
 
@@ -477,7 +476,7 @@ class UsuarioxLibro
 
                 $respuesta = [
                     'exito' => 'Se editó correctamente las notas del libro.',
-                    'exito_tecnico' => $this->fechaLibro
+                    'exito_tecnico' => $this->notasLibro
                 ];
                 return $respuesta;
             } catch (PDOException $error) {

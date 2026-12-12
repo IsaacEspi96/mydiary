@@ -19,14 +19,12 @@ class ApiLibro
 
         if (curl_errno($curl)) {
             $error = curl_error($curl);
-            curl_close($curl);
+
             return [
                 'error' => 'No se pudo realizar la petición a Open Library.',
                 'error_tecnico' => $error
             ];
         }
-
-        curl_close($curl);
 
         $resultado = json_decode($respuesta, true);
 
@@ -583,7 +581,6 @@ class ApiLibro
         $imagen = curl_exec($ch);
 
         $codigoHTTP = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         // Comprobamos que la descarga haya funcionado.
         if ($imagen === false || $codigoHTTP < 200 || $codigoHTTP >= 300 || empty($imagen)) {

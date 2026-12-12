@@ -1,7 +1,6 @@
 <?php
 
 require_once __DIR__ . '/../includes/conexionBD.php';
-require_once __DIR__ . '/claseApiSerie.php';
 
 class UsuarioxTemporada
 {
@@ -316,8 +315,8 @@ class UsuarioxTemporada
 
                 return [
                     'exito' => true,
-                    'idUsuarioSerie' => $this->idUsuarioTemporada,
-                    'favSerie' => $this->favTemporada
+                    'idUsuarioTemporada' => $this->idUsuarioTemporada,
+                    'favTemporada' => $this->favTemporada
                 ];
             } catch (PDOException $error) {
                 $respuesta = [
@@ -482,7 +481,7 @@ class UsuarioxTemporada
 
                 $respuesta = [
                     'exito' => 'Se editó correctamente las notas de la temporada.',
-                    'exito_tecnico' => $this->fechaTemporada
+                    'exito_tecnico' => $this->notasTemporada
                 ];
                 return $respuesta;
             } catch (PDOException $error) {

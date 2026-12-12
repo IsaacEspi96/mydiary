@@ -24,15 +24,12 @@ class ApiPelicula
 
         if (curl_errno($curl)) {
             $error = curl_error($curl);
-            curl_close($curl);
 
             return [
                 'error' => 'No se pudo realizar la petición a TMDB.',
                 'error_tecnico' => $error
             ];
         }
-
-        curl_close($curl);
 
         return $respuesta;
     } // Fin peticion()

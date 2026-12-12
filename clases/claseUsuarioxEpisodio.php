@@ -1,7 +1,6 @@
 <?php
 
 require_once __DIR__ . '/../includes/conexionBD.php';
-require_once __DIR__ . '/claseApiSerie.php';
 
 class UsuarioxEpisodio
 {
@@ -473,7 +472,7 @@ class UsuarioxEpisodio
 
                 $respuesta = [
                     'exito' => 'Se editó correctamente las notas del episodio.',
-                    'exito_tecnico' => $this->fechaEpisodio
+                    'exito_tecnico' => $this->notasEpisodio
                 ];
                 return $respuesta;
             } catch (PDOException $error) {

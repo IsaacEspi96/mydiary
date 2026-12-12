@@ -4,6 +4,7 @@ require_once __DIR__ . '/../includes/comprobarSesion.php';
 require_once __DIR__ . '/../clases/claseHistorial.php';
 
 comprobarSesion();
+validarPeticion();
 
 switch ($_POST['orden']) {
 

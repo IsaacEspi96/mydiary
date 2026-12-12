@@ -1,7 +1,6 @@
 <?php
 
 require_once __DIR__ . '/../includes/conexionBD.php';
-require_once __DIR__ . '/claseApiSerie.php';
 
 class Serie
 {
@@ -80,7 +79,7 @@ class Serie
     {
 
         // Miramos si existe
-        $idSerie = $this->existe($this->idApi);
+        $idSerie = $this->existe();
 
         // Si no existe la creamos, y devolvemos el último idSerie insertado
         // Si existe devolvemos el idSerie correspondiente

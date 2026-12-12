@@ -1,7 +1,6 @@
 <?php
 
 require_once __DIR__ . '/../includes/conexionBD.php';
-require_once __DIR__ . '/claseApiJuego.php';
 
 class UsuarioxJuego
 {
@@ -444,13 +443,13 @@ class UsuarioxJuego
                 $consulta->execute();
 
                 $respuesta = [
-                    'exito' => 'Se editó correctamente la fecha de visualización del videojuego.',
+                    'exito' => 'Se editó correctamente las fechas de visualización del videojuego.',
                     'exito_tecnico' => $this->fechaJuego
                 ];
                 return $respuesta;
             } catch (PDOException $error) {
                 $respuesta = [
-                    'error' => 'Ocurrió un error al editar la fecha de visualización del videojuego.',
+                    'error' => 'Ocurrió un error al editar las fechas de visualización del videojuego.',
                     'error_tecnico' => $error
                 ];
 
@@ -515,7 +514,7 @@ class UsuarioxJuego
 
                 $respuesta = [
                     'exito' => 'Se editó correctamente las notas del videojuego.',
-                    'exito_tecnico' => $this->fechaJuego
+                    'exito_tecnico' => $this->notasJuego
                 ];
                 return $respuesta;
             } catch (PDOException $error) {

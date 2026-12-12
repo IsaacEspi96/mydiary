@@ -31,6 +31,7 @@ function guardarHistorial($accion, $idUsuarioPelicula, $nombre = null)
 } // Fin guardarHistorial()
 
 comprobarSesion();
+validarPeticion();
 
 switch ($_POST['orden']) {
 

@@ -33,6 +33,7 @@ function guardarHistorial($accion, $idUsuarioEpisodio, $nombre = null)
 } // Fin guardarHistorial()
 
 comprobarSesion();
+validarPeticion();
 
 switch ($_POST['orden']) {
 

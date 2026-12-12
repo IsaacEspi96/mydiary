@@ -1,7 +1,6 @@
 <?php
 
 require_once __DIR__ . '/../includes/conexionBD.php';
-require_once __DIR__ . '/claseApiJuego.php';
 
 class Juego
 {
@@ -76,7 +75,7 @@ class Juego
     {
 
         // Miramos si existe
-        $idJuego = $this->existe($this->idApi);
+        $idJuego = $this->existe();
 
         // Si no existe la creamos, y devolvemos el último idJuego insertado
         // Si existe devolvemos el idJuego correspondiente

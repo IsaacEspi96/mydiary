@@ -1,7 +1,6 @@
 <?php
 
 require_once __DIR__ . '/../includes/conexionBD.php';
-require_once __DIR__ . '/claseApiSerie.php';
 
 class Temporada
 {
@@ -72,7 +71,7 @@ class Temporada
     {
 
         // Miramos si existe
-        $idTemporada = $this->existe($this->idApi);
+        $idTemporada = $this->existe();
 
         // Si no existe la creamos, y devolvemos el último idTemporada insertado
         // Si existe devolvemos el idTemporada correspondiente

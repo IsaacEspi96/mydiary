@@ -1,7 +1,6 @@
 <?php
 
 require_once __DIR__ . '/../includes/conexionBD.php';
-require_once __DIR__ . '/claseApiLibro.php';
 
 class Libro
 {
@@ -72,7 +71,7 @@ class Libro
     {
 
         // Miramos si existe
-        $idLibro = $this->existe($this->idApi);
+        $idLibro = $this->existe();
 
         // Si no existe la creamos, y devolvemos el último idLibro insertado
         // Si existe devolvemos el idLibro correspondiente

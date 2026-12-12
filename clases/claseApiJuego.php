@@ -48,8 +48,6 @@ class ApiJuego
 
             $error = curl_error($curl);
 
-            curl_close($curl);
-
             return [
                 'error' => 'No se pudo obtener el token de IGDB.',
                 'error_tecnico' => $error
@@ -57,8 +55,6 @@ class ApiJuego
         }
 
         $codigoHTTP = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-
-        curl_close($curl);
 
         $resultado = json_decode(
             $respuesta,
@@ -126,14 +122,10 @@ class ApiJuego
 
             $error = curl_error($curl);
 
-            curl_close($curl);
-
             return [
                 'error' => $error
             ];
         }
-
-        curl_close($curl);
 
         // Si el token ha caducado o ha quedado invalidado, obtenemos otro
         if ($codigoHTTP == 401) {

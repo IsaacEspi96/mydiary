@@ -32,6 +32,7 @@ function guardarHistorial($accion, $idUsuarioTemporada, $nombre = null)
 } // Fin guardarHistorial()
 
 comprobarSesion();
+validarPeticion();
 
 switch ($_POST['orden']) {
 

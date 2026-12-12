@@ -1,7 +1,6 @@
 <?php
 
 require_once __DIR__ . '/../includes/conexionBD.php';
-require_once __DIR__ . '/claseApiSerie.php';
 
 class Episodio
 {
@@ -25,6 +24,7 @@ class Episodio
         $this->idApi = $idApi;
         $this->idTemporada = $idTemporada;
         $this->nombreEpisodio = $nombreEpisodio;
+        $this->numeroEpisodio = $numeroEpisodio;
         $this->directorEpisodio = $directorEpisodio;
         $this->actorEpisodio = $actorEpisodio;
         $this->guionistaEpisodio = $guionistaEpisodio;
@@ -71,7 +71,7 @@ class Episodio
     {
 
         // Miramos si existe
-        $idEpisodio = $this->existe($this->idApi);
+        $idEpisodio = $this->existe();
 
         // Si no existe la creamos, y devolvemos el último idEpisodio insertado
         // Si existe devolvemos el idEpisodio correspondiente

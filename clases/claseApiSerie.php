@@ -32,15 +32,12 @@ class ApiSerie
 
         if (curl_errno($curl)) {
             $error = curl_error($curl);
-            curl_close($curl);
 
             return [
                 'error' => 'No se pudo realizar la petición a TMDB.',
                 'error_tecnico' => $error
             ];
         }
-
-        curl_close($curl);
 
         $resultado = json_decode($respuesta, true);
 
@@ -302,23 +299,8 @@ class ApiSerie
 
         $url = 'https://api.themoviedb.org/3/tv/' . $idSerie . '/season/' . $numeroTemporada . '?append_to_response=aggregate_credits';
 
-        $datos = $this->peticion($url);
-
-        if (is_array($datos)) {
-            return $datos;
-        }
-
-        $respuesta = json_decode($datos, true);
-
-        if (isset($respuesta['status_code'])) {
-
-            return [
-                'error' => 'TMDB devolvió un error.',
-                'error_tecnico' => $respuesta
-            ];
-        }
-
-        return $respuesta;
+        // peticion() ya devuelve los datos decodificados, o un array con el error si algo falló
+        return $this->peticion($url);
     } // Fin temporada()
 
     public function transformarDatosTemporada($resultado, $nombreSerie)
@@ -470,23 +452,8 @@ class ApiSerie
             . $numeroEpisodio
             . '?append_to_response=credits';
 
-        $datos = $this->peticion($url);
-
-        if (is_array($datos)) {
-            return $datos;
-        }
-
-        $respuesta = json_decode($datos, true);
-
-        if (isset($respuesta['status_code'])) {
-
-            return [
-                'error' => 'TMDB devolvió un error.',
-                'error_tecnico' => $respuesta
-            ];
-        }
-
-        return $respuesta;
+        // peticion() ya devuelve los datos decodificados, o un array con el error si algo falló
+        return $this->peticion($url);
     } // Fin episodio()
 
     public function transformarDatosEpisodio($resultado, $numeroTemporada, $nombreSerie)
