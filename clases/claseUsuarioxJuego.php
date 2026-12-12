@@ -355,6 +355,40 @@ class UsuarioxJuego
         } // Fin else
     } // Fin comprobar()
 
+    public function nombre()
+    {
+
+        $conexion = conexionBD();
+
+        if (is_array($conexion)) {
+            return $conexion;
+        } else {
+            try {
+                $consulta = $conexion->prepare("SELECT p.nombreJuego FROM usuariosxjuegos up INNER JOIN juegos p ON up.idJuego = p.idJuego WHERE up.idUsuarioJuego = :idUsuarioJuego AND up.idUsuario = :idUsuario");
+
+                $consulta->bindParam(':idUsuarioJuego', $this->idUsuarioJuego);
+                $consulta->bindParam(':idUsuario', $this->idUsuario);
+                $consulta->execute();
+
+                $resultado = $consulta->fetch(PDO::FETCH_ASSOC);
+
+                if ($resultado) {
+                    return $resultado['nombreJuego'];
+                } else {
+                    return false;
+                }
+            } catch (PDOException $error) {
+                $respuesta = [
+                    'error' => 'Ocurrió un error al recoger el nombre del videojuego seleccionado.',
+                    'error_tecnico' => $error
+                ];
+
+                $conexion = null;
+                return $respuesta;
+            }
+        } // Fin else
+    } // Fin nombre()
+
     function editarVal()
     {
         $conexion = conexionBD();

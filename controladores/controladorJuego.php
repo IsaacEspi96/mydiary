@@ -4,6 +4,31 @@ require_once __DIR__ . '/../includes/comprobarSesion.php';
 require_once __DIR__ . '/../clases/claseJuego.php';
 require_once __DIR__ . '/../clases/claseUsuarioxJuego.php';
 require_once __DIR__ . '/../clases/claseApiJuego.php';
+require_once __DIR__ . '/../clases/claseHistorial.php';
+
+function guardarHistorial($accion, $idUsuarioJuego, $nombre = null)
+{
+
+    if ($nombre === null) {
+        $usuarioxJuego = new UsuarioxJuego();
+        $usuarioxJuego->idUsuarioJuego = $idUsuarioJuego;
+        $usuarioxJuego->idUsuario = $_SESSION['idUsuario'];
+        $nombre = $usuarioxJuego->nombre();
+    }
+
+    // Si no se encuentra el nombre o hubo un error, no se guarda nada en el historial
+    if (!$nombre || is_array($nombre)) {
+        return false;
+    }
+
+    $historial = new Historial();
+    $historial->idUsuario = $_SESSION['idUsuario'];
+    $historial->accionHistorial = $accion;
+    $historial->idUsuarioJuego = $idUsuarioJuego;
+    $historial->nombreHistorial = $nombre;
+
+    return $historial->agregarJuego();
+} // Fin guardarHistorial()
 
 comprobarSesion();
 
@@ -52,6 +77,14 @@ switch ($_POST['orden']) {
             $usuarioxJuego->notasJuego = empty($_POST['notasJuego']) ? null : $_POST['notasJuego'];
             $usuarioxJuego->favJuego = $_POST['favJuego'];
             $resultado = $usuarioxJuego->agregar();
+
+            // agregar() devuelve el id del nuevo registro, o un array si hubo un error
+            if (is_array($resultado)) {
+                echo json_encode($resultado);
+                break;
+            }
+
+            guardarHistorial('añadir', $resultado);
 
             echo json_encode([
                 'idJuego' => $idJuego,
@@ -162,6 +195,13 @@ switch ($_POST['orden']) {
         if (!$resultado) {
             $resultado = $usuarioxJuego->agregarPend();
 
+            if (is_array($resultado)) {
+                echo json_encode($resultado);
+                break;
+            }
+
+            guardarHistorial('añadirPend', $resultado);
+
             echo json_encode([
                 'idJuego' => $idJuego,
                 'idUsuarioJuego' => $resultado
@@ -184,6 +224,11 @@ switch ($_POST['orden']) {
         $usuarioxJuego->idUsuario = $_SESSION['idUsuario'];
         $usuarioxJuego->favJuego = $_POST['favJuego'];
         $resultado = $usuarioxJuego->favorita();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial($_POST['favJuego'] == 1 ? 'fav' : 'desfav', $_POST['idUsuarioJuego']);
+        }
+
         echo json_encode($resultado);
         break;
 
@@ -207,7 +252,13 @@ switch ($_POST['orden']) {
         $usuarioxJuego->idUsuarioJuego = $_POST['idUsuarioJuego'];
         $usuarioxJuego->idUsuario = $_SESSION['idUsuario'];
         $usuarioxJuego->ratingJuego = $_POST['ratingJuego'];
-        echo json_encode($usuarioxJuego->editarVal());
+        $resultado = $usuarioxJuego->editarVal();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarVal', $_POST['idUsuarioJuego']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'editarFecha':
@@ -217,7 +268,13 @@ switch ($_POST['orden']) {
         $usuarioxJuego->fechaJuego = empty($_POST['fechaJuego']) ? null : $_POST['fechaJuego'];
         $usuarioxJuego->fechaInicioJuego = empty($_POST['fechaInicioJuego']) ? null : $_POST['fechaInicioJuego'];
 
-        echo json_encode($usuarioxJuego->editarFecha());
+        $resultado = $usuarioxJuego->editarFecha();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarFecha', $_POST['idUsuarioJuego']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'editarPlataforma':
@@ -225,7 +282,14 @@ switch ($_POST['orden']) {
         $usuarioxJuego->idUsuarioJuego = $_POST['idUsuarioJuego'];
         $usuarioxJuego->idUsuario = $_SESSION['idUsuario'];
         $usuarioxJuego->plataformaJuego = $_POST['plataformaJuego'];
-        echo json_encode($usuarioxJuego->editarPlataforma());
+
+        $resultado = $usuarioxJuego->editarPlataforma();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarPlataforma', $_POST['idUsuarioJuego']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'editarNotas':
@@ -234,7 +298,13 @@ switch ($_POST['orden']) {
         $usuarioxJuego->idUsuario = $_SESSION['idUsuario'];
         $usuarioxJuego->notasJuego = empty($_POST['notasJuego']) ? null : $_POST['notasJuego'];
 
-        echo json_encode($usuarioxJuego->editarNotas());
+        $resultado = $usuarioxJuego->editarNotas();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('editarNotas', $_POST['idUsuarioJuego']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'agregarPendTabla':
@@ -248,14 +318,36 @@ switch ($_POST['orden']) {
         $usuarioxJuego->favJuego = $_POST['favJuego'];
         $usuarioxJuego->idUsuario = $_SESSION['idUsuario'];
 
-        echo json_encode($usuarioxJuego->agregarPendTabla());
+        $resultado = $usuarioxJuego->agregarPendTabla();
+
+        if (!isset($resultado['error'])) {
+            guardarHistorial('añadir', $_POST['idUsuarioJuego']);
+        }
+
+        echo json_encode($resultado);
         break;
 
     case 'eliminar':
         $usuarioxJuego = new UsuarioxJuego();
         $usuarioxJuego->idUsuarioJuego = $_POST['idUsuarioJuego'];
         $usuarioxJuego->idUsuario = $_SESSION['idUsuario'];
-        echo json_encode($usuarioxJuego->eliminar());
+
+        // Guardamos el nombre antes de eliminar, porque después ya no se podrá consultar
+        $nombre = $usuarioxJuego->nombre();
+
+        if (is_array($nombre)) {
+            echo json_encode($nombre);
+            break;
+        }
+
+        $resultado = $usuarioxJuego->eliminar();
+
+        // Solo se guarda en el historial si realmente se eliminó
+        if (!isset($resultado['error']) && $nombre) {
+            guardarHistorial('eliminar', $_POST['idUsuarioJuego'], $nombre);
+        }
+
+        echo json_encode($resultado);
         break;
 
     default:
