@@ -16,9 +16,27 @@ $tokenCSRF = generarTokenCSRF();
 	<meta name="csrf-token" content="<?php echo $tokenCSRF; ?>">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-	<link rel="stylesheet" href="assetsIndex/css/main.css" />
+	<link rel="stylesheet" href="css/index.css" />
 	<noscript>
-		<link rel="stylesheet" href="assetsIndex/css/noscript.css" />
+		<style>
+			body.is-preload #header {
+				filter: none;
+			}
+
+			body.is-preload #header>* {
+				opacity: 1;
+			}
+
+			body.is-preload #header .content .inner {
+				max-height: none;
+				padding: 3rem 2rem;
+				opacity: 1;
+			}
+
+			body.is-preload #footer {
+				opacity: 1;
+			}
+		</style>
 	</noscript>
 	<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 </head>
