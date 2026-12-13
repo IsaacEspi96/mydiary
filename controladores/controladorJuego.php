@@ -282,7 +282,7 @@ switch ($_POST['orden']) {
         $usuarioxJuego = new UsuarioxJuego();
         $usuarioxJuego->idUsuarioJuego = $_POST['idUsuarioJuego'];
         $usuarioxJuego->idUsuario = $_SESSION['idUsuario'];
-        $usuarioxJuego->plataformaJuego = $_POST['plataformaJuego'];
+        $usuarioxJuego->plataformaJuego = empty($_POST['plataformaJuego']) ? null : $_POST['plataformaJuego'];
 
         $resultado = $usuarioxJuego->editarPlataforma();
 

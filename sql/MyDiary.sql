@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Sep 18, 2026 at 06:58 PM
+-- Generation Time: Dec 12, 2026 at 08:33 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.30
 
@@ -20,8 +20,6 @@ SET time_zone = "+00:00";
 --
 -- Database: `mydiary`
 --
-CREATE DATABASE IF NOT EXISTS `mydiary` DEFAULT CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci;
-USE `mydiary`;
 
 -- --------------------------------------------------------
 
@@ -38,136 +36,10 @@ CREATE TABLE `historial` (
   `idUsuarioEpisodio` int DEFAULT NULL,
   `idUsuarioJuego` int DEFAULT NULL,
   `idUsuarioLibro` int DEFAULT NULL,
-  `nombreHistorial` varchar(1000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `accionHistorial` varchar(100) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci NOT NULL,
+  `nombreHistorial` varchar(1000) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `accionHistorial` varchar(100) COLLATE utf8mb4_es_0900_ai_ci NOT NULL,
   `fechaHistorial` datetime DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
-
---
--- Dumping data for table `historial`
---
-
-INSERT INTO `historial` (`idHistorial`, `idUsuario`, `idUsuarioPelicula`, `idUsuarioSerie`, `idUsuarioTemporada`, `idUsuarioEpisodio`, `idUsuarioJuego`, `idUsuarioLibro`, `nombreHistorial`, `accionHistorial`, `fechaHistorial`) VALUES
-(136, 1, 2048, NULL, NULL, NULL, NULL, NULL, 'You Can\'t Take It with You', 'añadir', '2026-08-11 01:29:31'),
-(138, 1, 2050, NULL, NULL, NULL, NULL, NULL, 'Wake Up Dead Man: A Knives Out Mystery', 'añadir', '2026-08-11 12:42:33'),
-(139, 1, 2051, NULL, NULL, NULL, NULL, NULL, 'Three Colors: Blue', 'añadir', '2026-08-11 12:43:49'),
-(142, 1, 2054, NULL, NULL, NULL, NULL, NULL, 'The Toxic Avenger Unrated', 'añadir', '2026-08-11 12:46:57'),
-(143, 1, 2055, NULL, NULL, NULL, NULL, NULL, 'The Hunger Games: Mockingjay - Part 1', 'añadir', '2026-08-11 12:49:51'),
-(144, 1, 2056, NULL, NULL, NULL, NULL, NULL, 'The Hunger Games: Mockingjay - Part 2', 'añadir', '2026-08-11 12:50:44'),
-(145, 1, 2057, NULL, NULL, NULL, NULL, NULL, 'Star Wars: Episode I - The Phantom Menace', 'añadir', '2026-08-11 12:52:13'),
-(150, 1, 2062, NULL, NULL, NULL, NULL, NULL, 'Rebel Moon - Part Two: The Scargiver', 'añadir', '2026-08-11 13:00:19'),
-(151, 1, 2063, NULL, NULL, NULL, NULL, NULL, 'Ready or Not: Here I Come', 'añadir', '2026-08-11 13:02:14'),
-(152, 1, 2064, NULL, NULL, NULL, NULL, NULL, 'John Wick: Chapter 3 - Parabellum', 'añadir', '2026-08-11 13:03:29'),
-(153, 1, 2065, NULL, NULL, NULL, NULL, NULL, 'Inside', 'añadir', '2026-08-11 13:04:45'),
-(154, 1, 2066, NULL, NULL, NULL, NULL, NULL, 'Glass Onion: A Knives Out Mystery', 'añadir', '2026-08-11 13:06:14'),
-(155, 1, 2067, NULL, NULL, NULL, NULL, NULL, 'A Nightmare on Elm Street', 'añadir', '2026-08-11 13:06:59'),
-(156, 1, 2068, NULL, NULL, NULL, NULL, NULL, 'A Quiet Place Part II', 'añadir', '2026-08-11 13:08:29'),
-(157, 1, 2069, NULL, NULL, NULL, NULL, NULL, 'Blitz', 'añadir', '2026-08-11 13:10:00'),
-(158, 1, 2070, NULL, NULL, NULL, NULL, NULL, 'Brothers', 'añadir', '2026-08-11 13:10:59'),
-(159, 1, 2071, NULL, NULL, NULL, NULL, NULL, 'But I\'m a Cheerleader', 'añadir', '2026-08-11 13:11:58'),
-(160, 1, 2072, NULL, NULL, NULL, NULL, NULL, 'Casablanca', 'añadir', '2026-08-11 13:12:53'),
-(161, 1, 2073, NULL, NULL, NULL, NULL, NULL, 'Coherence', 'añadir', '2026-08-11 13:15:56'),
-(162, 1, 2074, NULL, NULL, NULL, NULL, NULL, 'Darkest Miriam', 'añadir', '2026-08-11 13:16:53'),
-(163, 1, 2075, NULL, NULL, NULL, NULL, NULL, 'Dead Man\'s Wire', 'añadir', '2026-08-11 13:18:07'),
-(164, 1, 2076, NULL, NULL, NULL, NULL, NULL, 'Eden', 'añadir', '2026-08-11 13:19:28'),
-(165, 1, 2077, NULL, NULL, NULL, NULL, NULL, 'Enemy', 'añadir', '2026-08-11 13:20:12'),
-(166, 1, 2078, NULL, NULL, NULL, NULL, NULL, 'Eye for an Eye', 'añadir', '2026-08-11 13:21:11'),
-(167, 1, 2079, NULL, NULL, NULL, NULL, NULL, 'First Reformed', 'añadir', '2026-08-11 13:22:41'),
-(168, 1, 2080, NULL, NULL, NULL, NULL, NULL, 'Following', 'añadir', '2026-08-11 13:23:38'),
-(169, 1, 2081, NULL, NULL, NULL, NULL, NULL, 'Frances Ha', 'añadir', '2026-08-11 13:24:50'),
-(170, 1, 2082, NULL, NULL, NULL, NULL, NULL, 'Friendship', 'añadir', '2026-08-11 13:26:05'),
-(171, 1, 2083, NULL, NULL, NULL, NULL, NULL, 'Good Boy', 'añadir', '2026-08-11 13:26:55'),
-(172, 1, 2084, NULL, NULL, NULL, NULL, NULL, 'Good Luck, Have Fun, Don\'t Die', 'añadir', '2026-08-11 13:27:57'),
-(173, 1, 2085, NULL, NULL, NULL, NULL, NULL, 'Grave of the Fireflies', 'añadir', '2026-08-11 13:28:46'),
-(174, 1, 2086, NULL, NULL, NULL, NULL, NULL, 'Guy and Madeline on a Park Bench', 'añadir', '2026-08-11 13:29:37'),
-(175, 1, 2087, NULL, NULL, NULL, NULL, NULL, 'Hard Eight', 'añadir', '2026-08-11 13:31:16'),
-(176, 1, 2088, NULL, NULL, NULL, NULL, NULL, 'His Three Daughters', 'añadir', '2026-08-11 13:32:24'),
-(177, 1, 2089, NULL, NULL, NULL, NULL, NULL, 'I Am Love', 'añadir', '2026-08-11 13:33:55'),
-(178, 1, 2090, NULL, NULL, NULL, NULL, NULL, 'I\'m Still Here', 'añadir', '2026-08-11 13:34:48'),
-(179, 1, 2091, NULL, NULL, NULL, NULL, NULL, 'Kingsman: The Secret Service', 'añadir', '2026-08-11 13:35:59'),
-(180, 1, 2092, NULL, NULL, NULL, NULL, NULL, 'Lamb', 'añadir', '2026-08-11 13:36:46'),
-(181, 1, 2093, NULL, NULL, NULL, NULL, NULL, 'Late Night with the Devil', 'añadir', '2026-08-11 13:37:57'),
-(182, 1, 2094, NULL, NULL, NULL, NULL, NULL, 'Lee', 'añadir', '2026-08-11 13:38:50'),
-(183, 1, 2095, NULL, NULL, NULL, NULL, NULL, 'Love Me', 'añadir', '2026-08-11 13:39:26'),
-(184, 1, 2096, NULL, NULL, NULL, NULL, NULL, 'Lullaby', 'añadir', '2026-08-11 13:42:47'),
-(185, 1, 2097, NULL, NULL, NULL, NULL, NULL, 'Marcel the Shell with Shoes On', 'añadir', '2026-08-11 13:44:45'),
-(186, 1, 2098, NULL, NULL, NULL, NULL, NULL, 'Minari', 'añadir', '2026-08-11 13:45:39'),
-(187, 1, 2099, NULL, NULL, NULL, NULL, NULL, 'Moana', 'añadir', '2026-08-11 13:46:42'),
-(188, 1, 2100, NULL, NULL, NULL, NULL, NULL, 'Obsession', 'añadir', '2026-08-11 13:47:15'),
-(189, 1, 2101, NULL, NULL, NULL, NULL, NULL, 'Oliver Twist', 'añadir', '2026-08-11 13:47:56'),
-(190, 1, 2102, NULL, NULL, NULL, NULL, NULL, 'Perfect Blue', 'añadir', '2026-08-11 13:48:52'),
-(191, 1, 2103, NULL, NULL, NULL, NULL, NULL, 'Peter Pan', 'añadir', '2026-08-11 13:49:24'),
-(192, 1, 2104, NULL, NULL, NULL, NULL, NULL, 'Planet of the Apes', 'añadir', '2026-08-11 13:51:27'),
-(193, 1, 2105, NULL, NULL, NULL, NULL, NULL, 'Problemista', 'añadir', '2026-08-11 13:52:12'),
-(194, 1, 2106, NULL, NULL, NULL, NULL, NULL, 'Sabrina', 'añadir', '2026-08-11 13:53:10'),
-(195, 1, 2107, NULL, NULL, NULL, NULL, NULL, 'Sentimental Value', 'añadir', '2026-08-11 13:54:08'),
-(196, 1, 2108, NULL, NULL, NULL, NULL, NULL, 'Shiva Baby', 'añadir', '2026-08-11 13:55:12'),
-(197, 1, 2109, NULL, NULL, NULL, NULL, NULL, 'Sing Sing', 'añadir', '2026-08-11 13:56:03'),
-(198, 1, 2110, NULL, NULL, NULL, NULL, NULL, 'Snow White and the Seven Dwarfs', 'añadir', '2026-08-11 13:57:26'),
-(199, 1, 2111, NULL, NULL, NULL, NULL, NULL, 'Sound of Metal', 'añadir', '2026-08-11 13:58:37'),
-(200, 1, 2112, NULL, NULL, NULL, NULL, NULL, 'Split', 'añadir', '2026-08-11 13:59:12'),
-(201, 1, 2113, NULL, NULL, NULL, NULL, NULL, 'Stagecoach', 'añadir', '2026-08-11 14:00:11'),
-(202, 1, 501, NULL, NULL, NULL, NULL, NULL, 'Suspiria', 'editarFecha', '2026-08-11 14:01:52'),
-(203, 1, 2114, NULL, NULL, NULL, NULL, NULL, 'Suspiria', 'añadir', '2026-08-11 14:02:40'),
-(204, 1, 2115, NULL, NULL, NULL, NULL, NULL, 'Talk to Me', 'añadir', '2026-08-11 14:03:40'),
-(205, 1, 2116, NULL, NULL, NULL, NULL, NULL, 'The Assessment', 'añadir', '2026-08-11 14:04:23'),
-(206, 1, 2117, NULL, NULL, NULL, NULL, NULL, 'The Beasts', 'añadir', '2026-08-11 14:05:15'),
-(207, 1, 2118, NULL, NULL, NULL, NULL, NULL, 'The Bikeriders', 'añadir', '2026-08-11 14:06:05'),
-(208, 1, 2119, NULL, NULL, NULL, NULL, NULL, 'The Call', 'añadir', '2026-08-11 14:07:21'),
-(209, 1, 2120, NULL, NULL, NULL, NULL, NULL, 'The Conformist', 'añadir', '2026-08-11 14:08:07'),
-(210, 1, 2121, NULL, NULL, NULL, NULL, NULL, 'The Furious', 'añadir', '2026-08-11 14:08:47'),
-(211, 1, 2122, NULL, NULL, NULL, NULL, NULL, 'The Girls Are Alright', 'añadir', '2026-08-11 14:09:48'),
-(212, 1, 2123, NULL, NULL, NULL, NULL, NULL, 'The Hunt', 'añadir', '2026-08-11 14:12:21'),
-(213, 1, 2124, NULL, NULL, NULL, NULL, NULL, 'The Life of Chuck', 'añadir', '2026-08-11 14:13:10'),
-(214, 1, 187, NULL, NULL, NULL, NULL, NULL, 'The Mummy Returns', 'editarFecha', '2026-08-11 14:13:35'),
-(215, 1, 2125, NULL, NULL, NULL, NULL, NULL, 'The Mummy', 'añadir', '2026-08-11 14:13:53'),
-(216, 1, 173, NULL, NULL, NULL, NULL, NULL, 'King Kong', 'editarFecha', '2026-08-11 14:14:06'),
-(217, 1, 1017, NULL, NULL, NULL, NULL, NULL, 'The Lion King', 'editarFecha', '2026-08-11 14:14:31'),
-(218, 1, 2126, NULL, NULL, NULL, NULL, NULL, 'The Raid', 'añadir', '2026-08-11 14:16:06'),
-(219, 1, 2127, NULL, NULL, NULL, NULL, NULL, 'The Witch', 'añadir', '2026-08-11 14:17:42'),
-(220, 1, 2128, NULL, NULL, NULL, NULL, NULL, 'The World is Ours', 'añadir', '2026-08-11 14:19:14'),
-(221, 1, 2129, NULL, NULL, NULL, NULL, NULL, 'undertone', 'añadir', '2026-08-11 14:19:55'),
-(222, 1, 2130, NULL, NULL, NULL, NULL, NULL, 'Wasteman', 'añadir', '2026-08-11 14:20:31'),
-(223, 1, 2131, NULL, NULL, NULL, NULL, NULL, 'When You Finish Saving the World', 'añadir', '2026-08-11 14:21:44'),
-(224, 1, 2132, NULL, NULL, NULL, NULL, NULL, 'Wicked Little Letters', 'añadir', '2026-08-11 14:23:36'),
-(225, 1, 2133, NULL, NULL, NULL, NULL, NULL, '\"Wuthering Heights\"', 'añadir', '2026-08-11 14:24:56'),
-(227, 1, 2134, NULL, NULL, NULL, NULL, NULL, 'The Invite', 'añadir', '2026-08-11 19:57:34'),
-(261, 1, 2136, NULL, NULL, NULL, NULL, NULL, 'The Phantom Carriage', 'añadir', '2026-08-13 21:38:36'),
-(389, 1, 1011, NULL, NULL, NULL, NULL, NULL, 'The Mandalorian and Grogu', 'fav', '2026-08-16 21:47:25'),
-(390, 1, 1011, NULL, NULL, NULL, NULL, NULL, 'The Mandalorian and Grogu', 'desfav', '2026-08-16 21:47:28'),
-(393, 1, 1013, NULL, NULL, NULL, NULL, NULL, 'Spider-Man: Brand New Day', 'fav', '2026-08-16 21:47:50'),
-(394, 1, 1013, NULL, NULL, NULL, NULL, NULL, 'Spider-Man: Brand New Day', 'desfav', '2026-08-16 21:47:58'),
-(428, 1, 2049, NULL, NULL, NULL, NULL, NULL, 'The Return', 'editarFecha', '2026-08-17 17:44:06'),
-(429, 1, 2049, NULL, NULL, NULL, NULL, NULL, 'The Return', 'editarFecha', '2026-08-17 17:44:13'),
-(430, 1, 2148, NULL, NULL, NULL, NULL, NULL, 'Metropolis', 'añadir', '2026-08-17 17:50:02'),
-(508, 1, 2159, NULL, NULL, NULL, NULL, NULL, 'The Colossus of Rhodes', 'añadir', '2026-08-18 11:22:50'),
-(612, 1, 2161, NULL, NULL, NULL, NULL, NULL, 'Butch Cassidy and the Sundance Kid', 'añadir', '2026-08-19 13:53:29'),
-(640, 1, 2164, NULL, NULL, NULL, NULL, NULL, 'The Rules of the Game', 'añadir', '2026-08-20 13:34:00'),
-(727, 1, 2170, NULL, NULL, NULL, NULL, NULL, 'Mother Mary', 'añadir', '2026-08-22 12:58:46'),
-(769, 1, 2173, NULL, NULL, NULL, NULL, NULL, 'The Best Years of Our Lives', 'añadir', '2026-08-24 16:22:05'),
-(770, 1, 2173, NULL, NULL, NULL, NULL, NULL, 'The Best Years of Our Lives', 'desfav', '2026-08-24 16:22:15'),
-(796, 1, 2174, NULL, NULL, NULL, NULL, NULL, 'The Red Shoes', 'añadir', '2026-08-25 15:52:56'),
-(817, 1, 2175, NULL, NULL, NULL, NULL, NULL, 'The Great Dictator', 'añadir', '2026-08-28 15:57:43'),
-(920, 1, 2177, NULL, NULL, NULL, NULL, NULL, 'The Children\'s Hour', 'añadir', '2026-08-30 12:59:20'),
-(930, 1, 2178, NULL, NULL, NULL, NULL, NULL, 'Monsieur Verdoux', 'añadir', '2026-09-17 20:40:21'),
-(931, 1, 2179, NULL, NULL, NULL, NULL, NULL, 'How to Steal a Million', 'añadir', '2026-09-17 20:40:42'),
-(932, 1, 2180, NULL, NULL, NULL, NULL, NULL, 'Limelight', 'añadir', '2026-09-17 20:41:03'),
-(933, 1, 2181, NULL, NULL, NULL, NULL, NULL, 'The Beloved', 'añadir', '2026-09-17 20:41:45'),
-(934, 1, 2182, NULL, NULL, NULL, NULL, NULL, 'The President\'s Cake', 'añadir', '2026-09-17 20:42:13'),
-(935, 1, 2183, NULL, NULL, NULL, NULL, NULL, 'Mr. Smith Goes to Washington', 'añadir', '2026-09-17 20:42:37'),
-(936, 1, 2184, NULL, NULL, NULL, NULL, NULL, 'All About Eve', 'añadir', '2026-09-17 20:43:00'),
-(938, 1, NULL, NULL, NULL, 29, NULL, NULL, 'Breaking Bad - 3x10 (Fly)', 'añadir', '2026-09-17 23:08:26'),
-(940, 1, NULL, NULL, NULL, NULL, 20, NULL, 'Mio: Memories in Orbit', 'añadir', '2026-09-17 23:23:47'),
-(941, 1, NULL, NULL, NULL, NULL, 21, NULL, 'Clair Obscur: Expedition 33', 'añadir', '2026-09-17 23:24:08'),
-(942, 1, NULL, NULL, NULL, NULL, 21, NULL, 'Clair Obscur: Expedition 33', 'editarNotas', '2026-09-17 23:24:34'),
-(943, 1, NULL, NULL, NULL, NULL, 21, NULL, 'Clair Obscur: Expedition 33', 'fav', '2026-09-17 23:24:38'),
-(944, 1, NULL, NULL, NULL, NULL, NULL, 1, 'Harry Potter and the Philosopher\'s Stone', 'editarNotas', '2026-09-17 23:25:14'),
-(946, 1, NULL, 44, NULL, NULL, NULL, NULL, 'Severance', 'añadir', '2026-09-17 23:25:49'),
-(948, 1, NULL, 46, NULL, NULL, NULL, NULL, 'The Studio', 'añadir', '2026-09-17 23:26:54'),
-(950, 1, NULL, 47, NULL, NULL, NULL, NULL, 'Breaking Bad', 'añadir', '2026-09-17 23:28:13'),
-(951, 1, NULL, NULL, 31, NULL, NULL, NULL, 'Game of Thrones - Season 4', 'añadir', '2026-09-17 23:28:57'),
-(952, 1, NULL, 47, NULL, NULL, NULL, NULL, 'Breaking Bad', 'fav', '2026-09-17 23:29:00'),
-(953, 1, NULL, NULL, 32, NULL, NULL, NULL, 'Dark - Season 2', 'añadir', '2026-09-17 23:29:25');
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -178,31 +50,20 @@ INSERT INTO `historial` (`idHistorial`, `idUsuario`, `idUsuarioPelicula`, `idUsu
 CREATE TABLE `juegos` (
   `idJuego` int NOT NULL,
   `idApi` int NOT NULL,
-  `nombreJuego` varchar(1000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `desarrolladorJuego` varchar(3000) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `editorJuego` varchar(3000) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
+  `nombreJuego` varchar(1000) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `desarrolladorJuego` text COLLATE utf8mb4_es_0900_ai_ci,
+  `editorJuego` text COLLATE utf8mb4_es_0900_ai_ci,
   `anoJuego` int DEFAULT NULL,
-  `franquiciaJuego` varchar(1000) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `generoJuego` varchar(3000) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `plataformasJuego` varchar(2000) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `dlcJuego` varchar(5000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `expansionJuego` varchar(3000) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `duracionJuego` varchar(10) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
+  `franquiciaJuego` varchar(1000) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `generoJuego` text COLLATE utf8mb4_es_0900_ai_ci,
+  `plataformasJuego` text COLLATE utf8mb4_es_0900_ai_ci,
+  `dlcJuego` text COLLATE utf8mb4_es_0900_ai_ci,
+  `expansionJuego` text COLLATE utf8mb4_es_0900_ai_ci,
+  `duracionJuego` varchar(10) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
   `ratingAvgJuego` decimal(2,1) DEFAULT NULL,
-  `posterJuego` varchar(500) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `sinopsisJuego` text CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
-
---
--- Dumping data for table `juegos`
---
-
-INSERT INTO `juegos` (`idJuego`, `idApi`, `nombreJuego`, `desarrolladorJuego`, `editorJuego`, `anoJuego`, `franquiciaJuego`, `generoJuego`, `plataformasJuego`, `dlcJuego`, `expansionJuego`, `duracionJuego`, `ratingAvgJuego`, `posterJuego`, `sinopsisJuego`) VALUES
-(13, 1221, 'Kingdom Hearts II', 'Square Enix Product Development Division 1', 'Square Enix', 2005, 'Kingdom Hearts', 'Role-playing (RPG), Adventure', 'PlayStation 2', NULL, NULL, '32.7 h', 4.4, 'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co30t1.jpg', 'Kingdom Hearts II is an action role-playing game, and the primary entry to the series since the 2002 Disney Interactive and Square collaboration. The game\'s setting is a collection of various levels (referred to in-game as \"worlds\") that the player progresses through. As in the first game, it II allows the player to travel to locales from various Disney works, along with original worlds specifically created for the series.'),
-(15, 11737, 'Outer Wilds', 'Mobius Digital', 'Annapurna Interactive, Limited Run Games', 2019, NULL, 'Puzzle, Simulator, Adventure, Indie', 'Xbox Series X|S, PlayStation 4, PC, PlayStation 5, Xbox One, Nintendo Switch', NULL, 'Outer Wilds: Echoes of the Eye', '19 h', 4.5, 'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co65ac.jpg', 'Outer Wilds is a critically-acclaimed and award-winning open world mystery about a solar system trapped in an endless time loop. The newest member of the space program in a small village on the planet Timber Hearth, the player navigates a space shuttle and travels across their solar system to get to the bottom of its mysteries by exploring the cosmos and gathering the knowledge hidden within each of the system\'s planets, left behind by another civilization in the distant past.'),
-(18, 340349, 'Final Fantasy IX', 'Square, Guild Studio Inc., Silicon Studio', 'Square Enix', 2016, 'Final Fantasy', 'Role-playing (RPG), Adventure', 'PC', NULL, NULL, NULL, 4.0, 'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob2dk.jpg', 'The PC version of Final Fantasy IX features high-resolution character models, improved FMVs and modern enhancements such as auto-save, fast-forward and battle boosters. It supports both controller and keyboard/mouse input. The Steam release also includes achievements and allows for community-created mods, including the popular Moguri Mod, which restores original-style backgrounds and audio.'),
-(19, 306141, 'Mio: Memories in Orbit', 'Douze Dixièmes', 'Focus Entertainment', 2026, NULL, 'Platform, Adventure, Indie, Arcade', 'Xbox Series X|S, PlayStation 4, Nintendo Switch 2, PC, PlayStation 5, Xbox One, Nintendo Switch', NULL, NULL, '23 h', 3.7, 'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8tkh.jpg', 'MIO: Memories in Orbit is a 2.5D side-scrolling metroidvania platformer. Players control a robot named Mio who explores a vast spaceship called the Vessel, gaining new abilities such as wall climbing, dodging, grappling, and gliding while fighting machines that have gone rogue. Combat emphasizes aerial fighting, and players can equip modifiers that adjust their abilities at the cost of modifier slots. Currency called Nacre is used to purchase upgrades and is lost on death, and fast-travel devices serve as save points across the ship.'),
-(20, 305152, 'Clair Obscur: Expedition 33', 'Sandfall Interactive', 'Kepler Interactive', 2025, NULL, 'Role-playing (RPG), Turn-based strategy (TBS), Adventure, Indie', 'Xbox Series X|S, PC, PlayStation 5', NULL, NULL, '41.1 h', 4.6, 'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9gam.jpg', 'Lead the members of Expedition 33 on their quest to destroy the Paintress so that she can never paint death again. Explore a world of wonders inspired by Belle Époque France and battle unique enemies in this turn-based RPG with real-time mechanics.');
+  `posterJuego` varchar(500) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `sinopsisJuego` text COLLATE utf8mb4_es_0900_ai_ci
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -212,26 +73,19 @@ INSERT INTO `juegos` (`idJuego`, `idApi`, `nombreJuego`, `desarrolladorJuego`, `
 
 CREATE TABLE `libros` (
   `idLibro` int NOT NULL,
-  `idApi` varchar(500) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `nombreLibro` varchar(1000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `autorLibro` varchar(1000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
+  `idApi` varchar(50) COLLATE utf8mb4_es_0900_ai_ci NOT NULL,
+  `nombreLibro` varchar(1000) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `autorLibro` varchar(1000) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
   `anoLibro` int DEFAULT NULL,
-  `generoLibro` text CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci,
-  `temaLibro` text COLLATE utf8mb3_spanish_ci,
+  `generoLibro` text COLLATE utf8mb4_es_0900_ai_ci,
+  `temaLibro` text COLLATE utf8mb4_es_0900_ai_ci,
   `paginasLibro` int DEFAULT NULL,
   `edicionesLibro` int DEFAULT NULL,
-  `idiomaLibro` text COLLATE utf8mb3_spanish_ci,
+  `idiomaLibro` text COLLATE utf8mb4_es_0900_ai_ci,
   `ratingAvgLibro` decimal(2,1) DEFAULT NULL,
-  `posterLibro` varchar(500) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `sinopsisLibro` text CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
-
---
--- Dumping data for table `libros`
---
-
-INSERT INTO `libros` (`idLibro`, `idApi`, `nombreLibro`, `autorLibro`, `anoLibro`, `generoLibro`, `temaLibro`, `paginasLibro`, `edicionesLibro`, `idiomaLibro`, `ratingAvgLibro`, `posterLibro`, `sinopsisLibro`) VALUES
-(1, '/works/OL82563W', 'Harry Potter and the Philosopher\'s Stone', 'J. K. Rowling', 1997, 'school stories, Juvenile fiction, Fiction, fantasy fiction, Juvenile literature, Fantasy, Mystery, Adventure, Young Adult, Middle Grade, Classics', 'Ghosts, Monsters, Vampires, Magic, Friendship, Mystery, Adventure, Supernatural', 302, 399, 'hin, lav, heb, eng, por, swe, rus, gla, tib, hrv, vie, grc, nor, spa, cat, tur, yid, ice, dut, chi, bul, ltz, urd, jpn, ita, hun, alb, fre, cze, ger, rum, kal, fin, dan, gle, lit, ukr, kor, lat, mar, tha, gre, ben, wel, nep, ara, pol, afr, per', 4.2, 'images/libros/15155833.jpg', 'Turning the envelope over, his hand trembling, Harry saw a purple wax seal bearing a coat of arms; a lion, an eagle, a badger and a snake surrounding a large letter \'H\'.\r\n\r\nHARRY POTTER has never even heard of Hogwarts when the LETTERS start dropping on the doormat at number four, Privet Drive. Addressed in GREEN INK on yellowish parchment with a PURPLE SEAL, they are swiftly confiscated by his GRISLY aunt and uncle. Then, on Harry\'s eleventh birthday, a great beetle-eyed giant of a man called RUBEUS HAGRID bursts in with some ASTONISHING news: Harry Potter is a wizard, and he has a place at Hogwarts School of Witchcraft and Wizardry. An incredible adventure is about to begin!');
+  `posterLibro` varchar(500) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `sinopsisLibro` text COLLATE utf8mb4_es_0900_ai_ci
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -242,20 +96,20 @@ INSERT INTO `libros` (`idLibro`, `idApi`, `nombreLibro`, `autorLibro`, `anoLibro
 CREATE TABLE `peliculas` (
   `idPelicula` int NOT NULL,
   `idApi` int NOT NULL,
-  `nombrePelicula` varchar(1000) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `directorPelicula` varchar(2000) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `actorPelicula` varchar(5000) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `guionistaPelicula` varchar(3000) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `generoPelicula` varchar(3000) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
+  `nombrePelicula` varchar(1000) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `directorPelicula` text COLLATE utf8mb4_es_0900_ai_ci,
+  `actorPelicula` text COLLATE utf8mb4_es_0900_ai_ci,
+  `guionistaPelicula` text COLLATE utf8mb4_es_0900_ai_ci,
+  `generoPelicula` text COLLATE utf8mb4_es_0900_ai_ci,
   `anoPelicula` int DEFAULT NULL,
-  `companiaPelicula` varchar(3000) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `duracionPelicula` varchar(10) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
+  `companiaPelicula` text COLLATE utf8mb4_es_0900_ai_ci,
+  `duracionPelicula` varchar(10) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
   `ratingAvgPelicula` decimal(2,1) DEFAULT NULL,
-  `paisPelicula` varchar(1000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `idiomaPelicula` varchar(3000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `posterPelicula` varchar(500) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `sinopsisPelicula` text CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
+  `paisPelicula` varchar(1000) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `idiomaPelicula` text COLLATE utf8mb4_es_0900_ai_ci,
+  `posterPelicula` varchar(500) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `sinopsisPelicula` text COLLATE utf8mb4_es_0900_ai_ci
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
 --
 -- Dumping data for table `peliculas`
@@ -1442,33 +1296,22 @@ INSERT INTO `peliculas` (`idPelicula`, `idApi`, `nombrePelicula`, `directorPelic
 CREATE TABLE `series` (
   `idSerie` int NOT NULL,
   `idApi` int NOT NULL,
-  `nombreSerie` varchar(1000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `creadorSerie` varchar(2000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `directorSerie` varchar(3000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `actorSerie` varchar(5000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `companiaSerie` varchar(1000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `guionistaSerie` varchar(3000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `generoSerie` text COLLATE utf8mb3_spanish_ci,
+  `nombreSerie` varchar(1000) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `creadorSerie` text COLLATE utf8mb4_es_0900_ai_ci,
+  `directorSerie` text COLLATE utf8mb4_es_0900_ai_ci,
+  `actorSerie` text COLLATE utf8mb4_es_0900_ai_ci,
+  `companiaSerie` varchar(1000) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `guionistaSerie` text COLLATE utf8mb4_es_0900_ai_ci,
+  `generoSerie` text COLLATE utf8mb4_es_0900_ai_ci,
   `anoSerie` int DEFAULT NULL,
   `temporadasSerie` int DEFAULT NULL,
   `episodiosSerie` int DEFAULT NULL,
   `ratingAvgSerie` decimal(2,1) DEFAULT NULL,
-  `paisSerie` varchar(1000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `idiomaSerie` text COLLATE utf8mb3_spanish_ci,
-  `posterSerie` varchar(500) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `sinopsisSerie` text COLLATE utf8mb3_spanish_ci
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
-
---
--- Dumping data for table `series`
---
-
-INSERT INTO `series` (`idSerie`, `idApi`, `nombreSerie`, `creadorSerie`, `directorSerie`, `actorSerie`, `companiaSerie`, `guionistaSerie`, `generoSerie`, `anoSerie`, `temporadasSerie`, `episodiosSerie`, `ratingAvgSerie`, `paisSerie`, `idiomaSerie`, `posterSerie`, `sinopsisSerie`) VALUES
-(49, 1396, 'Breaking Bad', 'Vince Gilligan', 'Michelle MacLaren, Adam Bernstein', 'Bryan Cranston, Aaron Paul, Anna Gunn, RJ Mitte, Dean Norris, Betsy Brandt', 'Sony Pictures Television, High Bridge Productions, Gran Via Productions', 'Peter Gould, George Mastras, Moira Walley-Beckett', 'Drama, Crime', 2008, 5, 62, 4.5, 'United States of America', 'English, Deutsch, Español', 'https://image.tmdb.org/t/p/w500/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg', 'Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family\'s financial future at any cost as he enters the dangerous world of drugs and crime.'),
-(50, 70523, 'Dark', 'Baran bo Odar, Jantje Friese', 'Baran bo Odar', 'Louis Hofmann, Lisa Vicari, Andreas Pietschmann, Maja Schöne, Stephan Kampwirth, Paul Lux', 'Wiedemann & Berg Television', 'Jantje Friese, Marc O. Seng, Martin Behnke', 'Crime, Drama, Sci-Fi & Fantasy, Mystery', 2017, 3, 26, 4.2, 'Germany', 'Deutsch', 'https://image.tmdb.org/t/p/w500/apbrbWs8M9lyOpJYU5WXrpFbk1Z.jpg', 'A missing child sets four families on a frantic hunt for answers as they unearth a mind-bending mystery that spans three generations.'),
-(51, 1399, 'Game of Thrones', 'David Benioff, D. B. Weiss', 'David Nutter, Alan Taylor', 'Peter Dinklage, Kit Harington, Nikolaj Coster-Waldau, Lena Headey, Emilia Clarke, Maisie Williams', 'Revolution Sun Studios, Television 360, Generator Entertainment, Bighead Littlehead, Grok! Television, HBO', 'George R.R. Martin, David Benioff, D. B. Weiss', 'Sci-Fi & Fantasy, Drama, Action & Adventure', 2011, 73, 73, 4.3, 'United Kingdom, United States of America', 'English', 'https://image.tmdb.org/t/p/w500/37sTgAG9QardbdzCq51FoUw1Ijb.jpg', 'Seven noble families fight for control of the mythical land of Westeros. Friction between the houses leads to full-scale war. All while a very ancient evil awakens in the farthest north. Amidst the war, a neglected military order of misfits, the Night\'s Watch, is all that stands between the realms of men and icy horrors beyond.'),
-(53, 95396, 'Severance', 'Dan Erickson', 'Ben Stiller, Aoife McArdle', 'Adam Scott, Britt Lower, Tramell Tillman, Zach Cherry, Jen Tullock, Dichen Lachman', 'Endeavor Content, Red Hour, Fifth Season, Animals & People, Westward', 'Anna Ouyang Moench, Helen Leigh, Dan Erickson', 'Drama, Mystery, Sci-Fi & Fantasy', 2022, 3, 19, 4.2, 'United States of America', 'English', 'https://image.tmdb.org/t/p/w500/pPHpeI2X1qEd1CS1SeyrdhZ4qnT.jpg', 'Mark leads a team of office workers whose memories have been surgically divided between their work and personal lives. When a mysterious colleague appears outside of work, it begins a journey to discover the truth about their jobs.'),
-(55, 247767, 'The Studio', 'Peter Huyck, Alex Gregory, Seth Rogen, Frida Perez, Evan Goldberg', 'Evan Goldberg, Seth Rogen', 'Seth Rogen, Catherine O\'Hara, Ike Barinholtz, Chase Sui Wonders, Kathryn Hahn, Keyla Monterroso Mejia', 'Point Grey Pictures, Lionsgate Television, Coytesville Productions, Contractually Obligated Two Second Half Screen Vanity Card Productions', 'Alex Gregory, Peter Huyck, Evan Goldberg', 'Comedy, Drama', 2025, 2, 10, 3.9, 'United States of America', 'English', 'https://image.tmdb.org/t/p/w500/2c6ofLTa5CRfeQjVA1bWiYBdxQN.jpg', 'Desperate for celebrity approval, the newly appointed head of a movie studio and his executive team at Continental Studios must juggle corporate demands with creative ambitions as they try to keep movies alive and relevant.');
+  `paisSerie` varchar(1000) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `idiomaSerie` text COLLATE utf8mb4_es_0900_ai_ci,
+  `posterSerie` varchar(500) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `sinopsisSerie` text COLLATE utf8mb4_es_0900_ai_ci
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -1480,17 +1323,17 @@ CREATE TABLE `seriesepisodios` (
   `idEpisodio` int NOT NULL,
   `idApi` int NOT NULL,
   `idTemporada` int NOT NULL,
-  `nombreEpisodio` varchar(1000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
+  `nombreEpisodio` varchar(1000) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
   `numeroEpisodio` int DEFAULT NULL,
-  `directorEpisodio` varchar(2000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `actorEpisodio` varchar(4000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `guionistaEpisodio` varchar(4000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
+  `directorEpisodio` text COLLATE utf8mb4_es_0900_ai_ci,
+  `actorEpisodio` text COLLATE utf8mb4_es_0900_ai_ci,
+  `guionistaEpisodio` text COLLATE utf8mb4_es_0900_ai_ci,
   `anoEpisodio` int DEFAULT NULL,
-  `duracionEpisodio` varchar(10) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
+  `duracionEpisodio` varchar(10) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
   `ratingAvgEpisodio` decimal(2,1) DEFAULT NULL,
-  `posterEpisodio` varchar(500) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `sinopsisEpisodio` text COLLATE utf8mb3_spanish_ci
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
+  `posterEpisodio` varchar(500) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `sinopsisEpisodio` text COLLATE utf8mb4_es_0900_ai_ci
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -1502,25 +1345,17 @@ CREATE TABLE `seriestemporadas` (
   `idTemporada` int NOT NULL,
   `idApi` int NOT NULL,
   `idSerie` int NOT NULL,
-  `nombreTemporada` varchar(2000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
+  `nombreTemporada` varchar(1000) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
   `numeroTemporada` int DEFAULT NULL,
-  `directorTemporada` varchar(2000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `guionistaTemporada` varchar(3000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `actorTemporada` varchar(5000) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
+  `directorTemporada` text COLLATE utf8mb4_es_0900_ai_ci,
+  `guionistaTemporada` text COLLATE utf8mb4_es_0900_ai_ci,
+  `actorTemporada` text COLLATE utf8mb4_es_0900_ai_ci,
   `episodiosTemporada` int DEFAULT NULL,
   `anoTemporada` int DEFAULT NULL,
   `ratingAvgTemporada` decimal(2,1) DEFAULT NULL,
-  `posterTemporada` varchar(500) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `sinopsisTemporada` text COLLATE utf8mb3_spanish_ci
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
-
---
--- Dumping data for table `seriestemporadas`
---
-
-INSERT INTO `seriestemporadas` (`idTemporada`, `idApi`, `idSerie`, `nombreTemporada`, `numeroTemporada`, `directorTemporada`, `guionistaTemporada`, `actorTemporada`, `episodiosTemporada`, `anoTemporada`, `ratingAvgTemporada`, `posterTemporada`, `sinopsisTemporada`) VALUES
-(51, 3628, 51, 'Game of Thrones - Season 4', 4, 'Alex Graves, Alik Sakharov', 'George R.R. Martin, David Benioff, D. B. Weiss', 'Peter Dinklage, Kit Harington, Nikolaj Coster-Waldau, Lena Headey, Emilia Clarke, Liam Cunningham', 10, 2014, 4.3, 'https://image.tmdb.org/t/p/w500/jXIMScXE4J4EVHUba1JgxZnWbo4.jpg', 'The War of the Five Kings is drawing to a close, but new intrigues and plots are in motion, and the surviving factions must contend with enemies not only outside their ranks, but within.'),
-(52, 124476, 50, 'Dark - Season 2', 2, 'Baran bo Odar', 'Jantje Friese, Ronny Schalk, Martin Behnke', 'Louis Hofmann, Lisa Vicari, Andreas Pietschmann, Maja Schöne, Stephan Kampwirth, Paul Lux', 8, 2019, 4.3, 'https://image.tmdb.org/t/p/w500/c8Aq3By7Z5JBIiue9WeDP0N3Zlu.jpg', 'Six months after the disappearances of Mikkel, Jonas and Ulrich, Winden\'s web of mysteries deepens -- and the fate of the world hangs in the balance.');
+  `posterTemporada` varchar(500) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `sinopsisTemporada` text COLLATE utf8mb4_es_0900_ai_ci
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -1530,20 +1365,20 @@ INSERT INTO `seriestemporadas` (`idTemporada`, `idApi`, `idSerie`, `nombreTempor
 
 CREATE TABLE `usuarios` (
   `idUsuario` int NOT NULL,
-  `username` varchar(100) COLLATE utf8mb3_spanish_ci NOT NULL,
-  `nombreUsuario` varchar(50) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `email` varchar(100) COLLATE utf8mb3_spanish_ci NOT NULL,
-  `contrasena` varchar(250) COLLATE utf8mb3_spanish_ci NOT NULL,
-  `avatar` varchar(1000) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
+  `username` varchar(30) COLLATE utf8mb4_es_0900_ai_ci NOT NULL,
+  `nombreUsuario` varchar(50) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `email` varchar(100) COLLATE utf8mb4_es_0900_ai_ci NOT NULL,
+  `contrasena` varchar(255) COLLATE utf8mb4_es_0900_ai_ci NOT NULL,
+  `avatar` varchar(255) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
   `fechaRegistro` datetime DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
 --
 -- Dumping data for table `usuarios`
 --
 
 INSERT INTO `usuarios` (`idUsuario`, `username`, `nombreUsuario`, `email`, `contrasena`, `avatar`, `fechaRegistro`) VALUES
-(1, 'isaac', 'Isaac', 'prueba@gmail.com', '$2y$10$Qd3oDqW3rYZyi0CPmqS1LufNdyl9bAC9ygTS.v3ZRrhaXAN742dv.', 'images/avatars/1.jpg', '2026-08-02 00:00:00');
+(1, 'prueba', NULL, 'prueba@gmail.com', '$2y$10$PGwMH9QmYIHY94mcBbzsz.eJAGVPDz0yXd1K35sYheeGPBYa2tjSy', NULL, '2026-12-12 00:00:00');
 
 -- --------------------------------------------------------
 
@@ -1556,11 +1391,11 @@ CREATE TABLE `usuariosxepisodios` (
   `idUsuario` int NOT NULL,
   `idEpisodio` int NOT NULL,
   `ratingEpisodio` decimal(2,1) DEFAULT NULL,
-  `favEpisodio` tinyint(1) DEFAULT '0',
-  `pendienteEpisodio` tinyint(1) DEFAULT '0',
+  `favEpisodio` tinyint(1) NOT NULL DEFAULT '0',
+  `pendienteEpisodio` tinyint(1) NOT NULL DEFAULT '0',
   `fechaEpisodio` date DEFAULT NULL,
-  `notasEpisodio` text COLLATE utf8mb3_spanish_ci
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
+  `notasEpisodio` text COLLATE utf8mb4_es_0900_ai_ci
+) ;
 
 -- --------------------------------------------------------
 
@@ -1573,24 +1408,13 @@ CREATE TABLE `usuariosxjuegos` (
   `idUsuario` int NOT NULL,
   `idJuego` int NOT NULL,
   `ratingJuego` decimal(2,1) DEFAULT NULL,
-  `favJuego` tinyint(1) DEFAULT '0',
-  `pendienteJuego` tinyint(1) DEFAULT '0',
+  `favJuego` tinyint(1) NOT NULL DEFAULT '0',
+  `pendienteJuego` tinyint(1) NOT NULL DEFAULT '0',
   `fechaInicioJuego` date DEFAULT NULL,
   `fechaJuego` date DEFAULT NULL,
-  `plataformaJuego` varchar(50) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `notasJuego` text COLLATE utf8mb3_spanish_ci
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
-
---
--- Dumping data for table `usuariosxjuegos`
---
-
-INSERT INTO `usuariosxjuegos` (`idUsuarioJuego`, `idUsuario`, `idJuego`, `ratingJuego`, `favJuego`, `pendienteJuego`, `fechaInicioJuego`, `fechaJuego`, `plataformaJuego`, `notasJuego`) VALUES
-(13, 1, 13, 5.0, 1, 0, NULL, NULL, 'PlayStation 2', NULL),
-(15, 1, 15, 5.0, 1, 0, NULL, NULL, 'PlayStation 5', NULL),
-(18, 1, 18, NULL, 0, 0, NULL, '2026-08-24', 'PC', NULL),
-(20, 1, 19, 4.5, 0, 0, '2026-01-15', '2026-01-31', 'PC', NULL),
-(21, 1, 20, 5.0, 1, 0, NULL, '2026-09-17', 'PlayStation 5', 'For those who come after');
+  `plataformaJuego` varchar(50) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `notasJuego` text COLLATE utf8mb4_es_0900_ai_ci
+) ;
 
 -- --------------------------------------------------------
 
@@ -1603,19 +1427,12 @@ CREATE TABLE `usuariosxlibros` (
   `idUsuario` int NOT NULL,
   `idLibro` int NOT NULL,
   `ratingLibro` decimal(2,1) DEFAULT NULL,
-  `favLibro` tinyint(1) DEFAULT '0',
-  `pendienteLibro` tinyint(1) DEFAULT '0',
+  `favLibro` tinyint(1) NOT NULL DEFAULT '0',
+  `pendienteLibro` tinyint(1) NOT NULL DEFAULT '0',
   `fechaInicioLibro` date DEFAULT NULL,
   `fechaLibro` date DEFAULT NULL,
-  `notasLibro` text COLLATE utf8mb3_spanish_ci
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
-
---
--- Dumping data for table `usuariosxlibros`
---
-
-INSERT INTO `usuariosxlibros` (`idUsuarioLibro`, `idUsuario`, `idLibro`, `ratingLibro`, `favLibro`, `pendienteLibro`, `fechaInicioLibro`, `fechaLibro`, `notasLibro`) VALUES
-(1, 1, 1, NULL, 0, 0, NULL, '2026-08-24', 'trans rights');
+  `notasLibro` text COLLATE utf8mb4_es_0900_ai_ci
+) ;
 
 -- --------------------------------------------------------
 
@@ -1628,11 +1445,11 @@ CREATE TABLE `usuariosxpeliculas` (
   `idUsuario` int NOT NULL,
   `idPelicula` int NOT NULL,
   `ratingPelicula` decimal(2,1) DEFAULT NULL,
-  `favPelicula` tinyint(1) DEFAULT '0',
-  `pendientePelicula` tinyint(1) DEFAULT '0',
+  `favPelicula` tinyint(1) NOT NULL DEFAULT '0',
+  `pendientePelicula` tinyint(1) NOT NULL DEFAULT '0',
   `fechaPelicula` date DEFAULT NULL,
-  `notasPelicula` text CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
+  `notasPelicula` text COLLATE utf8mb4_es_0900_ai_ci
+) ;
 
 --
 -- Dumping data for table `usuariosxpeliculas`
@@ -2784,21 +2601,12 @@ CREATE TABLE `usuariosxseries` (
   `idUsuario` int NOT NULL,
   `idSerie` int NOT NULL,
   `ratingSerie` decimal(2,1) DEFAULT NULL,
-  `favSerie` tinyint(1) DEFAULT '0',
-  `pendienteSerie` tinyint(1) DEFAULT '0',
+  `favSerie` tinyint(1) NOT NULL DEFAULT '0',
+  `pendienteSerie` tinyint(1) NOT NULL DEFAULT '0',
   `fechaSerie` date DEFAULT NULL,
-  `estadoSerie` varchar(500) COLLATE utf8mb3_spanish_ci DEFAULT NULL,
-  `notasSerie` text COLLATE utf8mb3_spanish_ci
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
-
---
--- Dumping data for table `usuariosxseries`
---
-
-INSERT INTO `usuariosxseries` (`idUsuarioSerie`, `idUsuario`, `idSerie`, `ratingSerie`, `favSerie`, `pendienteSerie`, `fechaSerie`, `estadoSerie`, `notasSerie`) VALUES
-(44, 1, 53, 5.0, 0, 0, NULL, 'Esperando', NULL),
-(46, 1, 55, 4.5, 0, 0, '2026-04-18', 'Viendo', NULL),
-(47, 1, 49, 5.0, 1, 0, '2026-09-17', 'Terminada', 'Jesse! I am the one who knocks');
+  `estadoSerie` varchar(20) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
+  `notasSerie` text COLLATE utf8mb4_es_0900_ai_ci
+) ;
 
 -- --------------------------------------------------------
 
@@ -2811,19 +2619,11 @@ CREATE TABLE `usuariosxtemporadas` (
   `idUsuario` int NOT NULL,
   `idTemporada` int NOT NULL,
   `ratingTemporada` decimal(2,1) DEFAULT NULL,
-  `favTemporada` tinyint(1) DEFAULT '0',
-  `pendienteTemporada` tinyint(1) DEFAULT '0',
+  `favTemporada` tinyint(1) NOT NULL DEFAULT '0',
+  `pendienteTemporada` tinyint(1) NOT NULL DEFAULT '0',
   `fechaTemporada` date DEFAULT NULL,
-  `notasTemporada` text COLLATE utf8mb3_spanish_ci
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
-
---
--- Dumping data for table `usuariosxtemporadas`
---
-
-INSERT INTO `usuariosxtemporadas` (`idUsuarioTemporada`, `idUsuario`, `idTemporada`, `ratingTemporada`, `favTemporada`, `pendienteTemporada`, `fechaTemporada`, `notasTemporada`) VALUES
-(31, 1, 51, 4.5, 1, 0, NULL, NULL),
-(32, 1, 52, 5.0, 0, 0, '2026-09-12', NULL);
+  `notasTemporada` text COLLATE utf8mb4_es_0900_ai_ci
+) ;
 
 --
 -- Indexes for dumped tables
@@ -2834,7 +2634,7 @@ INSERT INTO `usuariosxtemporadas` (`idUsuarioTemporada`, `idUsuario`, `idTempora
 --
 ALTER TABLE `historial`
   ADD PRIMARY KEY (`idHistorial`),
-  ADD KEY `FK idUsuario historial` (`idUsuario`) USING BTREE;
+  ADD KEY `idx_historial_usuario_fecha` (`idUsuario`,`fechaHistorial`);
 
 --
 -- Indexes for table `juegos`
@@ -2848,100 +2648,93 @@ ALTER TABLE `juegos`
 --
 ALTER TABLE `libros`
   ADD PRIMARY KEY (`idLibro`),
-  ADD UNIQUE KEY `idApiLibro` (`idApi`) USING BTREE;
+  ADD UNIQUE KEY `idApiLibro` (`idApi`);
 
 --
 -- Indexes for table `peliculas`
 --
 ALTER TABLE `peliculas`
   ADD PRIMARY KEY (`idPelicula`),
-  ADD UNIQUE KEY `idApiPelicula` (`idApi`) USING BTREE;
+  ADD UNIQUE KEY `idApiPelicula` (`idApi`);
 
 --
 -- Indexes for table `series`
 --
 ALTER TABLE `series`
   ADD PRIMARY KEY (`idSerie`),
-  ADD UNIQUE KEY `idApiSerie` (`idApi`) USING BTREE;
+  ADD UNIQUE KEY `idApiSerie` (`idApi`);
 
 --
 -- Indexes for table `seriesepisodios`
 --
 ALTER TABLE `seriesepisodios`
   ADD PRIMARY KEY (`idEpisodio`),
-  ADD UNIQUE KEY `idApi Episodio` (`idApi`),
-  ADD UNIQUE KEY `UnicasEpisodio` (`idTemporada`,`numeroEpisodio`);
+  ADD UNIQUE KEY `idApiEpisodio` (`idApi`),
+  ADD UNIQUE KEY `uq_episodio_numero` (`idTemporada`,`numeroEpisodio`);
 
 --
 -- Indexes for table `seriestemporadas`
 --
 ALTER TABLE `seriestemporadas`
   ADD PRIMARY KEY (`idTemporada`),
-  ADD UNIQUE KEY `idApi Temporada` (`idApi`) USING BTREE,
-  ADD UNIQUE KEY `UnicasTemporada` (`idSerie`,`numeroTemporada`) USING BTREE,
-  ADD KEY `FK idSerie seriestemporadas` (`idSerie`) USING BTREE;
+  ADD UNIQUE KEY `idApiTemporada` (`idApi`),
+  ADD UNIQUE KEY `uq_temporada_numero` (`idSerie`,`numeroTemporada`);
 
 --
 -- Indexes for table `usuarios`
 --
 ALTER TABLE `usuarios`
   ADD PRIMARY KEY (`idUsuario`),
-  ADD UNIQUE KEY `email` (`email`),
-  ADD UNIQUE KEY `username` (`username`);
+  ADD UNIQUE KEY `username` (`username`),
+  ADD UNIQUE KEY `email` (`email`);
 
 --
 -- Indexes for table `usuariosxepisodios`
 --
 ALTER TABLE `usuariosxepisodios`
   ADD PRIMARY KEY (`idUsuarioEpisodio`),
-  ADD UNIQUE KEY `UnicasEpisodio` (`idEpisodio`,`idUsuario`),
-  ADD KEY `FK idUsuario usuariosxepisodios` (`idUsuario`),
-  ADD KEY `FK idEpisodio` (`idEpisodio`) USING BTREE;
+  ADD UNIQUE KEY `uq_usuariosxepisodios` (`idUsuario`,`idEpisodio`),
+  ADD KEY `idx_usuariosxepisodios_episodio` (`idEpisodio`);
 
 --
 -- Indexes for table `usuariosxjuegos`
 --
 ALTER TABLE `usuariosxjuegos`
   ADD PRIMARY KEY (`idUsuarioJuego`),
-  ADD UNIQUE KEY `UnicasJuego` (`idUsuario`,`idJuego`) USING BTREE,
-  ADD KEY `Fk idUsuario usuariosxjuegos` (`idUsuario`),
-  ADD KEY `FK idJuego` (`idJuego`) USING BTREE;
+  ADD UNIQUE KEY `uq_usuariosxjuegos` (`idUsuario`,`idJuego`),
+  ADD KEY `idx_usuariosxjuegos_juego` (`idJuego`);
 
 --
 -- Indexes for table `usuariosxlibros`
 --
 ALTER TABLE `usuariosxlibros`
   ADD PRIMARY KEY (`idUsuarioLibro`),
-  ADD UNIQUE KEY `UnicasLibro` (`idLibro`,`idUsuario`) USING BTREE,
-  ADD KEY `FK idUsuario usuariosxlibros` (`idUsuario`),
-  ADD KEY `FK idLibro` (`idLibro`) USING BTREE;
+  ADD UNIQUE KEY `uq_usuariosxlibros` (`idUsuario`,`idLibro`),
+  ADD KEY `idx_usuariosxlibros_libro` (`idLibro`);
 
 --
 -- Indexes for table `usuariosxpeliculas`
 --
 ALTER TABLE `usuariosxpeliculas`
   ADD PRIMARY KEY (`idUsuarioPelicula`),
-  ADD UNIQUE KEY `UnicasPelicula` (`idUsuario`,`idPelicula`) USING BTREE,
-  ADD KEY `FK idPelicula` (`idPelicula`) USING BTREE,
-  ADD KEY `FK idUsuario usuariosxpeliculas` (`idUsuario`);
+  ADD UNIQUE KEY `uq_usuariosxpeliculas` (`idUsuario`,`idPelicula`),
+  ADD KEY `idx_usuariosxpeliculas_pelicula` (`idPelicula`);
 
 --
 -- Indexes for table `usuariosxseries`
 --
 ALTER TABLE `usuariosxseries`
   ADD PRIMARY KEY (`idUsuarioSerie`),
-  ADD UNIQUE KEY `UnicasSerie` (`idSerie`,`idUsuario`),
-  ADD KEY `FK idUsuario usuariosxseries` (`idUsuario`),
-  ADD KEY `FK idSerie` (`idSerie`) USING BTREE;
+  ADD UNIQUE KEY `uq_usuariosxseries` (`idUsuario`,`idSerie`),
+  ADD KEY `idx_usuariosxseries_serie` (`idSerie`);
 
 --
 -- Indexes for table `usuariosxtemporadas`
 --
 ALTER TABLE `usuariosxtemporadas`
   ADD PRIMARY KEY (`idUsuarioTemporada`),
-  ADD UNIQUE KEY `UnicasTemporada` (`idTemporada`,`idUsuario`),
-  ADD KEY `FK idUsuario usuariosxtemporadas` (`idUsuario`),
-  ADD KEY `FK idTemporada` (`idTemporada`) USING BTREE;
+  ADD UNIQUE KEY `uq_usuariosxtemporadas` (`idUsuario`,`idTemporada`),
+  ADD KEY `idx_usuariosxtemporadas_temporada` (`idTemporada`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -2951,19 +2744,19 @@ ALTER TABLE `usuariosxtemporadas`
 -- AUTO_INCREMENT for table `historial`
 --
 ALTER TABLE `historial`
-  MODIFY `idHistorial` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=954;
+  MODIFY `idHistorial` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `juegos`
 --
 ALTER TABLE `juegos`
-  MODIFY `idJuego` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `idJuego` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `libros`
 --
 ALTER TABLE `libros`
-  MODIFY `idLibro` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `idLibro` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `peliculas`
@@ -2975,61 +2768,61 @@ ALTER TABLE `peliculas`
 -- AUTO_INCREMENT for table `series`
 --
 ALTER TABLE `series`
-  MODIFY `idSerie` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
+  MODIFY `idSerie` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `seriesepisodios`
 --
 ALTER TABLE `seriesepisodios`
-  MODIFY `idEpisodio` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `idEpisodio` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `seriestemporadas`
 --
 ALTER TABLE `seriestemporadas`
-  MODIFY `idTemporada` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
+  MODIFY `idTemporada` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `idUsuario` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `idUsuario` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `usuariosxepisodios`
 --
 ALTER TABLE `usuariosxepisodios`
-  MODIFY `idUsuarioEpisodio` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+  MODIFY `idUsuarioEpisodio` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `usuariosxjuegos`
 --
 ALTER TABLE `usuariosxjuegos`
-  MODIFY `idUsuarioJuego` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `idUsuarioJuego` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `usuariosxlibros`
 --
 ALTER TABLE `usuariosxlibros`
-  MODIFY `idUsuarioLibro` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `idUsuarioLibro` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `usuariosxpeliculas`
 --
 ALTER TABLE `usuariosxpeliculas`
-  MODIFY `idUsuarioPelicula` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2186;
+  MODIFY `idUsuarioPelicula` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `usuariosxseries`
 --
 ALTER TABLE `usuariosxseries`
-  MODIFY `idUsuarioSerie` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48;
+  MODIFY `idUsuarioSerie` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `usuariosxtemporadas`
 --
 ALTER TABLE `usuariosxtemporadas`
-  MODIFY `idUsuarioTemporada` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+  MODIFY `idUsuarioTemporada` int NOT NULL AUTO_INCREMENT;
 
 --
 -- Constraints for dumped tables
@@ -3039,61 +2832,61 @@ ALTER TABLE `usuariosxtemporadas`
 -- Constraints for table `historial`
 --
 ALTER TABLE `historial`
-  ADD CONSTRAINT `FK idUsuario historial` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON DELETE CASCADE ON UPDATE RESTRICT;
+  ADD CONSTRAINT `fk_historial_usuario` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `seriesepisodios`
 --
 ALTER TABLE `seriesepisodios`
-  ADD CONSTRAINT `FK idTemporada seriesepisodios` FOREIGN KEY (`idTemporada`) REFERENCES `seriestemporadas` (`idTemporada`) ON DELETE CASCADE ON UPDATE RESTRICT;
+  ADD CONSTRAINT `fk_episodios_temporada` FOREIGN KEY (`idTemporada`) REFERENCES `seriestemporadas` (`idTemporada`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `seriestemporadas`
 --
 ALTER TABLE `seriestemporadas`
-  ADD CONSTRAINT `FK idSerie seriestemporadas` FOREIGN KEY (`idSerie`) REFERENCES `series` (`idSerie`) ON DELETE CASCADE ON UPDATE RESTRICT;
+  ADD CONSTRAINT `fk_temporadas_serie` FOREIGN KEY (`idSerie`) REFERENCES `series` (`idSerie`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `usuariosxepisodios`
 --
 ALTER TABLE `usuariosxepisodios`
-  ADD CONSTRAINT `FK idEpisodio usuariosxepisodios` FOREIGN KEY (`idEpisodio`) REFERENCES `seriesepisodios` (`idEpisodio`) ON DELETE CASCADE ON UPDATE RESTRICT,
-  ADD CONSTRAINT `FK idUsuario usuariosxepisodios` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON DELETE CASCADE ON UPDATE RESTRICT;
+  ADD CONSTRAINT `fk_usuariosxepisodios_episodio` FOREIGN KEY (`idEpisodio`) REFERENCES `seriesepisodios` (`idEpisodio`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_usuariosxepisodios_usuario` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `usuariosxjuegos`
 --
 ALTER TABLE `usuariosxjuegos`
-  ADD CONSTRAINT `FK idJuego usuariosxjuegos` FOREIGN KEY (`idJuego`) REFERENCES `juegos` (`idJuego`) ON DELETE CASCADE ON UPDATE RESTRICT,
-  ADD CONSTRAINT `FK idUsuario usuariosxjuegos` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON DELETE CASCADE ON UPDATE RESTRICT;
+  ADD CONSTRAINT `fk_usuariosxjuegos_juego` FOREIGN KEY (`idJuego`) REFERENCES `juegos` (`idJuego`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_usuariosxjuegos_usuario` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `usuariosxlibros`
 --
 ALTER TABLE `usuariosxlibros`
-  ADD CONSTRAINT `FK idLibro usuariosxlibros` FOREIGN KEY (`idLibro`) REFERENCES `libros` (`idLibro`) ON DELETE CASCADE ON UPDATE RESTRICT,
-  ADD CONSTRAINT `FK idUsuario usuariosxlibros` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON DELETE CASCADE ON UPDATE RESTRICT;
+  ADD CONSTRAINT `fk_usuariosxlibros_libro` FOREIGN KEY (`idLibro`) REFERENCES `libros` (`idLibro`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_usuariosxlibros_usuario` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `usuariosxpeliculas`
 --
 ALTER TABLE `usuariosxpeliculas`
-  ADD CONSTRAINT `FK idPelicula usuariosxpeliculas` FOREIGN KEY (`idPelicula`) REFERENCES `peliculas` (`idPelicula`) ON DELETE CASCADE ON UPDATE RESTRICT,
-  ADD CONSTRAINT `FK idUsuario usuariosxpeliculas` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON DELETE CASCADE ON UPDATE RESTRICT;
+  ADD CONSTRAINT `fk_usuariosxpeliculas_pelicula` FOREIGN KEY (`idPelicula`) REFERENCES `peliculas` (`idPelicula`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_usuariosxpeliculas_usuario` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `usuariosxseries`
 --
 ALTER TABLE `usuariosxseries`
-  ADD CONSTRAINT `FK idSerie usuariosxseries` FOREIGN KEY (`idSerie`) REFERENCES `series` (`idSerie`) ON DELETE CASCADE ON UPDATE RESTRICT,
-  ADD CONSTRAINT `FK idUsuario usuariosxseries` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON DELETE CASCADE ON UPDATE RESTRICT;
+  ADD CONSTRAINT `fk_usuariosxseries_serie` FOREIGN KEY (`idSerie`) REFERENCES `series` (`idSerie`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_usuariosxseries_usuario` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `usuariosxtemporadas`
 --
 ALTER TABLE `usuariosxtemporadas`
-  ADD CONSTRAINT `FK idTemporada usuariosxtemporadas` FOREIGN KEY (`idTemporada`) REFERENCES `seriestemporadas` (`idTemporada`) ON DELETE CASCADE ON UPDATE RESTRICT,
-  ADD CONSTRAINT `FK idUsuario usuariosxtemporadas` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON DELETE CASCADE ON UPDATE RESTRICT;
+  ADD CONSTRAINT `fk_usuariosxtemporadas_temporada` FOREIGN KEY (`idTemporada`) REFERENCES `seriestemporadas` (`idTemporada`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_usuariosxtemporadas_usuario` FOREIGN KEY (`idUsuario`) REFERENCES `usuarios` (`idUsuario`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

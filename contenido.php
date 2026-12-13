@@ -26,15 +26,15 @@ $tokenCSRF = generarTokenCSRF();
     <link href="https://unpkg.com/tabulator-tables@6.5.0/dist/css/tabulator_bootstrap5.min.css" rel="stylesheet">
     <script type="text/javascript" src="https://unpkg.com/tabulator-tables@6.5.0/dist/js/tabulator.min.js"></script>
 
-    <!-- js Útiles-->
+    <!-- js -->
     <script src="js/jquery-4.0.0.min.js"></script>
     <script src="js/csrf.js"></script>
+    <script src="js/perfil.js"></script>
     <script src="js/configContenido.js"></script>
     <script src="js/funciones.js"></script>
-    <!-- js Principal -->
     <script src="js/contenido.js"></script>
 
-    <!-- CSS -->
+    <!-- css -->
     <link rel="stylesheet" href="assets/css/main.css" />
     <!-- Favicon -->
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
