@@ -1153,21 +1153,21 @@ function botonesSeries() {
         <div class="row g-2 text-center">
 
             <div class="col-4">
-                <button type="button" class="btn botonSerie w-100 active" id="botSeries">
+                <button type="button" class="btn botonSerie w-100 active" id="botSeries" data-seccion="serie">
                 <i class="bi bi-tv me-2"></i>
                     Series
                 </button>
             </div>
 
             <div class="col-4">
-                <button type="button" class="btn botonSerie w-100" id="botTemporadas">
+                <button type="button" class="btn botonSerie w-100" id="botTemporadas" data-seccion="temporada">
                     <i class="bi bi-collection-play me-2"></i>
                     Temporadas
                 </button>
             </div>
 
             <div class="col-4">
-                <button type="button" class="btn botonSerie w-100" id="botEpisodios">
+                <button type="button" class="btn botonSerie w-100" id="botEpisodios" data-seccion="episodio">
                     <i class="bi bi-play-btn me-2"></i>
                     Episodios
                 </button>
@@ -1178,6 +1178,15 @@ function botonesSeries() {
 
   $("#nuevosBotones").html(html);
 } // Fin botonesSeries()
+
+function cambiarSeccion(tipo) {
+  config = contenidoConfig[tipo];
+
+  $("#nuevosBotones button").removeClass("active");
+  $('#nuevosBotones button[data-seccion="' + tipo + '"]').addClass("active");
+
+  actualizarTextos();
+} // Fin cambiarSeccion()
 
 function datosSerie() {
   const campos = [
@@ -1261,6 +1270,20 @@ function datosEpisodio() {
 } // Fin datosEpisodio()
 
 // OTROS
+
+function actualizarTextos() {
+  const nombreAgregar =
+    tipoContenido == "serie" ? "Contenido" : config.nombreContenido;
+
+  $("#cajaBusqueda").attr(
+    "placeholder",
+    "Buscar " + config.nombreContenido + "...",
+  );
+  $("#botAgregar").text("Agregar " + nombreAgregar);
+  $("#agregarModalLabel").text("Agregar " + nombreAgregar);
+  $("#pendienteModalLabel").text("Agregar " + nombreAgregar + " Pendiente");
+  $("#notasModalLabel").text("Notas de " + config.nombreContenido);
+} // Fin actualizarTextos()
 
 function transformarRating(n) {
   let estrellas = "";

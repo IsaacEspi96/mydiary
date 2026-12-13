@@ -1,6 +1,7 @@
 const parametros = new URLSearchParams(window.location.search);
 let tipoContenido = parametros.get('tipo');
-if(!tipoContenido || !contenidoConfig[tipoContenido]){
+const tiposPermitidos = ['pelicula', 'serie', 'juego', 'libro'];
+if(!tiposPermitidos.includes(tipoContenido)){
     window.location.href = 'index.php';
 }
 var config = contenidoConfig[tipoContenido];
@@ -17,7 +18,7 @@ $(document).ready(function(){
     tablaGeneral();
     mostrarHistorial();
 
-    if(tipoContenido=='serie' || tipoContenido=='temporada' || tipoContenido=='episodio'){
+    if(tipoContenido == 'serie'){
         botonesSeries();
     }
 
@@ -304,12 +305,15 @@ $(document).ready(function(){
                 mostrarError(respuesta.error);
                 console.log(respuesta.error_tecnico);
             }else{
-                tablaGeneral();
                 mostrarHistorial();
 
                 let modalAgregar = document.getElementById('modalAgregar');
                 bootstrap.Modal.getInstance(modalAgregar).hide();
-                $('#botSeries').click();
+
+                if(tipoContenido == 'serie'){
+                    cambiarSeccion('serie');
+                }
+                tablaGeneral();
 
                 if(config.nombreContenido == 'Libro'){
                     // Ajax para descargar la portada del apartado Libros
@@ -416,9 +420,6 @@ $(document).ready(function(){
     $('#modalAgregar').on('click','.temporadaCompleta',function(event){
         event.preventDefault();
 
-        configAnterior = config;
-        config = contenidoConfig['temporada'];
-
         let form = mostrarFormAgregar(config.formAgregarTemporada);
         $('#detallesFormAgregar').html(form);
 
@@ -473,9 +474,6 @@ $(document).ready(function(){
     // Funcionalidad click en episodio
     $('#modalAgregar').on('click','.episodioOpcion',function(event){
         event.preventDefault();
-
-        configAnterior = config;
-        config = contenidoConfig['episodio'];
 
         let idApiSerie = contenidoSeleccionado.idApi;
         let numeroEpisodio = $(this).data('episodio');
@@ -660,9 +658,6 @@ $(document).ready(function(){
     $('#modalPendiente').on('click','.temporadaCompleta',function(event){
         event.preventDefault();
 
-        configAnterior = config;
-        config = contenidoConfig['temporada'];
-
         $('#selectorSeriePend').addClass('d-none');
         $('#pieAgregarTemporadaPend').removeClass('d-none');
         $('#modal-dialog-Pend').removeClass('modal-xl');
@@ -692,6 +687,9 @@ $(document).ready(function(){
 
                 let modalAgregarPend = document.getElementById('modalPendiente');
                 bootstrap.Modal.getInstance(modalAgregarPend).hide();
+
+                cambiarSeccion('temporada');
+                tablaPendientes();
             }
         }).fail(function(jqXHR, textStatus, errorThrown) {
             console.log("Error AJAX:", textStatus);
@@ -703,9 +701,6 @@ $(document).ready(function(){
     // Funcionalidad click en episodio pendiente
     $('#modalPendiente').on('click','.episodioOpcion',function(event){
         event.preventDefault();
-
-        configAnterior = config;
-        config = contenidoConfig['episodio'];
 
         let idApiSerie = contenidoSeleccionado.idApi;
         let numeroEpisodio = $(this).data('episodio');
@@ -783,6 +778,9 @@ $(document).ready(function(){
 
                 let modalAgregarPend = document.getElementById('modalPendiente');
                 bootstrap.Modal.getInstance(modalAgregarPend).hide();
+
+                cambiarSeccion('episodio');
+                tablaPendientes();
             }
         }).fail(function(jqXHR, textStatus, errorThrown) {
             console.log("Error AJAX:", textStatus);
@@ -1315,10 +1313,14 @@ $(document).ready(function(){
                 console.log(respuesta.error_tecnico);
             }else{
                 mostrarHistorial();
-                tablaPendientes();
 
                 let modalPendiente = document.getElementById('modalPendiente');
                 bootstrap.Modal.getInstance(modalPendiente).hide();
+
+                if(tipoContenido == 'serie'){
+                    cambiarSeccion('serie');
+                }
+                tablaPendientes();
 
                 if(config.nombreContenido == 'Libro'){
                     $.ajax({
@@ -1508,6 +1510,8 @@ $(document).ready(function(){
     
     ///////////////////////////////////////     OTROS      ////////////////////////////////////////
 
+    actualizarTextos();
+
     // Información
     $('#tablas').on('click', '.info', function(event){
         event.preventDefault();
@@ -1532,18 +1536,7 @@ $(document).ready(function(){
 
     // Botones del apartado Series
     $('#nuevosBotones').on('click', 'button', function(){
-
-        $('#nuevosBotones button').removeClass('active');
-        $(this).addClass('active');
-
-        if($(this).attr('id') === 'botSeries'){
-            config = contenidoConfig['serie'];
-        }else if($(this).attr('id') === 'botTemporadas'){
-            config = contenidoConfig['temporada'];
-        }else if($(this).attr('id') === 'botEpisodios'){
-            config = contenidoConfig['episodio'];
-        }
-
+        cambiarSeccion($(this).data('seccion'));
         tablaGeneral();
     });
 
@@ -1608,18 +1601,6 @@ $(document).ready(function(){
         }
     });
 
-    // Placeholder buscar
-    $('#cajaBusqueda').attr('placeholder', 'Buscar '+config.nombreContenido+'...');
-
-    // Texto en boton agregar
-    $('#botAgregar').text('Agregar ' + config.nombreContenido);
-
-    // Títulos modales
-    $('#agregarModalLabel').text('Agregar '+config.nombreContenido);
-    $('#pendienteModalLabel').text('Agregar '+config.nombreContenido+' Pendiente');
-    $('#notasModalLabel').text('Notas de '+config.nombreContenido);
-    $('#editarFechaModalLabel').text('Editar fecha de '+config.accionFecha);
-
     // Colores
     $('#botAgregar').addClass(config.color);
     $('.bi-star-fill').addClass(config.color);
@@ -1669,7 +1650,6 @@ $(document).ready(function(){
         $('#modal-dialog-Agregar').removeClass('modal-xl');
         $('#modal-dialog-Pend').removeClass('modal-xl');
         $('#infoEstrellasAgregar').addClass('invisible');
-        $('#pendienteModalLabel').text('Agregar '+config.nombreContenido+' Pendiente');
         $('#contenidoAgregarPend').css('max-height', '');
 
         $('#editarFechaForm').addClass('d-none');
@@ -1695,6 +1675,8 @@ $(document).ready(function(){
             config = configAnterior;
             configAnterior = null;
         }
+
+        actualizarTextos();
     });
 
     // Reposicionar tabla

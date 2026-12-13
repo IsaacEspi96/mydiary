@@ -346,7 +346,7 @@ $tokenCSRF = generarTokenCSRF();
                 </div>
             </div>
         </div>
-    </div> <!-- Fin Modal Editar Valoracion -->
+    </div> <!-- Fin Modal Editar -->
 
     <!-- Modal Eliminar -->
     <div class="modal fade" id="modalEliminar" tabindex="-1" aria-labelledby="eliminarModalLabel" aria-hidden="true">
