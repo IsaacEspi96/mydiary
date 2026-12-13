@@ -1144,7 +1144,7 @@ function textoHistorial(accion) {
   }
 } // Fin textoHistorial()
 
-// AJUSTES
+// SERIES
 
 function botonesSeries() {
   let html = "";
@@ -1178,6 +1178,89 @@ function botonesSeries() {
 
   $("#nuevosBotones").html(html);
 } // Fin botonesSeries()
+
+function datosSerie() {
+  const campos = [
+    "nombreSerie",
+    "creadorSerie",
+    "directorSerie",
+    "actorSerie",
+    "companiaSerie",
+    "guionistaSerie",
+    "generoSerie",
+    "anoSerie",
+    "temporadasSerie",
+    "episodiosSerie",
+    "ratingAvgSerie",
+    "paisSerie",
+    "idiomaSerie",
+    "posterSerie",
+    "sinopsisSerie",
+  ];
+
+  // El id de la API de la serie viaja con otro nombre
+  let datos = {
+    idApiSerie: contenidoSeleccionado["idApi"],
+  };
+
+  for (const campo of campos) {
+    datos[campo] = contenidoSeleccionado[campo];
+  }
+
+  return datos;
+} // Fin datosSerie()
+
+function datosTemporada() {
+  const campos = [
+    "nombreTemporada",
+    "numeroTemporada",
+    "directorTemporada",
+    "actorTemporada",
+    "guionistaTemporada",
+    "anoTemporada",
+    "episodiosTemporada",
+    "ratingAvgTemporada",
+    "posterTemporada",
+    "sinopsisTemporada",
+  ];
+
+  let datos = {
+    idApiTemporada: temporadaSeleccionada["idApi"],
+  };
+
+  for (const campo of campos) {
+    datos[campo] = temporadaSeleccionada[campo];
+  }
+
+  return datos;
+} // Fin datosTemporada()
+
+function datosEpisodio() {
+  const campos = [
+    "nombreEpisodio",
+    "numeroEpisodio",
+    "directorEpisodio",
+    "actorEpisodio",
+    "guionistaEpisodio",
+    "anoEpisodio",
+    "duracionEpisodio",
+    "ratingAvgEpisodio",
+    "posterEpisodio",
+    "sinopsisEpisodio",
+  ];
+
+  let datos = {
+    idApiEpisodio: episodioSeleccionado["idApi"],
+  };
+
+  for (const campo of campos) {
+    datos[campo] = episodioSeleccionado[campo];
+  }
+
+  return datos;
+} // Fin datosEpisodio()
+
+// OTROS
 
 function transformarRating(n) {
   let estrellas = "";
