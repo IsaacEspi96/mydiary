@@ -1,11 +1,24 @@
 <?php
 require_once __DIR__ . '/includes/arranque.php';
+require_once __DIR__ . '/includes/comprobarSesion.php';
+require_once __DIR__ . '/includes/vistas.php';
 
 if (!isset($_SESSION['idUsuario'])) {
     header("Location: index.php");
     exit;
 }
-require_once __DIR__ . '/includes/comprobarSesion.php';
+
+$secciones = [
+    'pelicula' => 'Películas',
+    'serie' => 'Series',
+    'juego' => 'Videojuegos',
+    'libro' => 'Libros'
+];
+$tipo = $_GET['tipo'] ?? '';
+if (!is_string($tipo) || !isset($secciones[$tipo])) {
+    header("Location: index.php");
+    exit;
+}
 $tokenCSRF = generarTokenCSRF();
 ?>
 
@@ -16,7 +29,7 @@ $tokenCSRF = generarTokenCSRF();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="<?php echo $tokenCSRF; ?>">
-    <title>MyDiary</title>
+    <title><?php echo $secciones[$tipo]; ?> | MyDiary</title>
 
     <!-- Bootstrap -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
@@ -42,7 +55,7 @@ $tokenCSRF = generarTokenCSRF();
 
 <body>
 
-    <?php include 'cabecera.php'; ?>
+    <?php include __DIR__ . '/vistas/cabecera.php'; ?>
 
 
     <!---------------------------- CONTENIDO ---------------------------------->

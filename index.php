@@ -1,22 +1,18 @@
 <?php
 require_once __DIR__ . '/includes/arranque.php';
 require_once __DIR__ . '/includes/comprobarSesion.php';
-
+require_once __DIR__ . '/includes/vistas.php';
 $tokenCSRF = generarTokenCSRF();
-$nombreMostrar = '';
-if (isset($_SESSION['idUsuario'])) {
-	$nombreMostrar = htmlspecialchars(!empty($_SESSION['nombreUsuario']) ? $_SESSION['nombreUsuario'] : $_SESSION['username'], ENT_QUOTES, 'UTF-8');
-}
-$avatarMostrar = !empty($_SESSION['avatar']) ? htmlspecialchars($_SESSION['avatar'], ENT_QUOTES, 'UTF-8') : 'images/noAvatar.jpg';
 ?>
 
 <!DOCTYPE HTML>
-<html>
+<html lang="es">
 
 <head>
 	<title>MyDiary</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content="MyDiary es un diario personal para registrar y valorar las películas, series, videojuegos y libros que consumes.">
 	<meta name="csrf-token" content="<?php echo $tokenCSRF; ?>">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -52,7 +48,7 @@ $avatarMostrar = !empty($_SESSION['avatar']) ? htmlspecialchars($_SESSION['avata
 							</ul>
 						</nav>
 					<?php else:
-						echo '<p>Bienvenido, ' . $nombreMostrar . '</p>'; ?>
+						echo '<p>Bienvenido, ' . nombreMostrar() . '</p>'; ?>
 						<nav id="navStats">
 							<ul>
 								<li>
@@ -183,49 +179,9 @@ $avatarMostrar = !empty($_SESSION['avatar']) ? htmlspecialchars($_SESSION['avata
 		</div>
 	</div> <!-- Fin Modal Nombre Usuario -->
 
-	<!-- Modal Perfil -->
-	<div class="modal top fade" id="modalPerfil" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" data-mdb-backdrop="true" data-mdb-keyboard="true">
-		<div class="modal-dialog modal-dialog-centered text-center d-flex justify-content-center">
-			<div class="modalContent modal-content w-75">
-				<div class="modal-body p-4">
-
-					<div class="position-relative d-inline-block">
-						<img id="avatarPerfil" src="<?php echo $avatarMostrar; ?>" style="width: 180px; height: 180px;" alt="avatar" class="rounded-circle object-fit-cover" />
-
-						<button type="button" id="editarAvatar" class="btn btn-dark rounded-circle position-absolute bottom-0 end-0 me-1 mb-1" title="Editar Avatar"> <i class="bi bi-pencil-fill"></i> </button>
-
-						<input type="file" id="inputAvatar" accept="image/jpeg,image/png,image/webp" class="d-none">
-					</div>
-
-					<form>
-						<div>
-							<h2 class="text-warning"><?php echo $nombreMostrar ?></h2>
-							<div class="row border border-3 border-warning my-3">
-								<div class="col-6">
-									<ul class="list-unstyled mb-0 text-start">
-										<li>Películas</li>
-										<li>Series</li>
-										<li>Videojuegos</li>
-										<li>Libros</li>
-									</ul>
-								</div>
-								<div class="col-6 text-end">
-									<ul class="list-unstyled mb-0">
-										<li id="totalPeliculas">0</li>
-										<li id="totalSeries">0</li>
-										<li id="totalJuegos">0</li>
-										<li id="totalLibros">0</li>
-									</ul>
-								</div>
-							</div>
-
-							<button id="cerrarSesion" type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-danger">Cerrar Sesión</button>
-						</div>
-					</form>
-				</div>
-			</div>
-		</div>
-	</div> <!-- Fin Modal Perfil -->
+	<?php if (isset($_SESSION['idUsuario'])) {
+		include __DIR__ . '/vistas/modalPerfil.php';
+	} ?>
 
 	<!-- Scripts -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
