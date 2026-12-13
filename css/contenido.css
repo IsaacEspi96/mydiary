@@ -1,0 +1,879 @@
+/* css/contenido.css */
+
+/* Fuente de títulos y botones */
+@import url("https://fonts.googleapis.com/css?family=Raleway:200,700");
+
+/* RESET (de la plantilla) */
+
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+caption,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+  margin: 0;
+  padding: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+
+input,
+select,
+textarea {
+  appearance: none;
+}
+
+/* BASE */
+
+body {
+  background-color: #2e3141;
+  background-image:
+    linear-gradient(to top, rgba(46, 49, 65, 0.8), rgba(46, 49, 65, 0.8)),
+    url("../images/bg.jpg");
+  background-size: auto, cover;
+  background-attachment: fixed, fixed;
+  background-position: center, center;
+  line-height: 1;
+  -webkit-text-size-adjust: none;
+}
+
+@media screen and (max-width: 1680px) {
+  body,
+  input,
+  select,
+  textarea {
+    font-size: 13pt;
+  }
+}
+
+@media screen and (max-width: 1280px) {
+  body,
+  input,
+  select,
+  textarea {
+    font-size: 12pt;
+  }
+}
+
+a {
+  transition:
+    color 0.2s ease-in-out,
+    border-bottom-color 0.2s ease-in-out;
+  border-bottom: dotted 1px rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+a:hover {
+  border-bottom-color: transparent;
+  color: #ffffff !important;
+}
+
+strong,
+b {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+em,
+i {
+  font-style: italic;
+}
+
+p {
+  margin: 0 0 2em 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: Raleway, Helvetica, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0 0 1em 0;
+}
+
+h1 a,
+h2 a,
+h3 a,
+h4 a,
+h5 a,
+h6 a {
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+h1 span,
+h2 span,
+h3 span,
+h4 span,
+h5 span,
+h6 span {
+  font-weight: 200;
+}
+
+ul {
+  list-style: disc;
+  margin: 0 0 2em 0;
+  padding-left: 1em;
+}
+
+ul li {
+  padding-left: 0.5em;
+}
+
+/* BOTONES */
+
+button {
+  appearance: none;
+  transition: background-color 0.2s ease-in-out;
+  background-color: transparent;
+  border-radius: 5px;
+  border: 0;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
+  color: #ffffff !important;
+  cursor: pointer;
+  display: inline-block;
+  font-family: Raleway, Helvetica, sans-serif;
+  font-size: 0.8em;
+  font-weight: 700;
+  height: 3.75em;
+  letter-spacing: 0.1em;
+  line-height: 3.75em;
+  padding: 0 1em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+button:hover {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+button:active {
+  background-color: rgba(255, 255, 255, 0.075);
+}
+
+button:disabled {
+  opacity: 0.25;
+}
+
+@media screen and (max-width: 480px) {
+  button {
+    padding: 0;
+  }
+}
+
+/* CABECERA */
+
+#header {
+  transition: background-color 0.2s ease-in-out;
+  background-color: rgba(53, 56, 73, 0.95);
+  height: 3.5em;
+  left: 0;
+  line-height: 3.5em;
+  padding: 0 1.25em;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10000;
+}
+
+#header h1 {
+  transition:
+    opacity 0.2s ease-in-out,
+    visibility 0.2s;
+  border-bottom: 0;
+  font-size: 0.8em;
+  margin-bottom: 0;
+  opacity: 1;
+  visibility: visible;
+}
+
+#header h1 a {
+  border: 0;
+}
+
+#header nav {
+  font-family: Raleway, Helvetica, sans-serif;
+  font-size: 0.8em;
+  font-weight: 700;
+  height: 3em;
+  letter-spacing: 0.1em;
+  line-height: 3em;
+  position: absolute;
+  right: 0.7em;
+  text-transform: uppercase;
+  top: 0.7em;
+}
+
+#header nav a {
+  border: 0;
+  display: inline-block;
+  padding: 0 1.35em;
+  text-decoration: none;
+  transition: background-color 0.2s ease-in-out;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
+}
+
+/* Icono de las tres rayas del botón Menu (Bootstrap Icons) */
+#header nav a[href="#menu"]:before {
+  content: "\f479";
+  font-family: "bootstrap-icons";
+  font-style: normal;
+  font-weight: normal;
+  display: inline-block;
+  float: right;
+  margin-left: 0.75em;
+  line-height: inherit;
+}
+
+#header nav a:hover {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+#header nav a:active {
+  background-color: rgba(255, 255, 255, 0.075);
+}
+
+@media screen and (max-width: 736px) {
+  #header {
+    height: 2.75em;
+    line-height: 2.75em;
+  }
+
+  #header nav {
+    top: 0;
+    right: 0;
+    height: inherit;
+    line-height: inherit;
+  }
+
+  #header nav a {
+    height: inherit;
+    line-height: inherit;
+    box-shadow: none;
+    padding: 0 1em;
+    border-radius: 0;
+  }
+
+  #header nav a:hover,
+  #header nav a:active {
+    background-color: inherit;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  #header nav a {
+    width: 4em;
+    white-space: nowrap;
+    text-indent: 4em;
+  }
+
+  #header nav a[href="#menu"]:before {
+    width: inherit;
+    position: absolute;
+    top: 0;
+    left: 0;
+    text-indent: 0;
+    text-align: right;
+    margin-left: 0;
+    padding-right: 1.25em;
+  }
+}
+
+/* MENU */
+
+#menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  background: rgba(46, 49, 65, 0.8);
+  cursor: default;
+  height: 100%;
+  left: 0;
+  opacity: 0;
+  position: fixed;
+  text-align: center;
+  top: 0;
+  visibility: hidden;
+  width: 100%;
+}
+
+#menu .inner {
+  padding: 2.5em 1.5em 0.5em 1.5em;
+  transform: translateY(0.5em);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+  -webkit-overflow-scrolling: touch;
+  background: rgba(53, 56, 73) !important;
+  border-radius: 5px;
+  display: block;
+  max-width: 100%;
+  opacity: 0;
+  width: 18em;
+}
+
+#menu h2 {
+  border-bottom: solid 2px rgba(255, 255, 255, 0.125);
+  padding-bottom: 1em;
+}
+
+#menu .close {
+  background-image: url("../images/close.svg");
+  background-position: 75% 25%;
+  background-repeat: no-repeat;
+  background-size: 2em 2em;
+  border: 0;
+  display: block;
+  height: 4em;
+  overflow: hidden;
+  position: absolute;
+  right: 0;
+  text-align: center;
+  text-indent: 4em;
+  top: 0;
+  width: 4em;
+}
+
+#menu .links {
+  list-style: none;
+  margin-bottom: 1.5em;
+  padding: 0;
+}
+
+#menu .links li {
+  padding: 0;
+}
+
+#menu .links li a {
+  border-radius: 5px;
+  border: 0;
+  display: block;
+  font-family: Raleway, Helvetica, sans-serif;
+  font-size: 0.8em;
+  font-weight: 200;
+  letter-spacing: 0.1em;
+  line-height: 1.85em;
+  padding: 0.75em 0;
+  text-transform: uppercase;
+}
+
+#menu .links li a:hover {
+  background: #4b4a5c;
+}
+
+@media screen and (max-width: 736px) {
+  #menu .inner {
+    max-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  #menu .inner .close {
+    background-size: 1.5em 1.5em;
+  }
+}
+
+body.is-menu-visible #menu {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+body.is-menu-visible #menu .inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/*	CSS PROPIO	*/
+
+body {
+  padding-top: 6em;
+}
+
+#marcaCabecera {
+  color: #f4b942 !important;
+}
+
+/* Oculta el header y el menú cuando el modal está activo */
+body.modal-open header,
+body.modal-open #header,
+body.modal-open #menu,
+body.is-menu-visible #header {
+  display: none !important;
+}
+
+.modalContent {
+  /*background: #4c5c96;*/
+  /*background: #1b1f22 !important;*/
+  /*background: rgba(46, 49, 65) !important;*/
+  background: rgba(53, 56, 73) !important;
+  color: white;
+}
+
+.estrella {
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    color 0.2s;
+}
+
+.estrella:hover {
+  transform: scale(1.3);
+}
+
+.estrella {
+  position: relative;
+}
+
+/* Esto hace que una celda no se traspase si es muy larga,
+sino que crea dos filas */
+.tabulator-cell.expandirCelda {
+  white-space: normal !important;
+}
+
+#tituloTabla {
+  margin: 0;
+  font-size: 2rem;
+}
+#numRegistros {
+  margin-bottom: 0;
+  margin-top: 1rem !important;
+  font-size: 1.3rem;
+}
+
+.tresPuntos {
+  top: 50%;
+  right: 0.5rem;
+  margin-top: -0.8rem;
+}
+.botPuntos {
+  position: relative;
+}
+.menuTabla {
+  background-color: #2e3141;
+  position: absolute;
+  z-index: 2000 !important;
+}
+#cajaBusqueda,
+#botonBuscar {
+  height: 25px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 1 !important;
+}
+
+#botonBuscar {
+  width: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#botonBuscar i {
+  font-size: 0.8rem;
+}
+
+.menuTabla li {
+  color: white;
+
+  cursor: pointer;
+}
+.menuTabla li:hover {
+  background-color: #45558d;
+  color: white;
+}
+
+input[type="text"] {
+  color: #2e3141;
+}
+
+.card-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#tablas {
+  width: 100%;
+}
+
+/* Forzamos que la tabla no cambie de tamaño total */
+#tablas .tabulator {
+  color: black;
+  width: 100% !important;
+  max-width: 850px; /* Ancho fijo para el contenedor */
+  table-layout: fixed !important; /* IMPORTANTE: Respeta los anchos de columna */
+  margin: 0 auto;
+  overflow: visible !important;
+}
+
+/* Ajuste para que el texto largo no rompa la tabla */
+.tabulator-row {
+  word-wrap: break-word;
+  text-overflow: ellipsis; /* Si el nombre es larguísimo pone "..." */
+  overflow: visible !important;
+}
+.tabulator .tabulator-footer .tabulator-page {
+  background: rgba(46, 49, 65, 0.8);
+  color: white;
+  border: 1px solid #2e3141;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
+  height: 35px;
+  line-height: 35px; /* Centra el texto verticalmente */
+  padding: 0 10px;
+  font-size: 0.9rem;
+}
+.tabulator .tabulator-footer .tabulator-page.active {
+  background: #ffc107;
+  color: white;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
+  height: 35px;
+  line-height: 35px; /* Centra el texto verticalmente */
+  padding: 0 10px;
+  font-size: 0.9rem;
+}
+.tabulator .tabulator-footer .tabulator-page:hover {
+  background: rgba(46, 49, 65, 0.8);
+  color: white;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
+  height: 35px;
+  line-height: 35px; /* Centra el texto verticalmente */
+  padding: 0 10px;
+  font-size: 0.9rem;
+}
+.tabulator .tabulator-footer .tabulator-page.active:hover {
+  background: #ffc107;
+  color: white;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
+  height: 35px;
+  line-height: 35px; /* Centra el texto verticalmente */
+  padding: 0 10px;
+  font-size: 0.9rem;
+}
+.tabulator .tabulator-footer .tabulator-page:disabled {
+  background: rgba(46, 49, 65, 0.8);
+  color: white;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
+  height: 35px;
+  line-height: 35px; /* Centra el texto verticalmente */
+  padding: 0 10px;
+  font-size: 0.9rem;
+}
+
+.tabulator .tabulator-footer select {
+  background: rgba(46, 49, 65, 0.8);
+  color: white;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
+  height: 35px;
+  line-height: 35px; /* Centra el texto verticalmente */
+  padding: 0 10px;
+  font-size: 0.9rem;
+}
+
+.tabulator .tabulator-cell {
+  overflow: visible !important;
+}
+
+.tabulator .tabulator-col-title {
+  white-space: normal;
+  line-height: 1.2;
+}
+
+.tabulator-tableholder {
+  overflow: visible !important;
+}
+
+.tabulator {
+  overflow: visible !important;
+}
+
+/* Alinear verticalmente la celda del nombre */
+
+.tabulator-cell.nombreTabla > div {
+  position: relative;
+  height: 100%;
+}
+.tabulator-cell.nombreTabla > div > .text-center {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+}
+
+/* Separacion de botones inferiores de la tabla */
+/* Separación entre Anterior y los números */
+.tabulator .tabulator-page[data-page="prev"] {
+  margin-right: 0.75rem;
+}
+
+/* Separación entre los números y Siguiente */
+.tabulator .tabulator-page[data-page="next"] {
+  margin-left: 0.75rem;
+}
+/* Separación entre Primera y Filas */
+.tabulator .tabulator-page[data-page="first"] {
+  margin-left: 1.5rem;
+}
+
+.tabulator-pages {
+  display: inline-flex;
+  justify-content: center;
+  width: 250px; /* ajusta a tu gusto */
+}
+
+.tabulator-pages .tabulator-page {
+  width: 36px;
+  min-width: 36px;
+  padding: 0;
+}
+
+#cabeceraTabla {
+  font-size: 1.6rem;
+  font-weight: bold;
+  padding: 12px 0;
+  border-radius: 5px;
+  border: 0;
+  box-shadow: inset 0 0 0 2px rgba(46, 49, 65, 0.8);
+  /*background-color:rgba(46, 49, 65);*/
+  background: rgba(53, 56, 73);
+}
+
+.tabulator .tabulator-row.tabulator-selectable {
+  cursor: default;
+}
+
+.fav,
+.notas,
+.botPuntos,
+.dropdown-item {
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tabulator .tabulator-footer .tabulator-page:not(.disabled):hover {
+    background: rgba(46, 49, 65, 0.8) !important;
+    border-color: #2e3141 !important;
+    color: white !important;
+  }
+}
+
+/* Modal Buscar Api */
+.resultadoApi,
+.temporadaOpcion,
+.episodioOpcion,
+.serieCompleta,
+.temporadaCompleta {
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 10px;
+  transition: 0.2s;
+}
+.resultadoApi:hover,
+.temporadaOpcion:hover,
+.episodioOpcion:hover,
+.serieCompleta:hover,
+.temporadaCompleta:hover {
+  transform: scale(1.1);
+}
+.serieCompleta,
+.temporadaCompleta {
+  border: 1px solid;
+}
+.resultadoApi.principal {
+  text-align: center;
+  margin: auto;
+  width: 50%;
+}
+.resultadoApi.principal img {
+  width: 180px;
+  height: 270px;
+  object-fit: cover;
+}
+.resultadoApi.secundario img {
+  width: 80px;
+  height: 120px;
+  object-fit: cover;
+}
+.resultadoApi.secundario {
+  font-size: 0.85rem;
+}
+
+#mensajes {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000 !important;
+  width: 400px;
+  max-width: 90%;
+}
+
+#contenidoAgregar {
+  max-height: 60vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+#contenidoAgregarPend {
+  max-height: 65vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Historial */
+
+.tarjetaHistorial {
+  background-color: rgba(46, 49, 65);
+}
+
+#contenidoHistorial {
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+#panelHistorial {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  max-height: 550px;
+  background-color: #4b4a5c;
+  z-index: 1050;
+}
+
+#botHistorial {
+  height: 20px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 1 !important;
+}
+
+/* Colores */
+
+.colorPelicula {
+  color: #ffd700 !important;
+}
+.tablaPelicula .tabulator-page.active,
+.tablaPelicula .tabulator-page.active:hover,
+.colorPeliculaBoton {
+  background-color: #ffd700 !important;
+}
+
+.colorSerie {
+  color: #ff8a3d !important;
+}
+.tablaSerie .tabulator-page.active,
+.tablaSerie .tabulator-page.active:hover,
+.colorSerieBoton {
+  background-color: #ff8a3d !important;
+}
+
+.colorJuego {
+  color: #a3e635 !important;
+}
+.tablaJuego .tabulator-page.active,
+.tablaJuego .tabulator-page.active:hover,
+.colorJuegoBoton {
+  background-color: #a3e635 !important;
+}
+
+.colorLibro {
+  color: #20b8d8 !important;
+}
+.tablaLibro .tabulator-page.active,
+.tablaLibro .tabulator-page.active:hover,
+.colorLibroBoton {
+  background-color: #20b8d8 !important;
+}
+
+.botonSerie.active {
+  border-color: #ff8a3d;
+}
