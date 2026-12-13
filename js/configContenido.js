@@ -720,7 +720,7 @@ const contenidoConfig = {
       },
       {
         campo: "duracionEpisodio",
-        titulo: "Duracion",
+        titulo: "Duración",
         zona: "datos",
       },
       {
@@ -838,7 +838,7 @@ const contenidoConfig = {
       nombreTemporada: "nombreTemporada",
       numeroTemporada: "numeroTemporada",
       directorTemporada: "directorTemporada",
-      actorSerie: "actorSerie",
+      actorTemporada: "actorTemporada",
       guionistaTemporada: "guionistaTemporada",
       anoTemporada: "anoTemporada",
       episodiosTemporada: "episodiosTemporada",
@@ -853,7 +853,7 @@ const contenidoConfig = {
       nombre: "nombreTemporada",
       numero: "numeroTemporada",
       director: "directorTemporada",
-      actor: "actorSerie",
+      actor: "actorTemporada",
       guionista: "guionistaTemporada",
       ano: "anoTemporada",
       episodios: "episodiosTemporada",
@@ -1168,7 +1168,7 @@ const contenidoConfig = {
       },
       {
         campo: "duracionEpisodio",
-        titulo: "Duracion",
+        titulo: "Duración",
         zona: "datos",
       },
       {
@@ -1393,7 +1393,7 @@ const contenidoConfig = {
       },
       {
         campo: "duracionEpisodio",
-        titulo: "Duracion",
+        titulo: "Duración",
         zona: "datos",
       },
       {
@@ -1440,7 +1440,7 @@ const contenidoConfig = {
       },
       {
         campo: "duracionEpisodio",
-        titulo: "Duracion",
+        titulo: "Duración",
         zona: "datos",
       },
       {
@@ -1611,7 +1611,7 @@ const contenidoConfig = {
       },
       {
         campo: "duracionEpisodio",
-        titulo: "Duracion",
+        titulo: "Duración",
         zona: "datos",
       },
       {
@@ -2260,7 +2260,7 @@ const contenidoConfig = {
         variableHeight: true,
         vertAlign: "middle",
         cssClass: "expandirCelda",
-        headerTooltip: "Desarrollador del libro",
+        headerTooltip: "Autor del libro",
       },
       {
         field: "anoLibro",

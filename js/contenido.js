@@ -227,7 +227,7 @@ $(document).ready(function(){
                     let form = mostrarFormAgregar(config.formAgregar);
                     $('#detallesFormAgregar').html(form);
 
-                    let hoy = new Date().toISOString().split('T')[0];
+                    let hoy = fechaHoy();
                     $('#fechaFormAgregar').val(hoy);
 
                     $('#nombreAgregar').text(contenidoSeleccionado[config.campos.nombre]);
@@ -353,7 +353,7 @@ $(document).ready(function(){
         let form = mostrarFormAgregar(config.formAgregarSerie);
         $('#detallesFormAgregar').html(form);
 
-        let hoy = new Date().toISOString().split('T')[0];
+        let hoy = fechaHoy();
         $('#fechaFormAgregar').val(hoy);
 
         $('#selectorSerie').addClass('d-none');
@@ -422,7 +422,7 @@ $(document).ready(function(){
         let form = mostrarFormAgregar(config.formAgregarTemporada);
         $('#detallesFormAgregar').html(form);
 
-        let hoy = new Date().toISOString().split('T')[0];
+        let hoy = fechaHoy();
         $('#fechaFormAgregar').val(hoy);
 
         $('#selectorSerie').addClass('d-none');
@@ -508,7 +508,7 @@ $(document).ready(function(){
 
                 $('#nombreAgregar').text(respuesta['nombreEpisodio']);
 
-                let hoy = new Date().toISOString().split('T')[0];
+                let hoy = fechaHoy();
                 $('#fechaFormAgregar').val(hoy);
 
                 $('#selectorSerie').addClass('d-none');
@@ -1363,7 +1363,7 @@ $(document).ready(function(){
             let form = mostrarFormAgregar(config.formAgregar);
             $('#detallesFormAgregar').html(form);
 
-            let hoy = new Date().toISOString().split('T')[0];
+            let hoy = fechaHoy();
             $('#fechaFormAgregar').val(hoy);
         });
 

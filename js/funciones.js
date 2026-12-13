@@ -1350,6 +1350,13 @@ function transformarRatingTabla(n) {
   return estrellas;
 } // Fin transformarRatingTabla()
 
+function fechaHoy(fecha = new Date()) {
+  const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+  const dia = String(fecha.getDate()).padStart(2, "0");
+
+  return fecha.getFullYear() + "-" + mes + "-" + dia;
+} // Fin fechaHoy()
+
 function cambiarFecha(n) {
   if (!n) return "";
 
