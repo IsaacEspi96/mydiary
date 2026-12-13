@@ -56,7 +56,7 @@ $tokenCSRF = generarTokenCSRF();
 
     <?php include __DIR__ . '/vistas/cabecera.php'; ?>
 
-    <div class="container-fluid">
+    <main class="container-fluid">
         <div class="row">
 
             <div class="col-12 col-md-2 d-flex flex-column align-items-center gap-2">
@@ -73,8 +73,8 @@ $tokenCSRF = generarTokenCSRF();
                 <search>
                     <form id="buscarForm" class="d-flex align-items-center mt-4">
                         <div class="input-group input-group-sm" style="width: 180px;">
-                            <input type="search" class="form-control" id="cajaBusqueda" placeholder="" required>
-                            <button type="submit" class="btn" id="botonBuscar">
+                            <input type="search" class="form-control" id="cajaBusqueda" placeholder="" aria-label="Buscar en tus registros" required>
+                            <button type="submit" class="btn" id="botonBuscar" aria-label="Buscar">
                                 <i class="bi bi-search small"></i>
                             </button>
                         </div>
@@ -100,35 +100,35 @@ $tokenCSRF = generarTokenCSRF();
             <div id="botones" class="col-12 col-md-2 d-flex flex-column align-items-center gap-4">
                 <h1 class="text-center text-white">Búsqueda por valoración:</h1>
                 <div class="d-flex justify-content-center gap-4">
-                    <button type="button" class="botEstrella" id="botEstrella5"> <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i> </button>
+                    <button type="button" class="botEstrella" id="botEstrella5" aria-label="Filtrar por valoración 5" title="Valoración 5"> <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i> </button>
 
-                    <button type="button" class="botEstrella" id="botEstrella4.5"> <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i> </button>
+                    <button type="button" class="botEstrella" id="botEstrella4.5" aria-label="Filtrar por valoración 4.5" title="Valoración 4.5"> <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i> </button>
                 </div>
 
                 <div class="d-flex justify-content-center gap-4">
-                    <button type="button" class="botEstrella" id="botEstrella4"> <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i> </button>
+                    <button type="button" class="botEstrella" id="botEstrella4" aria-label="Filtrar por valoración 4" title="Valoración 4"> <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i> </button>
 
-                    <button type="button" class="botEstrella" id="botEstrella3.5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i> </button>
+                    <button type="button" class="botEstrella" id="botEstrella3.5" aria-label="Filtrar por valoración 3.5" title="Valoración 3.5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i> </button>
                 </div>
                 <div class="d-flex justify-content-center gap-4">
-                    <button type="button" class="botEstrella" id="botEstrella3"> <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i> </button>
+                    <button type="button" class="botEstrella" id="botEstrella3" aria-label="Filtrar por valoración 3" title="Valoración 3"> <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i> </button>
 
-                    <button type="button" class="botEstrella" id="botEstrella2.5"> <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i> </button>
+                    <button type="button" class="botEstrella" id="botEstrella2.5" aria-label="Filtrar por valoración 2.5" title="Valoración 2.5"> <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i> </button>
                 </div>
                 <div class="d-flex justify-content-center gap-4">
-                    <button type="button" class="botEstrella" id="botEstrella2"> <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i> </button>
+                    <button type="button" class="botEstrella" id="botEstrella2" aria-label="Filtrar por valoración 2" title="Valoración 2"> <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i> </button>
 
-                    <button type="button" class="botEstrella" id="botEstrella1.5"> <i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i> </button>
+                    <button type="button" class="botEstrella" id="botEstrella1.5" aria-label="Filtrar por valoración 1.5" title="Valoración 1.5"> <i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i> </button>
                 </div>
                 <div class="d-flex justify-content-center gap-4">
-                    <button type="button" class="botEstrella" id="botEstrella1"> <i class="bi bi-star-fill"></i> </button>
+                    <button type="button" class="botEstrella" id="botEstrella1" aria-label="Filtrar por valoración 1" title="Valoración 1"> <i class="bi bi-star-fill"></i> </button>
 
-                    <button type="button" class="botEstrella" id="botEstrella0.5"> <i class="bi bi-star-half"></i> </button>
+                    <button type="button" class="botEstrella" id="botEstrella0.5" aria-label="Filtrar por valoración 0.5" title="Valoración 0.5"> <i class="bi bi-star-half"></i> </button>
                 </div>
                 <button type="button" id="botTodos">Todos los registros</button>
             </div>
         </div>
-    </div>
+    </main>
 
     <div id="mensajes"></div>
 

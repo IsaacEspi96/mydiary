@@ -4,13 +4,13 @@
         <div class="modalContent modal-content">
             <div class="modal-header">
                 <h1 class="modal-title fs-5" id="agregarModalLabel"></h1>
-                <button type="button" class="xModal btn shadow-none ms-auto" data-bs-dismiss="modal" aria-label="Close"> <i class="bi bi-x-lg"></i> </button>
+                <button type="button" class="xModal btn shadow-none ms-auto" data-bs-dismiss="modal" aria-label="Cerrar"> <i class="bi bi-x-lg"></i> </button>
             </div>
             <div class="modal-body">
                 <div id="contenidoBuscar">
                     <form id="buscarApiForm">
                         <div class=" my-3">
-                            <input class="form-control" id="nombreFormBuscarApi" name="nombreFormBuscarApi" type="text" placeholder="Nombre..." required />
+                            <input class="form-control" id="nombreFormBuscarApi" name="nombreFormBuscarApi" type="text" placeholder="Nombre..." aria-label="Nombre a buscar" required />
                         </div>
                     </form>
                     <div id="resultadosApi">
@@ -115,7 +115,7 @@
         <div class="modalContent modal-content">
             <div class="modal-header">
                 <h1 class="modal-title fs-5" id="pendienteModalLabel"></h1>
-                <button type="button" class="xModal btn shadow-none ms-auto" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+                <button type="button" class="xModal btn shadow-none ms-auto" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
             </div>
 
             <div class="modal-body">
@@ -172,7 +172,7 @@
         <div class="modalContent modal-content">
             <div class="modal-header">
                 <h1 class="modal-title fs-5" id="editarModalLabel"></h1>
-                <button type="button" class="xModal btn shadow-none ms-auto" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+                <button type="button" class="xModal btn shadow-none ms-auto" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
             </div>
             <div class="modal-body">
 
@@ -248,7 +248,7 @@
         <div class="modalContent modal-content">
             <div class="modal-header">
                 <h1 class="modal-title fs-5" id="notasModalLabel">Notas</h1>
-                <button type="button" class="xModal btn shadow-none ms-auto" data-bs-dismiss="modal" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+                <button type="button" class="xModal btn shadow-none ms-auto" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
             </div>
             <div class="modal-body">
 

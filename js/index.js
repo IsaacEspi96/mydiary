@@ -161,6 +161,21 @@ $(document).ready(function () {
     location.reload();
   });
 
+  // Funcionalidad de Enter en formularios
+  const botonesEnter = {
+    sesionForm: '#botFormSesionConfirmar',
+    registroForm: '#botFormRegistroConfirmar',
+    nombreForm: '#botFormNombreConfirmar'
+  };
+  $.each(botonesEnter, function(formulario, boton) {
+    $('#' + formulario).on('keydown', 'input', function(event) {
+      if (event.key == 'Enter') {
+        event.preventDefault();
+        $(boton).click();
+      }
+    });
+  });
+
   // Cerrar modales
   $(".modal").on("hide.bs.modal", function () {
     document.activeElement.blur();

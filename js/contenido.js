@@ -1626,6 +1626,11 @@ $(document).ready(function(){
     $('#botEditarNotas').addClass(config.color);
     $('#tablas').addClass(config.tabla);
 
+    // Evitar que Enter funcione en el buscador Api
+    $('#buscarApiForm, #formPend').on('submit', function(event){
+        event.preventDefault();
+    });
+
     // Cerrar modales
     $('.modal').on('hide.bs.modal', function(){
         document.activeElement.blur();

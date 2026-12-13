@@ -4,7 +4,7 @@
     <header id="header">
         <h1 id="marcaCabecera" class="text-white"> <i class="bi bi-journal-medical"></i> <a href="index.php">MyDiary</a> </h1>
         <nav>
-            <a id="botPerfil" class="text-white" data-bs-toggle="modal" data-bs-target="#modalPerfil">Perfil <i class="bi bi-person-fill"></i></a>
+            <a id="botPerfil" class="text-white" href="#" role="button" data-bs-toggle="modal" data-bs-target="#modalPerfil">Perfil <i class="bi bi-person-fill"></i></a>
             <a href="#menu">Menu</a>
         </nav>
     </header>

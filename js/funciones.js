@@ -435,9 +435,9 @@ function resultadosApi(respuesta) {
     let principal = respuesta[0];
     html += `<div class="resultadoApi principal" data-id="${escaparHTML(principal["idApi"])}">`;
     if (principal[poster] == config.noPoster) {
-      html += `<img src="images/noPoster.jpeg">`;
+      html += `<img src="images/noPoster.jpeg" alt="">`;
     } else {
-      html += `<img src="${escaparHTML(principal[poster])}">`;
+      html += `<img src="${escaparHTML(principal[poster])}" alt="">`;
     }
     html += `<div>
                         <strong>${escaparHTML(principal[nombre])}</strong>
@@ -452,9 +452,9 @@ function resultadosApi(respuesta) {
       html += `<div class="col-4">
                         <div class="resultadoApi secundario text-center" data-id="${escaparHTML(contenido["idApi"])}">`;
       if (contenido[poster] == config.noPoster) {
-        html += `<img src="images/noPoster.jpeg">`;
+        html += `<img src="images/noPoster.jpeg" alt="">`;
       } else {
-        html += `<img src="${escaparHTML(contenido[poster])}">`;
+        html += `<img src="${escaparHTML(contenido[poster])}" alt="">`;
       }
       html += `<div>
                                 <strong>${escaparHTML(contenido[nombre])}</strong>
@@ -821,7 +821,7 @@ function mostrarSelectorTemporadas(respuesta) {
 
                 <div class="temporadaOpcion" data-id="${escaparHTML(respuesta.idApi)}" data-temporada="${escaparHTML(numero)}">
 
-                    <img src="${posterTemporada}" class="img-fluid rounded">
+                    <img src="${posterTemporada}" class="img-fluid rounded" alt="">
 
                     <div class="text-center mt-2">
                         <strong>

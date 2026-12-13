@@ -39,10 +39,10 @@ $tokenCSRF = generarTokenCSRF();
 						<nav id="navSesion">
 							<ul>
 								<li>
-									<a data-bs-toggle="modal" data-bs-target="#modalSesion">Iniciar Sesión</a>
+									<a href="#" role="button" data-bs-toggle="modal" data-bs-target="#modalSesion">Iniciar Sesión</a>
 								</li>
 								<li>
-									<a data-bs-toggle="modal" data-bs-target="#modalRegistro">Registrarse</a>
+									<a href="#" role="button" data-bs-toggle="modal" data-bs-target="#modalRegistro">Registrarse</a>
 								</li>
 							</ul>
 						</nav>
@@ -51,7 +51,7 @@ $tokenCSRF = generarTokenCSRF();
 						<nav id="navStats">
 							<ul>
 								<li>
-									<a data-bs-toggle="modal" data-bs-target="#modalPerfil"><i class="bi bi-person-fill"></i> Perfil</a>
+									<a href="#" role="button" data-bs-toggle="modal" data-bs-target="#modalPerfil"><i class="bi bi-person-fill"></i> Perfil</a>
 								</li>
 								<li>
 									<a href="stats.php">Estadísticas <i class="bi bi-bar-chart-fill"></i></a>
