@@ -1580,13 +1580,6 @@ $(document).ready(function(){
         mostrarHistorial();
     });
 
-    // Funcionalidad de X en menu
-    $(document).on('click', '#menu .close', function(event) {
-        event.preventDefault();
-        $('body').removeClass('is-menu-visible'); 
-        $('#menu').removeClass('visible');
-    });
-
     // Abrir modal buscar
     $('#modalAgregar').on('shown.bs.modal', function () {
         if (!$('#contenidoBuscar').hasClass('d-none')) {

@@ -41,8 +41,7 @@ $tokenCSRF = generarTokenCSRF();
 
     <!-- js -->
     <script src="js/jquery-4.0.0.min.js"></script>
-    <script src="js/csrf.js"></script>
-    <script src="js/perfil.js"></script>
+    <script src="js/comun.js"></script>
     <script src="js/configContenido.js"></script>
     <script src="js/funciones.js"></script>
     <script src="js/contenido.js"></script>
@@ -137,11 +136,6 @@ $tokenCSRF = generarTokenCSRF();
     <!-- Scripts -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/jquery.scrollex.min.js"></script>
-    <script src="assets/js/browser.min.js"></script>
-    <script src="assets/js/breakpoints.min.js"></script>
-    <script src="assets/js/util.js"></script>
-    <script src="assets/js/main.js"></script>
 
 </body>
 

@@ -90,13 +90,8 @@ $tokenCSRF = generarTokenCSRF();
 
 	<!-- Scripts -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-	<script src="assetsIndex/js/jquery.min.js"></script>
-	<script src="js/csrf.js"></script>
-	<script src="assetsIndex/js/browser.min.js"></script>
-	<script src="assetsIndex/js/breakpoints.min.js"></script>
-	<script src="assetsIndex/js/util.js"></script>
-	<script src="assetsIndex/js/main.js"></script>
-	<script src="js/perfil.js"></script>
+	<script src="js/jquery-4.0.0.min.js"></script>
+	<script src="js/comun.js"></script>
 	<script src="js/index.js"></script>
 
 </body>

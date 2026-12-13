@@ -1,3 +1,17 @@
+const tokenCSRF = $('meta[name="csrf-token"]').attr("content");
+
+$.ajaxPrefilter(function (opciones, opcionesOriginales, jqXHR) {
+  if (!opciones.crossDomain) {
+    jqXHR.setRequestHeader("X-CSRF-Token", tokenCSRF);
+  }
+});
+
+$(window).on("load", function () {
+  setTimeout(function () {
+    $("body").removeClass("is-preload");
+  }, 100);
+});
+
 const controladorUsuario = "controladores/controladorUsuario.php";
 
 $(document).ready(function () {
@@ -80,4 +94,77 @@ $(document).ready(function () {
       } // Fin else
     }); // Fin ajax
   }); // Fin de números totales en el perfil
+
+  // Funcionalidades del menú
+  const $menu = $("#menu");
+  if ($menu.length > 0) {
+    let menuBloqueado = false;
+
+    // Evita abrir y cerrar el menú varias veces seguidas mientras dura la animación
+    function menuLibre() {
+      if (menuBloqueado) {
+        return false;
+      }
+      menuBloqueado = true;
+      setTimeout(function () {
+        menuBloqueado = false;
+      }, 350);
+      return true;
+    } // Fin menuLibre()
+
+    function ocultarMenu() {
+      if (menuLibre()) {
+        $("body").removeClass("is-menu-visible");
+      }
+    } // Fin ocultarMenu()
+
+    function alternarMenu() {
+      if (menuLibre()) {
+        $("body").toggleClass("is-menu-visible");
+      }
+    } // Fin alternarMenu()
+
+    // Movemos el menú al body para que quede por encima de todo
+    $menu.appendTo("body");
+
+    // Clic fuera del recuadro del menú: cerrar
+    $menu.on("click", function (event) {
+      event.stopPropagation();
+      ocultarMenu();
+    });
+
+    $menu
+      .find(".inner")
+      .on("click", function (event) {
+        event.stopPropagation();
+      })
+      .on("click", ".close", function (event) {
+        event.preventDefault();
+        ocultarMenu();
+      })
+      .on("click", "a:not(.close)", function (event) {
+        const destino = $(this).attr("href");
+
+        event.preventDefault();
+        ocultarMenu();
+
+        // Esperamos a que termine la animación antes de cambiar de página
+        setTimeout(function () {
+          window.location.href = destino;
+        }, 350);
+      });
+
+    $("body")
+      .on("click", 'a[href="#menu"]', function (event) {
+        event.stopPropagation();
+        event.preventDefault();
+        alternarMenu();
+      })
+      .on("keydown", function (event) {
+        // Con Escape se cierra el menú
+        if (event.key == "Escape") {
+          ocultarMenu();
+        }
+      });
+  }; // Fin menú
 }); // Fin document.ready
