@@ -1577,9 +1577,9 @@ $(document).ready(function(){
                         console.log(respuesta.error_tecnico);
                     }else{
                         if(respuesta[0][config.ano]){
-                            $('#eliminarModalLabel').html('¿Está seguro de que quiere eliminar <span class="fw-bold '+config.color+'">'+respuesta[0][config.nombre]+' ('+respuesta[0][config.ano]+')</span>?');
+                            $('#eliminarModalLabel').html('¿Está seguro de que quiere eliminar <span class="fw-bold '+config.color+'">'+escaparHTML(respuesta[0][config.nombre])+' ('+escaparHTML(respuesta[0][config.ano])+')</span>?');
                         }else{
-                            $('#eliminarModalLabel').html('¿Está seguro de que quiere eliminar <span class="fw-bold '+config.color+'">'+respuesta[0][config.nombre]+'</span>?');
+                            $('#eliminarModalLabel').html('¿Está seguro de que quiere eliminar <span class="fw-bold '+config.color+'">'+escaparHTML(respuesta[0][config.nombre])+'</span>?');
                         }
                         
                     } // Fin else

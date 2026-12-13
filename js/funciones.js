@@ -1,6 +1,8 @@
 // TABLAS
 
 function crearTabla(lista, texto) {
+  texto = escaparHTML(texto);
+
   let titulo = '<div id="cabeceraTabla" class="text-white text-center py-2">';
   titulo +=
     '<h1 id="tituloTabla" class="m-0 mb-2 ' +
@@ -83,7 +85,7 @@ function celdaNombre(cell) {
   if (datos[config.pendiente] == 1) {
     let codigo =
       '<div class="position-relative"><div class="text-center"><span class="d-inline-block w-75">(Pendiente)<br>' +
-      datos[config.nombre] +
+      escaparHTML(datos[config.nombre]) +
       "</span></div>";
 
     codigo +=
@@ -109,7 +111,7 @@ function celdaNombre(cell) {
   } else {
     let codigo =
       '<div class="position-relative"><div class="text-center"><span class="d-inline-block w-75">' +
-      datos[config.nombre] +
+      escaparHTML(datos[config.nombre]) +
       "</span></div>";
 
     codigo +=
@@ -338,7 +340,7 @@ function crearTablaPendientes(lista) {
                 <div class="card-body text-center">
 
                     <span class="d-inline-block w-75">
-                        ${contenido[config.nombre]}
+                        ${escaparHTML(contenido[config.nombre])}
                     </span>
 
                     <div class="dropdown tresPuntos position-absolute top-50 end-0 me-2">
@@ -431,16 +433,16 @@ function resultadosApi(respuesta) {
   let html = "";
   if (respuesta.length > 0) {
     let principal = respuesta[0];
-    html += `<div class="resultadoApi principal" data-id="${principal["idApi"]}">`;
+    html += `<div class="resultadoApi principal" data-id="${escaparHTML(principal["idApi"])}">`;
     if (principal[poster] == config.noPoster) {
       html += `<img src="images/noPoster.jpeg">`;
     } else {
-      html += `<img src="${principal[poster]}">`;
+      html += `<img src="${escaparHTML(principal[poster])}">`;
     }
     html += `<div>
-                        <strong>${principal[nombre]}</strong>
+                        <strong>${escaparHTML(principal[nombre])}</strong>
                         <br>
-                        ${principal[ano]}
+                        ${escaparHTML(principal[ano])}
                     </div>
                 </div>`;
 
@@ -448,16 +450,16 @@ function resultadosApi(respuesta) {
     for (let i = 1; i < respuesta.length; i++) {
       let contenido = respuesta[i];
       html += `<div class="col-4">
-                        <div class="resultadoApi secundario text-center" data-id="${contenido["idApi"]}">`;
+                        <div class="resultadoApi secundario text-center" data-id="${escaparHTML(contenido["idApi"])}">`;
       if (contenido[poster] == config.noPoster) {
         html += `<img src="images/noPoster.jpeg">`;
       } else {
-        html += `<img src="${contenido[poster]}">`;
+        html += `<img src="${escaparHTML(contenido[poster])}">`;
       }
       html += `<div>
-                                <strong>${contenido[nombre]}</strong>
+                                <strong>${escaparHTML(contenido[nombre])}</strong>
                                 <br>
-                                ${contenido[ano]}
+                                ${escaparHTML(contenido[ano])}
                             </div>
                         </div>
                     </div>`;
@@ -593,7 +595,7 @@ function mostrarDetalles(contenido, detalles, campoPoster = null) {
             <div class="col-5">
 
                 <img id="posterAgregar"
-                     src="${poster}"
+                     src="${escaparHTML(poster)}"
                      class="img-fluid rounded shadow"
                      alt="Póster">
 
@@ -629,7 +631,7 @@ function mostrarDetalles(contenido, detalles, campoPoster = null) {
                 </div>
 
                 <div>
-                    ${valor}${detalle.unidad ?? ""}
+                    ${escaparHTML(valor)}${detalle.unidad ?? ""}
                 </div>
 
             </div>
@@ -670,7 +672,7 @@ function mostrarDetalles(contenido, detalles, campoPoster = null) {
                         </div>
 
                         <div>
-                            ${valor}${detalle.unidad ?? ""}
+                            ${escaparHTML(valor)}${detalle.unidad ?? ""}
                         </div>
 
                     </div>
@@ -726,7 +728,7 @@ function mostrarDetalles(contenido, detalles, campoPoster = null) {
                     </div>
 
                     <div>
-                        ${valor}${detalle.unidad ?? ""}
+                        ${escaparHTML(valor)}${detalle.unidad ?? ""}
                     </div>
 
                 </div>
@@ -766,7 +768,7 @@ function mostrarDetalles(contenido, detalles, campoPoster = null) {
                     </div>
 
                     <div>
-                        ${valor}
+                        ${escaparHTML(valor)}
                     </div>
 
                 </div>
@@ -787,16 +789,16 @@ function mostrarSelectorTemporadas(respuesta) {
   html += `
         <div class="mb-4 text-center d-flex justify-content-center">
 
-            <div class="serieCompleta w-75" data-tipo="serie" data-id="${respuesta.idApi}">
+            <div class="serieCompleta w-75" data-tipo="serie" data-id="${escaparHTML(respuesta.idApi)}">
 
                 <div class="serieOpcionContenido">
                     <i class="bi bi-collection-play-fill"></i>
                     <div>
                         <strong>Serie Completa</strong>
                         <div>
-                            ${respuesta.temporadasSerie}
+                            ${escaparHTML(respuesta.temporadasSerie)}
                             temporadas ·
-                            ${respuesta.episodiosSerie}
+                            ${escaparHTML(respuesta.episodiosSerie)}
                             episodios
                         </div>
                     </div>
@@ -811,23 +813,23 @@ function mostrarSelectorTemporadas(respuesta) {
     const numero = temporada.season_number;
 
     const posterTemporada = temporada.poster_path
-      ? "https://image.tmdb.org/t/p/w300" + temporada.poster_path
+      ? escaparHTML("https://image.tmdb.org/t/p/w300" + temporada.poster_path)
       : "images/noPoster.jpeg";
 
     html += `
             <div class="col-6 col-md-4 col-lg-3">
 
-                <div class="temporadaOpcion" data-id="${respuesta.idApi}" data-temporada="${numero}">
+                <div class="temporadaOpcion" data-id="${escaparHTML(respuesta.idApi)}" data-temporada="${escaparHTML(numero)}">
 
                     <img src="${posterTemporada}" class="img-fluid rounded">
 
                     <div class="text-center mt-2">
                         <strong>
-                            ${numero === 0 ? "Especiales" : "Temporada " + numero}
+                            ${numero === 0 ? "Especiales" : "Temporada " + escaparHTML(numero)}
                         </strong>
 
                         <div>
-                            ${temporada.episode_count} episodios
+                            ${escaparHTML(temporada.episode_count)} episodios
                         </div>
 
                     </div>
@@ -856,14 +858,14 @@ function mostrarSelectorEpisodios(temporada) {
   html += `
         <div class="my-4 text-center d-flex justify-content-center">
 
-            <div class="temporadaCompleta w-75" data-tipo="serie" data-id="${temporada.idApi}">
+            <div class="temporadaCompleta w-75" data-tipo="serie" data-id="${escaparHTML(temporada.idApi)}">
 
                 <div class="temporadaOpcionContenido">
                     <i class="bi bi-collection-play-fill"></i>
                     <div>
                         <strong>Temporada Completa</strong>
                         <div>
-                            ${temporada.episodiosTemporada}
+                            ${escaparHTML(temporada.episodiosTemporada)}
                             episodios
                         </div>
                     </div>
@@ -884,29 +886,29 @@ function mostrarSelectorEpisodios(temporada) {
             <div class="col-12">
 
                 <div class="episodioOpcion mx-4"
-                     data-id="${episodio.idApi}"
-                     data-episodio="${episodio.numeroEpisodio}"
-                     data-temporada="${temporada.numeroTemporada}">
+                     data-id="${escaparHTML(episodio.idApi)}"
+                     data-episodio="${escaparHTML(episodio.numeroEpisodio)}"
+                     data-temporada="${escaparHTML(temporada.numeroTemporada)}">
 
                     <div class="row g-3 align-items-center">
 
                         <div class="col-4 col-md-3">
 
-                            <img src="${episodio.posterEpisodio}"
+                            <img src="${escaparHTML(episodio.posterEpisodio)}"
                                  class="img-fluid rounded"
-                                 alt="${episodio.nombreEpisodio}">
+                                 alt="${escaparHTML(episodio.nombreEpisodio)}">
 
                         </div>
 
                         <div class="col-8 col-md-9">
 
                             <strong>
-                                ${episodio.numeroEpisodio}.
-                                ${episodio.nombreEpisodio}
+                                ${escaparHTML(episodio.numeroEpisodio)}.
+                                ${escaparHTML(episodio.nombreEpisodio)}
                             </strong>
 
                             <div>
-                                ⭐ ${episodio.ratingAvgEpisodio ?? ""}
+                                ⭐ ${escaparHTML(episodio.ratingAvgEpisodio)}
                             </div>
 
                         </div>
@@ -919,7 +921,8 @@ function mostrarSelectorEpisodios(temporada) {
         `;
   }
 
-  html += `</div>`;
+  // Cerramos las dos filas que se abrieron arriba
+  html += `</div></div>`;
 
   return html;
 } // Fin mostrarSelectorEpisodios()
@@ -977,7 +980,7 @@ function mostrarFormAgregar(form) {
                             <option value=""> Seleccione ${campo.label}... </option>`;
 
       opciones.forEach(function (opcion) {
-        html += `<option value="${opcion}"> ${opcion} </option>`;
+        html += `<option value="${escaparHTML(opcion)}"> ${escaparHTML(opcion)} </option>`;
       });
 
       html += `</select>
@@ -1035,7 +1038,7 @@ function mostrarFormEstado() {
                         </option>`;
 
   opciones.forEach(function (opcion) {
-    html += `<option value="${opcion}">${opcion}</option>`;
+    html += `<option value="${escaparHTML(opcion)}">${escaparHTML(opcion)}</option>`;
   });
 
   html += `</select></div>`;
@@ -1055,7 +1058,7 @@ function mostrarFormPlataforma(contenido) {
                         </option>`;
 
   opciones.forEach(function (opcion) {
-    html += `<option value="${opcion}">${opcion}</option>`;
+    html += `<option value="${escaparHTML(opcion)}">${escaparHTML(opcion)}</option>`;
   });
 
   html += `</select></div>`;
@@ -1095,7 +1098,7 @@ function mostrarHistorial() {
 
                                 <div class="fs-5">
                                     ${textoHistorial(h.accionHistorial)}
-                                    <span class="${config.color}">${h.nombreHistorial}</span>
+                                    <span class="${config.color}">${escaparHTML(h.nombreHistorial)}</span>
                                 </div>
                             </div>
                         </div>`;
@@ -1286,11 +1289,24 @@ function actualizarNumero() {
   $("#numRegistros").text(total + " Registros");
 } // Fin actualizarNumero()
 
+function escaparHTML(texto) {
+  if (texto === null || texto === undefined) {
+    return "";
+  }
+
+  return String(texto)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+} // Fin escaparHTML()
+
 function mostrarExito(mensaje) {
   $("#mensajes").append(`
         <div class="alert alert-success alert-dismissible fade show shadow text-center" role="alert">
             <i class="bi bi-check-circle-fill me-2"></i>
-            ${mensaje}
+            ${escaparHTML(mensaje)}
         </div>
     `);
 
@@ -1305,7 +1321,7 @@ function mostrarError(mensaje) {
   $("#mensajes").append(`
         <div class="alert alert-danger alert-dismissible fade show shadow text-center" role="alert">
             <i class="bi bi-exclamation-triangle-fill me-2"></i>
-            ${mensaje}
+            ${escaparHTML(mensaje)}
         </div>
     `);
 
