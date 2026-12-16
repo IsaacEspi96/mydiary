@@ -12,6 +12,17 @@ var contenidoSeleccionado = null;
 var temporadaSeleccionada = null;
 var episodioSeleccionado = null;
 var temporizadorBusqueda;
+var cargandoDetalles = false;
+
+// Vista de carátulas
+var vistaActual = 'caratulas';
+var datosCaratulas = [];
+var listaPendientes = [];
+var paginaCaratulas = 2;
+var caratulasPorPagina = 1;
+const caratulasAncho = 130;
+const caratulasHueco = 20;
+const caratulasReserva = 70;
 
 $(document).ready(function(){
 
@@ -78,7 +89,7 @@ $(document).ready(function(){
     });
 
     // Funcionalidad de corazones de tabla
-    $('#tablas').on('click', '.fav', function(event){
+    $('#tablas, #caratulas').on('click', '.fav', function(event){
         event.preventDefault();
 
         let corazon = $(this);
@@ -112,7 +123,7 @@ $(document).ready(function(){
     });
 
     // Funcionalidad de notas de tabla
-    $('#tablas').on('click', '.notas', function(event){
+    $('#tablas, #caratulas').on('click', '.notas', function(event){
         event.preventDefault();
 
         let id = $(this).data('id');
@@ -163,20 +174,30 @@ $(document).ready(function(){
         clearTimeout(temporizadorBusqueda);
         let nombre = $('#nombreFormBuscarApi').val();
         if(nombre.length < 2){
+            $('#resultadosApi').html('');
             return;
         }
+
+        mostrarCargando('#resultadosApi');
+
         temporizadorBusqueda = setTimeout(function(){
 
             $.ajax({
-            method: "POST",
-            url: config.controlador,
-            dataType: "json",
-            data: {
-                [config.nombre]: nombre,
-                "orden": 'buscarApi'
-            },
+                method: "POST",
+                url: config.controlador,
+                dataType: "json",
+                data: {
+                    [config.nombre]: nombre,
+                    "orden": 'buscarApi'
+                },
             }).done(function(respuesta){
+
+                if($('#nombreFormBuscarApi').val() != nombre){
+                    return;
+                }
+
                 if(respuesta.error){
+                    $('#resultadosApi').html('');
                     mostrarError(respuesta.error);
                     console.log(respuesta.error_tecnico);
                 }else{
@@ -184,10 +205,12 @@ $(document).ready(function(){
                     $('#resultadosApi').html(html);
                 } // Fin else
             }).fail(function(jqXHR, textStatus, errorThrown) {
-            console.log("Error AJAX:", textStatus);
-            console.log("Error:", errorThrown);
-            console.log("Respuesta del servidor:", jqXHR.responseText);
-        }); // Fin ajax
+                $('#resultadosApi').html('');
+                mostrarError('No se pudo realizar la búsqueda. Inténtalo de nuevo.');
+                console.log("Error AJAX:", textStatus);
+                console.log("Error:", errorThrown);
+                console.log("Respuesta del servidor:", jqXHR.responseText);
+            }); // Fin ajax
         },600);
     });
 
@@ -195,6 +218,14 @@ $(document).ready(function(){
     $('#modalAgregar').on("click",".resultadoApi", function(event){
         event.preventDefault();
         let idApi = $(this).data("id");
+
+        if(cargandoDetalles){
+            return;
+        }
+        cargandoDetalles = true;
+
+        let resultadosAnteriores = $('#resultadosApi').html();
+        mostrarCargando('#resultadosApi', 'Cargando detalles...');
 
         $.ajax({
             method: "POST",
@@ -205,7 +236,14 @@ $(document).ready(function(){
                 "orden":"detallesApi"
             }
         }).done(function(respuesta){
+            cargandoDetalles = false;
+
+            if(!$('#modalAgregar').hasClass('show')){
+                return;
+            }
+
             if(respuesta.error){
+                $('#resultadosApi').html(resultadosAnteriores);
                 mostrarError(respuesta.error);
                 console.log(respuesta.error_tecnico);
             }else{
@@ -242,6 +280,10 @@ $(document).ready(function(){
                 $('#modal-dialog-Agregar').addClass('modal-xl');
 
             } // Fin else
+        }).fail(function(){
+            cargandoDetalles = false;
+            $('#resultadosApi').html(resultadosAnteriores);
+            mostrarError('No se pudieron cargar los detalles. Inténtalo de nuevo.');
         }); // Fin ajax
     });
 
@@ -806,7 +848,7 @@ $(document).ready(function(){
     ///////////////////////////////////////     EDITAR      ///////////////////////////////////////
 
     // Funcionalidad de editar valoración
-    $('#tablas').on('click', '.editarValoracion', function(event){
+    $('#tablas, #caratulas').on('click', '.editarValoracion', function(event){
         event.preventDefault();
 
         let id = $(this).data('id');
@@ -884,7 +926,7 @@ $(document).ready(function(){
                 window.tabla.updateData([{
                     [config.idUsuarioContenido]: id,
                     [config.rating]: rating
-                }]);
+                }]).then(refrescarVista);
 
                 $('#ratingFormEditar').val('');
                 $('#idFormEditar').val('');
@@ -897,7 +939,7 @@ $(document).ready(function(){
     });
 
     // Funcionalidad de editar fecha
-    $('#tablas').on('click', '.editarFecha', function(event){
+    $('#tablas, #caratulas').on('click', '.editarFecha', function(event){
         event.preventDefault();
 
         let id = $(this).data('id');
@@ -967,6 +1009,7 @@ $(document).ready(function(){
                     if(window.tabla.getRow(id)){
                         window.tabla.getRow(id).reformat();
                     }
+                    refrescarVista();
                 });
 
                 $('#fechaFormEditar').val('');
@@ -980,7 +1023,7 @@ $(document).ready(function(){
     });
 
     // Funcionalidad de editar estado Serie
-    $('#tablas').on('click', '.editarEstado', function(event){
+    $('#tablas, #caratulas').on('click', '.editarEstado', function(event){
         event.preventDefault();
 
         let id = $(this).data('id');
@@ -1042,7 +1085,7 @@ $(document).ready(function(){
                 window.tabla.updateData([{
                     [config.idUsuarioContenido]: id,
                     [config.estado]: estado
-                }]);
+                }]).then(refrescarVista);
 
                 $('#estadoFormEditar').val('');
                 $('#idFormEditar').val('');
@@ -1054,7 +1097,7 @@ $(document).ready(function(){
     });
 
     // Funcionalidad de editar plataforma Juego
-    $('#tablas').on('click', '.editarPlataforma', function(event){
+    $('#tablas, #caratulas').on('click', '.editarPlataforma', function(event){
         event.preventDefault();
 
         let id = $(this).data('id');
@@ -1117,7 +1160,7 @@ $(document).ready(function(){
                 window.tabla.updateData([{
                     [config.idUsuarioContenido]: id,
                     [config.plataforma]: plataforma
-                }]);
+                }]).then(refrescarVista);
 
                 $('#plataformaFormEditar').val('');
                 $('#idFormEditar').val('');
@@ -1189,6 +1232,7 @@ $(document).ready(function(){
                     [config.notas]: notas
                 }).then(function(){
                     fila.reformat();
+                    refrescarVista();
                 });
 
             } // Fin else
@@ -1213,12 +1257,15 @@ $(document).ready(function(){
         clearTimeout(temporizadorBusqueda);
         let nombre = $('#nombreFormPend').val();
         if(nombre.length < 2){
+            $('#resultadosApiPend').html('');
             return;
         }
 
+        mostrarCargando('#resultadosApiPend');
+
         temporizadorBusqueda = setTimeout(function(){
 
-                $.ajax({
+            $.ajax({
                 method: "POST",
                 url: config.controlador,
                 dataType: "json",
@@ -1227,14 +1274,23 @@ $(document).ready(function(){
                     "orden": 'buscarApi'
                 },
             }).done(function(respuesta){
+
+                if($('#nombreFormPend').val() != nombre){
+                    return;
+                }
+
                 if(respuesta.error){
+                    $('#resultadosApiPend').html('');
                     mostrarError(respuesta.error);
                     console.log(respuesta.error_tecnico);
                 }else{
                     let html = resultadosApi(respuesta);
                     $('#resultadosApiPend').html(html);
                 } // Fin else
-            }) // Fin ajax
+            }).fail(function(){
+                $('#resultadosApiPend').html('');
+                mostrarError('No se pudo realizar la búsqueda. Inténtalo de nuevo.');
+            }); // Fin ajax
 
         },500);
 
@@ -1245,6 +1301,14 @@ $(document).ready(function(){
         event.preventDefault();
         let idApi = $(this).data("id");
 
+        if(cargandoDetalles){
+            return;
+        }
+        cargandoDetalles = true;
+
+        let resultadosAnteriores = $('#resultadosApiPend').html();
+        mostrarCargando('#resultadosApiPend', 'Cargando detalles...');
+
         $.ajax({
             method: "POST",
             url: config.controlador,
@@ -1254,7 +1318,14 @@ $(document).ready(function(){
                 "orden":"detallesApi"
             }
         }).done(function(respuesta){
+            cargandoDetalles = false;
+
+            if(!$('#modalPendiente').hasClass('show')){
+                return;
+            }
+
             if(respuesta.error){
+                $('#resultadosApiPend').html(resultadosAnteriores);
                 mostrarError(respuesta.error);
                 console.log(respuesta.error_tecnico);
             }else{
@@ -1287,6 +1358,10 @@ $(document).ready(function(){
                 $('#contenidoAgregarPend').removeClass('d-none');
 
             } // Fin else
+        }).fail(function(){
+            cargandoDetalles = false;
+            $('#resultadosApiPend').html(resultadosAnteriores);
+            mostrarError('No se pudieron cargar los detalles. Inténtalo de nuevo.');
         }); // Fin ajax
     });
 
@@ -1349,7 +1424,7 @@ $(document).ready(function(){
     });
 
     // Funcionalidad de click de agregar en pendiente en tabla
-    $('#tablas').on('click', '.agregarPendTabla', function(event){
+    $('#tablas, #caratulas').on('click', '.agregarPendTabla', function(event){
         event.preventDefault();
 
         let id = $(this).data('id');
@@ -1424,7 +1499,7 @@ $(document).ready(function(){
     //////////////////////////////////////     ELIMINAR      //////////////////////////////////////
 
     // Funcionalidad de eliminar
-    $('#tablas').on('click', '.eliminar', function(event){
+    $('#tablas, #caratulas').on('click', '.eliminar', function(event){
         event.preventDefault();
 
         let id = $(this).data('id');
@@ -1497,8 +1572,10 @@ $(document).ready(function(){
                 }else{
                     $('#idFormEliminar').val('');
 
-                    window.tabla.deleteRow(id);
-                    actualizarNumero();
+                    window.tabla.deleteRow(id).then(function(){
+                        actualizarNumero();
+                        refrescarVista();
+                    });
                 }
 
                 let modalElemento = $('#modalEliminar');
@@ -1507,13 +1584,125 @@ $(document).ready(function(){
         }) // Fin ajax
     });
 
+    //////////////////////////////////////     CARÁTULAS      //////////////////////////////////////
+
+
+    // Funcionalidad de botones para cambiar vista
+    $('#tituloTablas').on('click', '.botVista', function(){
+        vistaActual = $(this).data('vista');
+        actualizarVista();
+    });
+
+    // Funcionalidad de botones del paginador de las carátulas
+    $('#caratulas').on('click', '.paginaCaratulas', function(){
+        paginaCaratulas = Number($(this).data('pagina'));
+        pintarCaratulas();
+    });
+
+    // Funcionalidad de usar teclado en las carátulas
+    $('#caratulas').on('keydown', '.caratulaToggle', function(event){
+        if(event.key == 'Enter' || event.key == ' '){
+            event.preventDefault();
+            this.click();
+        }
+    });
+
+    // Pulsar una carátula abre su panel de acciones
+    $('#caratulas').on('click', '.caratulaToggle', function(event){
+        const tarjeta = $(this).closest('.tarjetaCaratula');
+        const estabaAbierta = tarjeta.hasClass('menuAbierto');
+
+        cerrarMenusCaratulas();
+
+        if(!estabaAbierta){
+            tarjeta.addClass('menuAbierto');
+            $(this).attr('aria-expanded', 'true');
+
+            // Si se abrió con el teclado (el clic no tiene posición) pasamos el foco a la primera acción
+            if(event.clientX == 0 && event.clientY == 0){
+                tarjeta.find('.accionCaratula').first().trigger('focus');
+            }
+        }
+    });
+
+    // Pulsar cualquier parte del panel (una acción o el nombre) lo cierra. La acción pulsada se ejecuta igualmente
+    $('#caratulas').on('click', '.menuCaratula', function(){
+        cerrarMenusCaratulas();
+    });
+
+    // Las acciones del panel también se activan con Enter o espacio
+    $('#caratulas').on('keydown', '.accionCaratula', function(event){
+        if(event.key == 'Enter' || event.key == ' '){
+            event.preventDefault();
+            this.click();
+        }
+    });
+
+    // Pulsar fuera de las carátulas cierra el panel
+    $(document).on('click', function(event){
+        if(!$(event.target).closest('.tarjetaCaratula').length){
+            cerrarMenusCaratulas();
+        }
+    });
+
+    // Escape cierra el panel y devuelve el foco a su carátula
+    $(document).on('keydown', function(event){
+        if(event.key == 'Escape'){
+            const abierta = $('#caratulas .tarjetaCaratula.menuAbierto');
+
+            if(abierta.length > 0){
+                abierta.find('.caratulaToggle').trigger('focus');
+                cerrarMenusCaratulas();
+            }
+        }
+    });
+
+    // Funcionalidad de favorito desde las carátulas
+    $('#caratulas').on('click', '.favCaratula', function(event){
+        event.preventDefault();
+
+        let id = $(this).data('id');
+        let fav = $(this).data('fav') == 1 ? 0 : 1;
+
+        $.ajax({
+            method: "POST",
+            url: config.controlador,
+            dataType: "json",
+            data: {
+                [config.idUsuarioContenido]: id,
+                [config.fav]: fav,
+                "orden": 'favorita'
+            },
+        }).done(function(respuesta){
+            if(respuesta.error){
+                mostrarError(respuesta.error);
+                console.log(respuesta.error_tecnico);
+            }else{
+                mostrarHistorial();
+
+                // Actualizamos el dato en la tabla (aunque esté oculta) y pintamos otra vez las carátulas
+                if(tablaActual == 'favoritas' && fav == 0){
+                    window.tabla.deleteRow(id).then(function(){
+                        actualizarNumero();
+                        refrescarVista();
+                    });
+                }else{
+                    window.tabla.updateData([{
+                        [config.idUsuarioContenido]: id,
+                        [config.fav]: fav
+                    }]).then(refrescarVista);
+                }
+            } // Fin else
+        }); // Fin ajax
+    });
+
     
     ///////////////////////////////////////     OTROS      ////////////////////////////////////////
 
     actualizarTextos();
 
     // Información
-    $('#tablas').on('click', '.info', function(event){
+    $('#tablas, #caratulas').on('click', '.info', function(event){
         event.preventDefault();
         
         let id = $(this).data('id');
@@ -1677,11 +1866,19 @@ $(document).ready(function(){
         actualizarTextos();
     });
 
-    // Reposicionar tabla
+    // Reposicionar vistas
+    let temporizadorRedimensionar;
     window.addEventListener("resize", function(){
         if(window.tabla){
             window.tabla.redraw(true);
         }
+
+        clearTimeout(temporizadorRedimensionar);
+        temporizadorRedimensionar = setTimeout(function(){
+            if($('#cuadriculaCaratulas').length > 0){
+                pintarCaratulas();
+            }
+        }, 200);
     });
 
 }) // Fin document.ready

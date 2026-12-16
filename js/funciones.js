@@ -14,12 +14,16 @@ function crearTabla(lista, texto) {
     titulo +=
       '<h3 id="numRegistros" class="m-0">' +
       lista.length +
-      " Registro</h3></div>";
+      " Registro</h3>" +
+      botonesVistaHTML() +
+      "</div>";
   } else {
     titulo +=
       '<h3 id="numRegistros" class="m-0">' +
       lista.length +
-      " Registros</h3></div>";
+      " Registros</h3>" +
+      botonesVistaHTML() +
+      "</div>";
   }
   $("#tituloTablas").html(titulo);
 
@@ -74,6 +78,12 @@ function crearTabla(lista, texto) {
       texto +
       "</h2></div>",
     columns: config.columns,
+  });
+
+  window.tabla.on("tableBuilt", function () {
+    if (vistaActual == "caratulas") {
+      actualizarVista();
+    }
   });
 
   return window.tabla;
@@ -403,11 +413,290 @@ function tablaPendientes() {
         window.tabla.destroy();
       }
       tablaActual = "pendientes";
+      listaPendientes = respuesta;
       tarjetas = crearTablaPendientes(respuesta);
       $("#tablas").html(tarjetas);
+
+      // Mostramos la vista elegida: la lista de nombres de siempre o las carátulas
+      actualizarVista();
     } // Fin else
   }); // Fin ajax
 } // Fin tablaPendientes()
+
+// VISTA DE CARÁTULAS
+
+function botonesVistaHTML() {
+  return (
+    '<div id="botonesVista">' +
+    '<button type="button" class="botVista' +
+    (vistaActual == "caratulas" ? " active" : "") +
+    '" data-vista="caratulas" title="Ver como carátulas" aria-label="Ver como carátulas"><i class="bi bi-grid-3x3-gap-fill"></i></button>' +
+    '<button type="button" class="botVista' +
+    (vistaActual == "tabla" ? " active" : "") +
+    '" data-vista="tabla" title="Ver como tabla" aria-label="Ver como tabla"><i class="bi bi-table"></i></button>' +
+    "</div>"
+  );
+} // Fin botonesVistaHTML()
+
+function datosVista() {
+  if (tablaActual == "pendientes") {
+    return listaPendientes;
+  }
+
+  return window.tabla.getData("active");
+} // Fin datosVista()
+
+function actualizarVista() {
+  $("#botonesVista .botVista").removeClass("active");
+  $('#botonesVista .botVista[data-vista="' + vistaActual + '"]').addClass("active");
+
+  if (vistaActual == "caratulas") {
+    $("#tablas").addClass("d-none");
+    $("#caratulas").removeClass("d-none");
+    mostrarCaratulas();
+  } else {
+    $("#caratulas").addClass("d-none").empty();
+    $("#tablas").removeClass("d-none");
+
+    // La tabla pudo construirse mientras estaba oculta, así que recalculamos su tamaño (los pendientes no usan tabla)
+    if (tablaActual != "pendientes") {
+      window.tabla.redraw(true);
+    }
+  }
+} // Fin actualizarVista()
+
+function mostrarCaratulas() {
+  datosCaratulas = datosVista();
+  paginaCaratulas = 1;
+
+  $("#caratulas").html('<div id="cuadriculaCaratulas"></div><div id="paginadorCaratulas"></div>');
+
+  pintarCaratulas();
+} // Fin mostrarCaratulas()
+
+function refrescarVista() {
+  if (vistaActual == "caratulas" && tablaActual != "pendientes") {
+    datosCaratulas = datosVista();
+    pintarCaratulas();
+  }
+} // Fin refrescarVista()
+
+function pintarCaratulas() {
+  const cuadricula = $("#cuadriculaCaratulas");
+
+  if (datosCaratulas.length == 0) {
+    cuadricula
+      .attr("style", "")
+      .html(
+        '<div class="py-4 text-center text-white"> <i class="bi ' +
+          config.icono +
+          ' fs-2 d-block mb-2"></i> <strong>No hay registros</strong> </div>',
+      );
+    $("#paginadorCaratulas").empty();
+    return;
+  }
+
+  // Primera carátula de la página actual, para no perder el sitio si cambia la distribución (al cambiar el tamaño de la ventana, por ejemplo)
+  const primera = (paginaCaratulas - 1) * caratulasPorPagina;
+
+  // Medimos la altura real de una carátula pintando la primera
+  cuadricula
+    .css({
+      "grid-template-columns": "repeat(auto-fill, " + caratulasAncho + "px)",
+      gap: caratulasHueco + "px",
+    })
+    .html(htmlCaratula(datosCaratulas[0]));
+
+  const altoTarjeta = cuadricula.find(".tarjetaCaratula").outerHeight();
+
+  // Columnas que caben a lo ancho
+  const ancho = cuadricula.width();
+  const columnas = Math.max(
+    1,
+    Math.floor((ancho + caratulasHueco) / (caratulasAncho + caratulasHueco)),
+  );
+
+  // Filas que caben a lo alto: desde donde empieza la cuadrícula hasta abajo, dejando sitio al paginador
+  const libre = window.innerHeight - cuadricula.offset().top - caratulasReserva;
+  const filas = Math.max(
+    1,
+    Math.floor((libre + caratulasHueco) / (altoTarjeta + caratulasHueco)),
+  );
+
+  caratulasPorPagina = columnas * filas;
+
+  const totalPaginas = Math.ceil(datosCaratulas.length / caratulasPorPagina);
+  paginaCaratulas = Math.min(
+    totalPaginas,
+    Math.floor(primera / caratulasPorPagina) + 1,
+  );
+
+  const lote = datosCaratulas.slice(
+    (paginaCaratulas - 1) * caratulasPorPagina,
+    paginaCaratulas * caratulasPorPagina,
+  );
+  let html = "";
+
+  for (const dato of lote) {
+    html += htmlCaratula(dato);
+  }
+
+  cuadricula
+    .css(
+      "grid-template-columns",
+      "repeat(" + columnas + ", " + caratulasAncho + "px)",
+    )
+    .html(html);
+
+  pintarPaginadorCaratulas(totalPaginas);
+} // Fin pintarCaratulas()
+
+function pintarPaginadorCaratulas(totalPaginas) {
+  if (totalPaginas <= 1) {
+    $("#paginadorCaratulas").empty();
+    return;
+  }
+
+  // Mostramos como máximo 5 números de página, con la actual en el centro cuando es posible
+  let inicio = Math.max(1, paginaCaratulas - 2);
+  let fin = Math.min(totalPaginas, inicio + 4);
+  inicio = Math.max(1, fin - 4);
+
+  const boton = function (pagina, texto, titulo, desactivado, activo) {
+    return (
+      '<button type="button" class="paginaCaratulas' +
+      (activo ? " active " + config.colorBoton : "") +
+      '" data-pagina="' +
+      pagina +
+      '" title="' +
+      titulo +
+      '"' +
+      (desactivado ? " disabled" : "") +
+      ">" +
+      texto +
+      "</button>"
+    );
+  };
+
+  let html = boton(
+    1,
+    "&lt;&lt;",
+    "Primera página",
+    paginaCaratulas == 1,
+    false,
+  );
+  html += boton(
+    paginaCaratulas - 1,
+    "&lt;",
+    "Página anterior",
+    paginaCaratulas == 1,
+    false,
+  );
+
+  for (let i = inicio; i <= fin; i++) {
+    html += boton(i, i, "Página " + i, false, i == paginaCaratulas);
+  }
+
+  html += boton(
+    paginaCaratulas + 1,
+    "&gt;",
+    "Página siguiente",
+    paginaCaratulas == totalPaginas,
+    false,
+  );
+  html += boton(
+    totalPaginas,
+    "&gt;&gt;",
+    "Última página",
+    paginaCaratulas == totalPaginas,
+    false,
+  );
+
+  $("#paginadorCaratulas").html(html);
+} // Fin pintarPaginadorCaratulas()
+
+function posterReducido(poster) {
+  return poster
+    .replace("/t/p/w500/", "/t/p/w342/")
+    .replace("t_cover_big_2x", "t_cover_big");
+} // Fin posterReducido()
+
+function cerrarMenusCaratulas() {
+  $("#caratulas .tarjetaCaratula.menuAbierto").removeClass("menuAbierto").find(".caratulaToggle").attr("aria-expanded", "false");
+} // Fin cerrarMenusCaratulas()
+
+function htmlCaratula(dato) {
+  const id = escaparHTML(dato[config.idUsuarioContenido]);
+  const nombre = escaparHTML(dato[config.nombre]);
+  const pendiente = dato[config.pendiente] == 1;
+
+  let poster = dato[config.poster];
+
+  if (!poster || poster === config.noPoster) {
+    poster = "images/noPoster.jpeg";
+  }
+
+  const favorito = dato[config.fav] == 1;
+  const tieneNotas = dato[config.notas] != null;
+
+  // Debajo del póster van las estrellas, siempre centradas, y a su derecha el corazón (si es favorito) y el icono de notas (si tiene alguna). Los pendientes no llevan nada
+  let debajo = "";
+
+  if (!pendiente) {
+    let iconos = "";
+
+    if (favorito) {
+      iconos += '<i class="bi bi-heart-fill text-danger" title="Favorito"></i>';
+    }
+    if (tieneNotas) {
+      iconos += '<i class="bi bi-journal-text" title="Tiene notas"></i>';
+    }
+
+    debajo = '<div class="estrellasCaratula">' + transformarRatingTabla(dato[config.rating]) + '<div class="iconosCaratula">' + iconos + "</div></div>";
+  }
+
+  // Cada acción del panel lleva la clase que ya usan los handlers de la tabla (info, notas, eliminar...), así que funcionan sin cambios
+  const accion = function (clase, texto, modal = "", extra = "") {
+    return (
+      '<li class="accionCaratula ' + clase + '" role="menuitem" tabindex="0" data-id="' + id + '"' + extra +
+      (modal ? ' data-bs-toggle="modal" data-bs-target="#' + modal + '"' : "") +
+      ">" + texto + "</li>"
+    );
+  };
+
+  // Panel: arriba el nombre y debajo las mismas acciones que el menú de la tabla (más favorito y notas, porque aquí no hay iconos que pulsar)
+  let menu = '<li class="nombreMenuCaratula">' + nombre + "</li>";
+
+  if (pendiente) {
+    menu += accion("agregarPendTabla " + config.color, "Agregar", "modalAgregar");
+    menu += accion("info", "Información", "modalPendiente");
+    menu += accion("eliminar", "Eliminar", "modalEliminar");
+  } else {
+    menu += accion("info", "Información", "modalPendiente");
+    menu += accion("favCaratula", favorito ? "Quitar de favoritos" : "Añadir a favoritos", "", ' data-fav="' + (favorito ? 1 : 0) + '"');
+    menu += accion("notas", tieneNotas ? "Ver notas" : "Añadir notas", "modalNotas");
+    menu += accion("editarValoracion", "Editar Valoración", "modalEditar");
+    menu += accion("editarFecha", "Editar Fecha" + config.pluralFecha, "modalEditar");
+
+    if (config.editarEstado) {
+      menu += accion("editarEstado", "Editar Estado", "modalEditar");
+    }
+    if (config.editarPlataforma) {
+      menu += accion("editarPlataforma", "Editar Plataforma", "modalEditar");
+    }
+
+    menu += accion("eliminar", "Eliminar", "modalEliminar");
+  }
+
+  return `
+        <div class="tarjetaCaratula">
+            <div class="caratulaToggle" role="button" tabindex="0" aria-expanded="false" title="${nombre}" aria-label="${nombre}">
+                <img src="${escaparHTML(posterReducido(poster))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/noPoster.jpeg'">
+                ${debajo}
+            </div>
+            <ul class="menuCaratula" role="menu">${menu}</ul>
+        </div>`;
+} // Fin htmlCaratula()
 
 // API
 
@@ -465,6 +754,9 @@ function resultadosApi(respuesta) {
                     </div>`;
     }
     html += `</div>`;
+  } else {
+    html =
+      '<div class="text-center py-4">No se han encontrado resultados.</div>';
   }
 
   return html;
@@ -1414,6 +1706,14 @@ function escaparHTML(texto) {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
 } // Fin escaparHTML()
+
+function mostrarCargando(contenedor, texto = "Buscando...") {
+  $(contenedor).html(
+    '<div class="text-center py-4"><div class="spinner-border" role="status"></div><div class="mt-2">' +
+      escaparHTML(texto) +
+      "</div></div>",
+  );
+} // Fin mostrarCargando()
 
 function mostrarExito(mensaje) {
   $("#mensajes").append(`

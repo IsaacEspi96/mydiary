@@ -93,7 +93,9 @@ $tokenCSRF = generarTokenCSRF();
             <div class="col-12 col-md-8">
                 <div id="nuevosBotones"></div>
                 <div id="tituloTablas"></div>
-                <div class="w-100" id="tablas"></div>
+
+                <div class="w-100 d-none" id="tablas"></div>
+                <div class="w-100" id="caratulas"></div>
             </div>
 
             <div id="botones" class="col-12 col-md-2 d-flex flex-column align-items-center gap-4">
