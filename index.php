@@ -72,7 +72,7 @@ $tokenCSRF = generarTokenCSRF();
 									<a href="#" role="button" data-bs-toggle="modal" data-bs-target="#modalPerfil"><i class="bi bi-person-fill"></i> Perfil</a>
 								</li>
 								<li>
-									<a href="stats.php">Estadísticas <i class="bi bi-bar-chart-fill"></i></a>
+									<a href="estadisticas.php">Estadísticas <i class="bi bi-bar-chart-fill"></i></a>
 								</li>
 							</ul>
 
@@ -88,7 +88,6 @@ $tokenCSRF = generarTokenCSRF();
 						<li><a href="contenido.php?tipo=serie"><i class="bi bi-tv"></i> Series</a></li>
 						<li><a href="contenido.php?tipo=juego"><i class="bi bi-controller"></i> Juegos</a></li>
 						<li><a href="contenido.php?tipo=libro"><i class="bi bi-book"></i> Libros</a></li>
-						<li><a href="contenido.php?tipo=extra"><i class="bi bi-plus-lg"></i> Añadir</a></li>
 					</ul>
 				</nav>
 			<?php endif; ?>

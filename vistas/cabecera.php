@@ -19,7 +19,7 @@
                 <li> <a href="contenido.php?tipo=serie"> <i class="bi bi-tv"></i> Series</a></li>
                 <li> <a href="contenido.php?tipo=juego"> <i class="bi bi-controller"></i> Videojuegos</a></li>
                 <li> <a href="contenido.php?tipo=libro"> <i class="bi bi-book"></i> Libros</a></li>
-                <li> <a href="stats.php"> <i class="bi bi-bar-chart-fill"></i> Estadísticas</a></li>
+                <li> <a href="estadisticas.php"> <i class="bi bi-bar-chart-fill"></i> Estadísticas</a></li>
             </ul>
             <a href="#" class="close">Cerrar</a>
         </div>

@@ -427,6 +427,7 @@ button:active {
   border-top-width: 1px;
   border-bottom-width: 1px;
   max-width: 100%;
+  width: 100%;
 }
 
 #header .content .inner {
@@ -438,6 +439,8 @@ button:active {
   padding: 3rem 2rem;
   max-height: 40rem;
   overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 #header .content .inner > :last-child {
@@ -452,17 +455,21 @@ button:active {
 }
 
 #header nav ul {
-  display: flex;
   margin-bottom: 0;
   list-style: none;
   padding-left: 0;
   border: solid 1px #ffffff;
   border-radius: 4px;
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  width: max-content;
 }
 
 #header nav ul li {
   padding-left: 0;
   border-left: solid 1px #ffffff;
+  min-width: 0;
 }
 
 #header nav ul li:first-child {
@@ -479,6 +486,11 @@ button:active {
   letter-spacing: 0.2rem;
   font-size: 0.8rem;
   border-bottom: 0;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  white-space: nowrap;
+  text-align: center;
 }
 
 #header nav ul li a:hover {
@@ -624,13 +636,4 @@ body.is-preload #footer {
 .modalContent .form-control:focus {
   background-color: white;
   color: black;
-}
-
-#header .content {
-  width: 100%;
-}
-
-#header .content .inner {
-  width: 100%;
-  box-sizing: border-box;
 }
