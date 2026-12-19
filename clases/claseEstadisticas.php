@@ -9,34 +9,76 @@ class Estadisticas
     // Tablas y columnas de cada tipo de contenido. Son los únicos nombres que se escriben en las consultas: nunca llegan del navegador
     private $tipos = [
         'pelicula' => [
-            'tabla' => 'usuariosxpeliculas', 'contenido' => 'peliculas', 'id' => 'idUsuarioPelicula', 'idContenido' => 'idPelicula',
-            'nombre' => 'nombrePelicula', 'ano' => 'anoPelicula', 'poster' => 'posterPelicula',
-            'rating' => 'ratingPelicula', 'pendiente' => 'pendientePelicula', 'fecha' => 'fechaPelicula'
+            'tabla' => 'usuariosxpeliculas',
+            'contenido' => 'peliculas',
+            'id' => 'idUsuarioPelicula',
+            'idContenido' => 'idPelicula',
+            'nombre' => 'nombrePelicula',
+            'ano' => 'anoPelicula',
+            'poster' => 'posterPelicula',
+            'rating' => 'ratingPelicula',
+            'pendiente' => 'pendientePelicula',
+            'fecha' => 'fechaPelicula'
         ],
         'serie' => [
-            'tabla' => 'usuariosxseries', 'contenido' => 'series', 'id' => 'idUsuarioSerie', 'idContenido' => 'idSerie',
-            'nombre' => 'nombreSerie', 'ano' => 'anoSerie', 'poster' => 'posterSerie',
-            'rating' => 'ratingSerie', 'pendiente' => 'pendienteSerie', 'fecha' => 'fechaSerie'
+            'tabla' => 'usuariosxseries',
+            'contenido' => 'series',
+            'id' => 'idUsuarioSerie',
+            'idContenido' => 'idSerie',
+            'nombre' => 'nombreSerie',
+            'ano' => 'anoSerie',
+            'poster' => 'posterSerie',
+            'rating' => 'ratingSerie',
+            'pendiente' => 'pendienteSerie',
+            'fecha' => 'fechaSerie'
         ],
         'temporada' => [
-            'tabla' => 'usuariosxtemporadas', 'contenido' => 'seriestemporadas', 'id' => 'idUsuarioTemporada', 'idContenido' => 'idTemporada',
-            'nombre' => 'nombreTemporada', 'ano' => 'anoTemporada', 'poster' => 'posterTemporada',
-            'rating' => 'ratingTemporada', 'pendiente' => 'pendienteTemporada', 'fecha' => 'fechaTemporada'
+            'tabla' => 'usuariosxtemporadas',
+            'contenido' => 'seriestemporadas',
+            'id' => 'idUsuarioTemporada',
+            'idContenido' => 'idTemporada',
+            'nombre' => 'nombreTemporada',
+            'ano' => 'anoTemporada',
+            'poster' => 'posterTemporada',
+            'rating' => 'ratingTemporada',
+            'pendiente' => 'pendienteTemporada',
+            'fecha' => 'fechaTemporada'
         ],
         'episodio' => [
-            'tabla' => 'usuariosxepisodios', 'contenido' => 'seriesepisodios', 'id' => 'idUsuarioEpisodio', 'idContenido' => 'idEpisodio',
-            'nombre' => 'nombreEpisodio', 'ano' => 'anoEpisodio', 'poster' => 'posterEpisodio',
-            'rating' => 'ratingEpisodio', 'pendiente' => 'pendienteEpisodio', 'fecha' => 'fechaEpisodio'
+            'tabla' => 'usuariosxepisodios',
+            'contenido' => 'seriesepisodios',
+            'id' => 'idUsuarioEpisodio',
+            'idContenido' => 'idEpisodio',
+            'nombre' => 'nombreEpisodio',
+            'ano' => 'anoEpisodio',
+            'poster' => 'posterEpisodio',
+            'rating' => 'ratingEpisodio',
+            'pendiente' => 'pendienteEpisodio',
+            'fecha' => 'fechaEpisodio'
         ],
         'juego' => [
-            'tabla' => 'usuariosxjuegos', 'contenido' => 'juegos', 'id' => 'idUsuarioJuego', 'idContenido' => 'idJuego',
-            'nombre' => 'nombreJuego', 'ano' => 'anoJuego', 'poster' => 'posterJuego',
-            'rating' => 'ratingJuego', 'pendiente' => 'pendienteJuego', 'fecha' => 'fechaJuego'
+            'tabla' => 'usuariosxjuegos',
+            'contenido' => 'juegos',
+            'id' => 'idUsuarioJuego',
+            'idContenido' => 'idJuego',
+            'nombre' => 'nombreJuego',
+            'ano' => 'anoJuego',
+            'poster' => 'posterJuego',
+            'rating' => 'ratingJuego',
+            'pendiente' => 'pendienteJuego',
+            'fecha' => 'fechaJuego'
         ],
         'libro' => [
-            'tabla' => 'usuariosxlibros', 'contenido' => 'libros', 'id' => 'idUsuarioLibro', 'idContenido' => 'idLibro',
-            'nombre' => 'nombreLibro', 'ano' => 'anoLibro', 'poster' => 'posterLibro',
-            'rating' => 'ratingLibro', 'pendiente' => 'pendienteLibro', 'fecha' => 'fechaLibro'
+            'tabla' => 'usuariosxlibros',
+            'contenido' => 'libros',
+            'id' => 'idUsuarioLibro',
+            'idContenido' => 'idLibro',
+            'nombre' => 'nombreLibro',
+            'ano' => 'anoLibro',
+            'poster' => 'posterLibro',
+            'rating' => 'ratingLibro',
+            'pendiente' => 'pendienteLibro',
+            'fecha' => 'fechaLibro'
         ]
     ];
 
@@ -964,6 +1006,323 @@ class Estadisticas
     } // Fin detalleLibros()
 
 
+
+    /////////////////////////////////////     SERIES     /////////////////////////////////////
+
+    // Pasa los datos comunes de una fila de la base de datos al formato que usan los bloques. Una valoración de 0 estrellas cuenta como sin valorar
+    private function filaComun($fila)
+    {
+        $rating = (float) $fila['rating'];
+        $ratingAvg = (float) $fila['ratingAvg'];
+
+        return [
+            'id' => (int) $fila['id'],
+            'nombre' => $fila['nombre'],
+            'ano' => $fila['ano'] ? (int) $fila['ano'] : null,
+            'rating' => $rating > 0 ? $rating : null,
+            'fav' => (int) $fila['fav'],
+            'fecha' => $fila['fecha'],
+            'notas' => (int) $fila['notas'] == 1,
+            'ratingAvg' => $ratingAvg > 0 ? $ratingAvg : null
+        ];
+    } // Fin filaComun()
+
+    private function filasSeries($conexion)
+    {
+        $consulta = $conexion->prepare("SELECT up.idUsuarioSerie AS id, s.nombreSerie AS nombre, s.anoSerie AS ano, up.ratingSerie AS rating, up.favSerie AS fav, up.fechaSerie AS fecha, up.estadoSerie AS estado, (up.notasSerie IS NOT NULL AND up.notasSerie <> '') AS notas, s.ratingAvgSerie AS ratingAvg, s.creadorSerie AS creadores, s.actorSerie AS actores, s.companiaSerie AS productoras, s.generoSerie AS generos, s.paisSerie AS paises, s.idiomaSerie AS idiomas, s.temporadasSerie AS temporadas, s.episodiosSerie AS episodios FROM usuariosxseries up INNER JOIN series s ON up.idSerie = s.idSerie WHERE up.idUsuario = :idUsuario AND up.pendienteSerie = 0");
+
+        $consulta->bindParam(':idUsuario', $this->idUsuario);
+        $consulta->execute();
+
+        $filas = [];
+
+        foreach ($consulta->fetchAll(PDO::FETCH_ASSOC) as $fila) {
+            $filas[] = $this->filaComun($fila) + [
+                'estado' => $fila['estado'],
+                'creadores' => $fila['creadores'],
+                'actores' => $fila['actores'],
+                'productoras' => $fila['productoras'],
+                'generos' => $fila['generos'],
+                'paises' => $fila['paises'],
+                'idiomas' => $fila['idiomas'],
+                'temporadas' => (int) $fila['temporadas'],
+                'episodios' => (int) $fila['episodios']
+            ];
+        }
+
+        return $filas;
+    } // Fin filasSeries()
+
+    private function filasTemporadas($conexion)
+    {
+        $consulta = $conexion->prepare("SELECT up.idUsuarioTemporada AS id, t.nombreTemporada AS nombre, t.anoTemporada AS ano, up.ratingTemporada AS rating, up.favTemporada AS fav, up.fechaTemporada AS fecha, (up.notasTemporada IS NOT NULL AND up.notasTemporada <> '') AS notas, t.ratingAvgTemporada AS ratingAvg, t.episodiosTemporada AS episodios, s.idSerie AS idSerie, s.nombreSerie AS serie, s.generoSerie AS generos FROM usuariosxtemporadas up INNER JOIN seriestemporadas t ON up.idTemporada = t.idTemporada INNER JOIN series s ON t.idSerie = s.idSerie WHERE up.idUsuario = :idUsuario AND up.pendienteTemporada = 0");
+
+        $consulta->bindParam(':idUsuario', $this->idUsuario);
+        $consulta->execute();
+
+        $filas = [];
+
+        foreach ($consulta->fetchAll(PDO::FETCH_ASSOC) as $fila) {
+            $filas[] = $this->filaComun($fila) + [
+                'episodios' => (int) $fila['episodios'],
+                'idSerie' => (int) $fila['idSerie'],
+                'serie' => $fila['serie'],
+                'generos' => $fila['generos']
+            ];
+        }
+
+        return $filas;
+    } // Fin filasTemporadas()
+
+    private function filasEpisodios($conexion)
+    {
+        $consulta = $conexion->prepare("SELECT up.idUsuarioEpisodio AS id, e.nombreEpisodio AS nombre, e.anoEpisodio AS ano, up.ratingEpisodio AS rating, up.favEpisodio AS fav, up.fechaEpisodio AS fecha, (up.notasEpisodio IS NOT NULL AND up.notasEpisodio <> '') AS notas, e.ratingAvgEpisodio AS ratingAvg, e.duracionEpisodio AS duracion, s.idSerie AS idSerie, s.nombreSerie AS serie, s.generoSerie AS generos FROM usuariosxepisodios up INNER JOIN seriesepisodios e ON up.idEpisodio = e.idEpisodio INNER JOIN seriestemporadas t ON e.idTemporada = t.idTemporada INNER JOIN series s ON t.idSerie = s.idSerie WHERE up.idUsuario = :idUsuario AND up.pendienteEpisodio = 0");
+
+        $consulta->bindParam(':idUsuario', $this->idUsuario);
+        $consulta->execute();
+
+        $filas = [];
+
+        foreach ($consulta->fetchAll(PDO::FETCH_ASSOC) as $fila) {
+            // La duración se guarda como texto ("45 min"). Nos quedamos con los minutos
+            $minutos = (int) $fila['duracion'];
+
+            $filas[] = $this->filaComun($fila) + [
+                'duracion' => $minutos > 0 ? $minutos : null,
+                'idSerie' => (int) $fila['idSerie'],
+                'serie' => $fila['serie'],
+                'generos' => $fila['generos']
+            ];
+        }
+
+        return $filas;
+    } // Fin filasEpisodios()
+
+    // Números de la pestaña general: lo registrado de cada una de las tres partes, sus pendientes, favoritos, valoración media y fechas
+    private function bloqueGeneralSeries($series, $temporadas, $episodios, $pendientes)
+    {
+        $todas = array_merge($series, $temporadas, $episodios);
+
+        $valoradas = array_filter($todas, function ($fila) {
+            return $fila['rating'] !== null;
+        });
+
+        $fechas = array_filter(array_column($todas, 'fecha'));
+
+        return [
+            'series' => count($series),
+            'temporadas' => count($temporadas),
+            'episodios' => count($episodios),
+            'pendientes' => $pendientes,
+            'favoritos' => count(array_filter($todas, function ($fila) {
+                return $fila['fav'] == 1;
+            })),
+            'media' => count($valoradas) > 0 ? round(array_sum(array_column($valoradas, 'rating')) / count($valoradas), 2) : null,
+            'conNotas' => count(array_filter(array_column($todas, 'notas'))),
+            'primerRegistro' => count($fechas) > 0 ? min($fechas) : null,
+            'ultimoRegistro' => count($fechas) > 0 ? max($fechas) : null
+        ];
+    } // Fin bloqueGeneralSeries()
+
+    // Cuántas series hay en cada estado (terminada, viendo, esperando, abandonada)
+    private function bloqueEstados($filas)
+    {
+        $estados = [];
+
+        foreach (['Terminada', 'Viendo', 'Esperando', 'Abandonada'] as $estado) {
+            $n = count(array_filter($filas, function ($fila) use ($estado) {
+                return $fila['estado'] === $estado;
+            }));
+
+            if ($n > 0) {
+                $estados[$estado] = $n;
+            }
+        }
+
+        // Si ninguna serie tiene estado no hay nada que mostrar
+        if (empty($estados)) {
+            return null;
+        }
+
+        return [
+            'estados' => $estados,
+            'sinEstado' => count(array_filter($filas, function ($fila) {
+                return $fila['estado'] === null || $fila['estado'] === '';
+            }))
+        ];
+    } // Fin bloqueEstados()
+
+    // Temporadas y episodios que tienen las series (no los que has registrado) y la más larga y la más corta
+    private function bloqueLongitudSeries($filas)
+    {
+        $conEpisodios = array_values(array_filter($filas, function ($fila) {
+            return $fila['episodios'] > 0;
+        }));
+
+        if (count($conEpisodios) == 0) {
+            return null;
+        }
+
+        $conTemporadas = array_filter($filas, function ($fila) {
+            return $fila['temporadas'] > 0;
+        });
+
+        usort($conEpisodios, function ($a, $b) {
+            return [$b['episodios'], $a['nombre']] <=> [$a['episodios'], $b['nombre']];
+        });
+
+        $resumir = function ($serie) {
+            return ['nombre' => $serie['nombre'], 'ano' => $serie['ano'], 'temporadas' => $serie['temporadas'], 'episodios' => $serie['episodios']];
+        };
+
+        return [
+            'mediaTemporadas' => count($conTemporadas) > 0 ? round(array_sum(array_column($conTemporadas, 'temporadas')) / count($conTemporadas), 1) : null,
+            'mediaEpisodios' => (int) round(array_sum(array_column($conEpisodios, 'episodios')) / count($conEpisodios)),
+            'larga' => $resumir($conEpisodios[0]),
+            'corta' => count($conEpisodios) > 1 ? $resumir($conEpisodios[count($conEpisodios) - 1]) : null
+        ];
+    } // Fin bloqueLongitudSeries()
+
+    // Series de las que más temporadas o episodios has registrado (solo las que tienen 2 o más)
+    private function bloqueSeriesTop($filas)
+    {
+        $porSerie = [];
+
+        foreach ($filas as $fila) {
+            $clave = $fila['idSerie'];
+
+            if (!isset($porSerie[$clave])) {
+                $porSerie[$clave] = ['nombre' => $fila['serie'], 'n' => 0, 'suma' => 0, 'valoradas' => 0];
+            }
+
+            $porSerie[$clave]['n']++;
+
+            if ($fila['rating'] !== null) {
+                $porSerie[$clave]['suma'] += $fila['rating'];
+                $porSerie[$clave]['valoradas']++;
+            }
+        }
+
+        $lista = [];
+
+        foreach ($porSerie as $datos) {
+            if ($datos['n'] >= 2) {
+                $lista[] = [
+                    'nombre' => $datos['nombre'],
+                    'n' => $datos['n'],
+                    'media' => $datos['valoradas'] > 0 ? round($datos['suma'] / $datos['valoradas'], 2) : null
+                ];
+            }
+        }
+
+        if (empty($lista)) {
+            return null;
+        }
+
+        usort($lista, function ($a, $b) {
+            return [$b['n'], $a['nombre']] <=> [$a['n'], $b['nombre']];
+        });
+
+        return ['lista' => array_slice($lista, 0, 5)];
+    } // Fin bloqueSeriesTop()
+
+    // Episodios que tienen las temporadas registradas (no los que has visto) y la que más tiene
+    private function bloqueTamanoTemporadas($filas)
+    {
+        $conEpisodios = array_values(array_filter($filas, function ($fila) {
+            return $fila['episodios'] > 0;
+        }));
+
+        if (count($conEpisodios) == 0) {
+            return null;
+        }
+
+        usort($conEpisodios, function ($a, $b) {
+            return [$b['episodios'], $a['nombre']] <=> [$a['episodios'], $b['nombre']];
+        });
+
+        $mayor = $conEpisodios[0];
+
+        return [
+            'media' => round(array_sum(array_column($conEpisodios, 'episodios')) / count($conEpisodios), 1),
+            'mayor' => ['nombre' => $mayor['nombre'], 'ano' => $mayor['ano'], 'episodios' => $mayor['episodios']]
+        ];
+    } // Fin bloqueTamanoTemporadas()
+
+    // Ventana de detalle de series: una pestaña general y una por cada parte. Para quitar una estadística basta con borrar su línea
+    private function detalleSeries($conexion)
+    {
+        $series = $this->filasSeries($conexion);
+        $temporadas = $this->filasTemporadas($conexion);
+        $episodios = $this->filasEpisodios($conexion);
+
+        // Sin ninguna serie, temporada ni episodio no hay nada que mostrar
+        if (count($series) + count($temporadas) + count($episodios) == 0) {
+            return ['pestanas' => []];
+        }
+
+        $pendientes = [
+            'serie' => $this->contarPendientes($conexion, 'serie'),
+            'temporada' => $this->contarPendientes($conexion, 'temporada'),
+            'episodio' => $this->contarPendientes($conexion, 'episodio')
+        ];
+
+        $todas = array_merge($series, $temporadas, $episodios);
+
+        $pestanas = [];
+
+        $pestanas['general'] = $this->devolverBloques([
+            'generalNumeros' => $this->bloqueGeneralSeries($series, $temporadas, $episodios, $pendientes),
+            'meses' => $this->bloqueMeses($todas),
+            'anos' => $this->bloqueAnos($todas),
+            'tiempo' => $this->bloqueTiempo($episodios)
+        ]);
+
+        // Las pestañas sin registros se envían vacías y la página dice que no hay
+        $pestanas['serie'] = count($series) == 0 ? ['bloques' => []] : $this->devolverBloques([
+            'numeros' => $this->bloqueNumeros($series, $pendientes['serie']),
+            'top' => ['huecos' => $this->leerDestacados($conexion, 'serie')],
+            'estados' => $this->bloqueEstados($series),
+            'valoraciones' => $this->bloqueValoraciones($series),
+            'meses' => $this->bloqueMeses($series),
+            'anos' => $this->bloqueAnos($series),
+            'anosSalida' => $this->bloqueAnosSalida($series),
+            'publico' => $this->bloquePublico($series),
+            'generos' => $this->bloqueGeneros($series),
+            'longitud' => $this->bloqueLongitudSeries($series),
+            'personas' => $this->bloqueListas($series, ['creadores' => 2, 'actores' => 2, 'productoras' => 2]),
+            'paisesIdiomas' => $this->bloqueListas($series, ['paises' => 1, 'idiomas' => 1])
+        ]);
+
+        $pestanas['temporada'] = count($temporadas) == 0 ? ['bloques' => []] : $this->devolverBloques([
+            'numeros' => $this->bloqueNumeros($temporadas, $pendientes['temporada']),
+            'top' => ['huecos' => $this->leerDestacados($conexion, 'temporada')],
+            'valoraciones' => $this->bloqueValoraciones($temporadas),
+            'meses' => $this->bloqueMeses($temporadas),
+            'anos' => $this->bloqueAnos($temporadas),
+            'anosSalida' => $this->bloqueAnosSalida($temporadas),
+            'publico' => $this->bloquePublico($temporadas),
+            'generos' => $this->bloqueGeneros($temporadas),
+            'seriesTop' => $this->bloqueSeriesTop($temporadas),
+            'tamano' => $this->bloqueTamanoTemporadas($temporadas)
+        ]);
+
+        $pestanas['episodio'] = count($episodios) == 0 ? ['bloques' => []] : $this->devolverBloques([
+            'numeros' => $this->bloqueNumeros($episodios, $pendientes['episodio']),
+            'top' => ['huecos' => $this->leerDestacados($conexion, 'episodio')],
+            'valoraciones' => $this->bloqueValoraciones($episodios),
+            'meses' => $this->bloqueMeses($episodios),
+            'anos' => $this->bloqueAnos($episodios),
+            'anosSalida' => $this->bloqueAnosSalida($episodios),
+            'publico' => $this->bloquePublico($episodios),
+            'generos' => $this->bloqueGeneros($episodios),
+            'tiempo' => $this->bloqueTiempo($episodios),
+            'seriesTop' => $this->bloqueSeriesTop($episodios)
+        ]);
+
+        return ['pestanas' => $pestanas];
+    } // Fin detalleSeries()
+
     /////////////////////////////////////     VENTANA DE DETALLE     /////////////////////////////////////
 
     // Estadísticas completas de una categoría, para la ventana de detalle
@@ -985,6 +1344,9 @@ class Estadisticas
 
                     case 'libro':
                         return $this->detalleLibros($conexion);
+
+                    case 'serie':
+                        return $this->detalleSeries($conexion);
 
                     default:
                         return [

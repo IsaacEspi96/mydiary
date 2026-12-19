@@ -79,6 +79,50 @@ const tipoCategoria = {
   libro: "libro",
 };
 
+// Pestañas de la ventana de series: lo que cambia respecto a la categoría general (nombre, textos y tipo de registro)
+const pestanasSerie = {
+  general: {
+    nombre: "General",
+    tipo: "general",
+    singular: "registro",
+    plural: "registros",
+    gen: "o",
+    tiempoTitulo: "Tiempo viendo series",
+  },
+  serie: {
+    nombre: "Series",
+    tipo: "serie",
+    singular: "serie",
+    plural: "series",
+    gen: "a",
+  },
+  temporada: {
+    nombre: "Temporadas",
+    tipo: "temporada",
+    singular: "temporada",
+    plural: "temporadas",
+    gen: "a",
+  },
+  episodio: {
+    nombre: "Episodios",
+    tipo: "episodio",
+    singular: "episodio",
+    plural: "episodios",
+    gen: "o",
+    salida: "emisión",
+    tiempoTitulo: "Tiempo viendo episodios",
+  },
+};
+
+// Colores de los estados de una serie
+const coloresEstados = {
+  Terminada: "#A3E635",
+  Viendo: "#20B8D8",
+  Esperando: "#FFD700",
+  Abandonada: "#FF6B6B",
+  "Sin estado": "rgba(255, 255, 255, 0.4)",
+};
+
 function buscarCategoria(tipo) {
   return categoriasStats.find(function (categoria) {
     return categoria.tipo == tipo;
@@ -556,13 +600,24 @@ function tarjetaStats(categoria, datos) {
     return html + '<p class="vacioStats">No hay registros</p></article>';
   }
 
-  // Mi top 5 y total de registros
+  // Mi top 5
   if (datos.total > 0) {
     html += '<div class="etiquetaStats">Mi top 5</div>';
     html +=
       '<div class="topTarjeta">' +
       htmlHuecos(categoria.tipo, datos.destacados) +
       "</div>";
+  }
+
+  // Contadores: en series van los tres en una fila (series, temporadas y episodios) y en el resto el total
+  if (categoria.tipo == "serie") {
+    html +=
+      '<div class="contadoresStats tres">' +
+      contadorStats(datos.total, "serie", "series", "numeroStats") +
+      contadorStats(temporadas, "temporada", "temporadas", "numeroStats") +
+      contadorStats(episodios, "episodio", "episodios", "numeroStats") +
+      "</div>";
+  } else if (datos.total > 0) {
     html +=
       '<div class="contadoresStats">' +
       contadorStats(
@@ -572,28 +627,6 @@ function tarjetaStats(categoria, datos) {
         "totalStats",
       ) +
       "</div>";
-  }
-
-  // En series, debajo del total van las temporadas y episodios
-  if (categoria.tipo == "serie") {
-    const partes = [];
-
-    if (temporadas > 0) {
-      partes.push(
-        formatoNumero(temporadas) +
-          (temporadas == 1 ? " temporada" : " temporadas"),
-      );
-    }
-    if (episodios > 0) {
-      partes.push(
-        formatoNumero(episodios) +
-          (episodios == 1 ? " episodio" : " episodios"),
-      );
-    }
-
-    if (partes.length > 0) {
-      html += '<div class="extraStats">' + partes.join(" · ") + "</div>";
-    }
   }
 
   // Registros de este año (si no hay ninguno, no se muestra)
@@ -737,6 +770,81 @@ function bloqueListas(titulo, secciones, nota) {
 // Para quitar uno basta con borrar su entrada de aquí y su línea en la clase de PHP
 
 const bloquesStats = {
+  generalNumeros: {
+    titulo: "En números",
+    ancho: true,
+    html: function (d) {
+      let html = '<div class="tilesStats">';
+
+      html += tileStats(
+        formatoNumero(d.series),
+        d.series == 1 ? "serie" : "series",
+      );
+      html += tileStats(
+        formatoNumero(d.temporadas),
+        d.temporadas == 1 ? "temporada" : "temporadas",
+      );
+      html += tileStats(
+        formatoNumero(d.episodios),
+        d.episodios == 1 ? "episodio" : "episodios",
+      );
+
+      if (d.media !== null) {
+        html += tileStats(
+          formatoNumero(d.media, 1, 2) + " / 5",
+          "valoración media",
+        );
+      }
+      if (d.favoritos > 0) {
+        html += tileStats(
+          formatoNumero(d.favoritos),
+          d.favoritos == 1 ? "favorito" : "favoritos",
+        );
+      }
+
+      const pendientes = [
+        [d.pendientes.serie, "serie pendiente", "series pendientes"],
+        [
+          d.pendientes.temporada,
+          "temporada pendiente",
+          "temporadas pendientes",
+        ],
+        [d.pendientes.episodio, "episodio pendiente", "episodios pendientes"],
+      ];
+
+      for (const [numero, singular, plural] of pendientes) {
+        if (numero > 0) {
+          html += tileStats(
+            formatoNumero(numero),
+            numero == 1 ? singular : plural,
+          );
+        }
+      }
+
+      if (d.conNotas > 0) {
+        html += tileStats(formatoNumero(d.conNotas), "con notas");
+      }
+      if (d.primerRegistro) {
+        html += tileStats(
+          formatoFecha(d.primerRegistro),
+          "primer registro",
+          true,
+        );
+      }
+      if (d.ultimoRegistro) {
+        html += tileStats(
+          formatoFecha(d.ultimoRegistro),
+          "último registro",
+          true,
+        );
+      }
+
+      return (
+        html +
+        '</div><p class="notaStats">Los favoritos, la valoración media y las fechas reúnen series, temporadas y episodios.</p>'
+      );
+    },
+  },
   numeros: {
     titulo: "En números",
     ancho: true,
@@ -797,7 +905,11 @@ const bloquesStats = {
       );
     },
     despues: function (d, categoria) {
-      topHuecos[categoria.tipo] = d.huecos;
+      // Si ya los tenemos (de la página o de cambios hechos en esta ventana) no los sustituimos por la copia guardada de la primera carga
+      if (!topHuecos[categoria.tipo]) {
+        topHuecos[categoria.tipo] = d.huecos;
+      }
+
       pintarHuecosTop(
         $(
           '#contenidoEstadisticas .contenedorTop[data-tipo="' +
@@ -805,6 +917,76 @@ const bloquesStats = {
             '"]',
         ),
         categoria.tipo,
+      );
+    },
+  },
+
+  estados: {
+    titulo: "Series por estado",
+    html: function (d) {
+      let lista = '<ul class="listaStats">';
+
+      for (const estado of Object.keys(d.estados)) {
+        lista +=
+          '<li><span class="nombreLista"><span class="puntoEstado" style="background-color: ' +
+          coloresEstados[estado] +
+          '"></span>' +
+          estado +
+          '</span><span class="valorLista">' +
+          formatoNumero(d.estados[estado]) +
+          "</span></li>";
+      }
+
+      if (d.sinEstado > 0) {
+        lista +=
+          '<li><span class="nombreLista"><span class="puntoEstado" style="background-color: ' +
+          coloresEstados["Sin estado"] +
+          '"></span>Sin estado</span><span class="valorLista">' +
+          formatoNumero(d.sinEstado) +
+          "</span></li>";
+      }
+
+      lista += "</ul>";
+
+      return (
+        '<div class="columnasStats"><div class="graficoStats"><canvas id="graficoEstados"></canvas></div><div>' +
+        lista +
+        "</div></div>"
+      );
+    },
+    grafico: function (d) {
+      const etiquetas = Object.keys(d.estados);
+      const valores = etiquetas.map(function (estado) {
+        return d.estados[estado];
+      });
+
+      if (d.sinEstado > 0) {
+        etiquetas.push("Sin estado");
+        valores.push(d.sinEstado);
+      }
+
+      graficosStats.push(
+        new Chart(document.getElementById("graficoEstados"), {
+          type: "doughnut",
+          data: {
+            labels: etiquetas,
+            datasets: [
+              {
+                data: valores,
+                backgroundColor: etiquetas.map(function (estado) {
+                  return coloresEstados[estado];
+                }),
+                borderColor: "#1b1f22",
+                borderWidth: 2,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "55%",
+          },
+        }),
       );
     },
   },
@@ -960,6 +1142,85 @@ const bloquesStats = {
     },
   },
 
+  longitud: {
+    titulo: "Longitud de las series",
+    html: function (d) {
+      const detalle = function (serie) {
+        return (
+          formatoNumero(serie.temporadas) +
+          (serie.temporadas == 1 ? " temporada" : " temporadas") +
+          " · " +
+          formatoNumero(serie.episodios) +
+          (serie.episodios == 1 ? " episodio" : " episodios")
+        );
+      };
+
+      let html = '<div class="tilesStats">';
+
+      if (d.mediaTemporadas !== null) {
+        html += tileStats(
+          formatoNumero(d.mediaTemporadas, 0, 1),
+          "temporadas por serie de media",
+        );
+      }
+
+      html += tileStats(
+        formatoNumero(d.mediaEpisodios),
+        "episodios por serie de media",
+      );
+      html += "</div>";
+
+      html += notaRegistro("La más larga", d.larga, detalle(d.larga));
+
+      if (d.corta) {
+        html += notaRegistro("La más corta", d.corta, detalle(d.corta));
+      }
+
+      return (
+        html +
+        '<p class="notaStats">Son las temporadas y episodios que tiene cada serie, no los que has registrado.</p>'
+      );
+    },
+  },
+
+  seriesTop: {
+    titulo: function (categoria) {
+      return categoria.tipo == "temporada"
+        ? "Series con más temporadas registradas"
+        : "Series con más episodios registrados";
+    },
+    html: function (d, categoria) {
+      return (
+        listaNombres(d.lista, categoria.singular, categoria.plural) +
+        '<p class="notaStats">Solo aparecen las series con dos o más registros. La estrella es tu valoración media de esos registros.</p>'
+      );
+    },
+  },
+
+  tamano: {
+    titulo: "Episodios por temporada",
+    html: function (d) {
+      let html =
+        '<div class="tilesStats">' +
+        tileStats(
+          formatoNumero(d.media, 0, 1),
+          "episodios por temporada de media",
+        ) +
+        "</div>";
+
+      html += notaRegistro(
+        "La que más episodios tiene",
+        d.mayor,
+        formatoNumero(d.mayor.episodios) + " episodios",
+      );
+
+      return (
+        html +
+        '<p class="notaStats">Son los episodios que tiene cada temporada, no los que has visto.</p>'
+      );
+    },
+  },
+
   paginas: {
     titulo: "Páginas",
     html: function (d, categoria) {
@@ -1073,6 +1334,7 @@ const bloquesStats = {
   personas: bloqueListas(
     "Los que más se repiten",
     [
+      ["creadores", "Creadores"],
       ["directores", "Directores"],
       ["actores", "Actores"],
       ["guionistas", "Guionistas"],
@@ -1147,22 +1409,19 @@ const bloquesStats = {
   },
 }; // Fin bloquesStats
 
-// Pinta la ventana de detalle con los bloques que ha enviado el servidor
-function pintarDetalle(categoria, datos) {
-  if (datos.error) {
-    $("#contenidoEstadisticas").html(
-      '<p class="text-center py-4">' + escaparHTML(datos.error) + "</p>",
-    );
-    return;
-  }
-
+// Pinta los bloques que ha enviado el servidor dentro de un contenedor
+function pintarBloques(contenedor, categoria, datos) {
   const claves = Object.keys(bloquesStats).filter(function (clave) {
     return datos.bloques[clave];
   });
 
   if (claves.length == 0) {
-    $("#contenidoEstadisticas").html(
-      '<p class="text-center py-4">No hay registros</p>',
+    contenedor.html(
+      '<p class="text-center py-4">No hay ' +
+        categoria.plural +
+        " registrad" +
+        categoria.gen +
+        "s.</p>",
     );
     return;
   }
@@ -1190,7 +1449,7 @@ function pintarDetalle(categoria, datos) {
 
   html += "</div>";
 
-  $("#contenidoEstadisticas").html(html);
+  contenedor.html(html);
 
   // Los gráficos y el resto de cosas que dependen del HTML se preparan cuando ya está en la página
   for (const clave of claves) {
@@ -1203,6 +1462,73 @@ function pintarDetalle(categoria, datos) {
       bloque.despues(datos.bloques[clave], categoria);
     }
   }
+} // Fin pintarBloques()
+
+// Datos de la ventana de series, que tiene pestañas
+let datosPestanas = null;
+let categoriaPestanas = null;
+
+// Muestra una pestaña de la ventana de series (los gráficos de la anterior se destruyen)
+function pintarPestana(clave) {
+  destruirGraficos();
+
+  $("#contenidoEstadisticas .pestanaStats")
+    .removeClass("active")
+    .attr("aria-selected", "false");
+  $('#contenidoEstadisticas .pestanaStats[data-pestana="' + clave + '"]')
+    .addClass("active")
+    .attr("aria-selected", "true");
+
+  // Cada pestaña se trata como una categoría propia (con su nombre, sus textos y su tipo de registro)
+  const categoria = Object.assign({}, categoriaPestanas, pestanasSerie[clave]);
+
+  pintarBloques($("#panelPestana"), categoria, datosPestanas[clave]);
+} // Fin pintarPestana()
+
+// Pinta la ventana de detalle con lo que ha enviado el servidor
+function pintarDetalle(categoria, datos) {
+  if (datos.error) {
+    $("#contenidoEstadisticas").html(
+      '<p class="text-center py-4">' + escaparHTML(datos.error) + "</p>",
+    );
+    return;
+  }
+
+  // La ventana de series tiene una pestaña general y una por cada parte
+  if (datos.pestanas) {
+    if (Object.keys(datos.pestanas).length == 0) {
+      $("#contenidoEstadisticas").html(
+        '<p class="text-center py-4">No hay registros</p>',
+      );
+      return;
+    }
+
+    datosPestanas = datos.pestanas;
+    categoriaPestanas = categoria;
+
+    let html =
+      '<div class="pestanasStats" role="tablist" style="--colorTipo: ' +
+      categoria.color +
+      '">';
+
+    for (const clave of Object.keys(pestanasSerie)) {
+      html +=
+        '<button type="button" class="pestanaStats" role="tab" aria-selected="false" data-pestana="' +
+        clave +
+        '">' +
+        pestanasSerie[clave].nombre +
+        "</button>";
+    }
+
+    $("#contenidoEstadisticas").html(
+      html + '</div><div id="panelPestana"></div>',
+    );
+
+    pintarPestana("general");
+    return;
+  }
+
+  pintarBloques($("#contenidoEstadisticas"), categoria, datos);
 } // Fin pintarDetalle()
 
 /////////////////////////////////////     PÁGINA     /////////////////////////////////////
@@ -1343,8 +1669,15 @@ $(document).ready(function () {
 
   $("#modalEstadisticas").on("hidden.bs.modal", function () {
     tipoAbierto = null;
+    datosPestanas = null;
+    categoriaPestanas = null;
     destruirGraficos();
     $("#contenidoEstadisticas").empty();
+  });
+
+  // Cambio de pestaña en la ventana de series
+  $("#contenidoEstadisticas").on("click", ".pestanaStats", function () {
+    pintarPestana($(this).attr("data-pestana"));
   });
 
   // Un hueco del top: en la tarjeta abre la ventana del top y dentro de una ventana pasa al selector
