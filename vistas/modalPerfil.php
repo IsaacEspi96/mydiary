@@ -35,6 +35,17 @@
                             </div>
                         </div>
 
+                        <p class="small text-uppercase opacity-75 mb-1"><i class="bi bi-download"></i> Descargar mis datos (CSV)</p>
+                        <div class="d-flex flex-wrap justify-content-center column-gap-3 row-gap-1 small mb-3">
+                            <a href="#" class="descargarCSV" data-tipo="pelicula">Películas</a>
+                            <a href="#" class="descargarCSV" data-tipo="serie">Series</a>
+                            <a href="#" class="descargarCSV" data-tipo="temporada">Temporadas</a>
+                            <a href="#" class="descargarCSV" data-tipo="episodio">Episodios</a>
+                            <a href="#" class="descargarCSV" data-tipo="juego">Videojuegos</a>
+                            <a href="#" class="descargarCSV" data-tipo="libro">Libros</a>
+                        </div>
+                        <p id="mensajeExportar" class="small text-danger mb-3 d-none"></p>
+
                         <button id="cerrarSesion" type="button" class="btn btn-danger">Cerrar Sesión</button>
                     </div>
                 </form>

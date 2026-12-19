@@ -19,6 +19,23 @@ function escaparHTML(texto) {
     .replace(/'/g, "&#039;");
 } // Fin escaparHTML()
 
+function descargarArchivo(nombre, contenido) {
+  const archivo = new Blob(["\ufeff" + contenido], {
+    type: "text/csv;charset=utf-8;",
+  });
+  const enlace = document.createElement("a");
+
+  enlace.href = URL.createObjectURL(archivo);
+  enlace.download = nombre;
+  document.body.appendChild(enlace);
+  enlace.click();
+  enlace.remove();
+
+  setTimeout(function () {
+    URL.revokeObjectURL(enlace.href);
+  }, 1000);
+} // Fin descargarArchivo()
+
 $(window).on("load", function () {
   setTimeout(function () {
     $("body").removeClass("is-preload");
@@ -107,6 +124,43 @@ $(document).ready(function () {
       } // Fin else
     }); // Fin ajax
   }); // Fin de números totales en el perfil
+
+  // Descargar los datos de una categoría en un archivo CSV (desde el perfil)
+  $("#modalPerfil").on("click", ".descargarCSV", function (event) {
+    event.preventDefault();
+
+    const enlace = $(this);
+    const textoOriginal = enlace.text();
+    const mensaje = $("#mensajeExportar");
+
+    mensaje.addClass("d-none").text("");
+    enlace.text("Descargando...").css("pointer-events", "none");
+
+    $.ajax({
+      method: "POST",
+      url: "controladores/controladorExportar.php",
+      dataType: "json",
+      data: {
+        orden: "exportar",
+        tipo: enlace.data("tipo"),
+      },
+    })
+      .done(function (respuesta) {
+        if (respuesta.error) {
+          mensaje.text(respuesta.error).removeClass("d-none");
+        } else {
+          descargarArchivo(respuesta.archivo, respuesta.csv);
+        }
+      })
+      .fail(function () {
+        mensaje
+          .text("No se pudo descargar el archivo. Inténtalo de nuevo.")
+          .removeClass("d-none");
+      })
+      .always(function () {
+        enlace.text(textoOriginal).css("pointer-events", "");
+      }); // Fin ajax
+  });
 
   // Funcionalidades del menú
   const $menu = $("#menu");
