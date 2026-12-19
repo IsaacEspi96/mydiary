@@ -1694,19 +1694,6 @@ function actualizarNumero() {
   $("#numRegistros").text(total + " Registros");
 } // Fin actualizarNumero()
 
-function escaparHTML(texto) {
-  if (texto === null || texto === undefined) {
-    return "";
-  }
-
-  return String(texto)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-} // Fin escaparHTML()
-
 function mostrarCargando(contenedor, texto = "Buscando...") {
   $(contenedor).html(
     '<div class="text-center py-4"><div class="spinner-border" role="status"></div><div class="mt-2">' +

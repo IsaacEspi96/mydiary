@@ -20,9 +20,9 @@ var datosCaratulas = [];
 var listaPendientes = [];
 var paginaCaratulas = 2;
 var caratulasPorPagina = 1;
-const caratulasAncho = 130;
-const caratulasHueco = 20;
-const caratulasReserva = 70;
+const caratulasAncho = 125;
+const caratulasHueco = 10;
+const caratulasReserva = 50;
 
 $(document).ready(function(){
 

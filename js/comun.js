@@ -6,6 +6,19 @@ $.ajaxPrefilter(function (opciones, opcionesOriginales, jqXHR) {
   }
 });
 
+function escaparHTML(texto) {
+  if (texto === null || texto === undefined) {
+    return "";
+  }
+
+  return String(texto)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+} // Fin escaparHTML()
+
 $(window).on("load", function () {
   setTimeout(function () {
     $("body").removeClass("is-preload");
@@ -166,5 +179,5 @@ $(document).ready(function () {
           ocultarMenu();
         }
       });
-  }; // Fin menú
+  } // Fin menú
 }); // Fin document.ready

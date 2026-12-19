@@ -64,10 +64,27 @@ $tokenCSRF = generarTokenCSRF();
 		</div>
 	</div> <!-- Fin Modal Estadísticas -->
 
+
+	<!-- Modal Mi top 5 -->
+	<div class="modal fade" id="modalTop" tabindex="-1" aria-labelledby="topModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modalContent modal-content">
+				<div class="modal-header">
+					<h1 class="modal-title fs-5" id="topModalLabel"></h1>
+					<button type="button" class="btn shadow-none ms-auto text-warning" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+				</div>
+				<div class="modal-body">
+					<div class="contenedorTop" id="contenidoTop"></div>
+				</div>
+			</div>
+		</div>
+	</div> <!-- Fin Modal Mi top 5 -->
+
 	<!-- Scripts -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 	<script src="js/jquery-4.0.0.min.js"></script>
 	<script src="js/comun.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js"></script>
 	<script src="js/estadisticas.js"></script>
 
 </body>
