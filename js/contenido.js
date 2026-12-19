@@ -26,6 +26,10 @@ const caratulasReserva = 50;
 
 $(document).ready(function(){
 
+    if(vistaActual == 'caratulas'){
+        mostrarCargando('#caratulas', 'Cargando...');
+    }
+
     tablaGeneral();
     mostrarHistorial();
 

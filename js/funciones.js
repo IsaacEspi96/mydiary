@@ -254,6 +254,7 @@ function tablaGeneral() {
   })
     .done(function (respuesta) {
       if (respuesta.error) {
+        $("#caratulas").empty();
         mostrarError(respuesta.error);
         console.log(respuesta.error_tecnico);
       } else {
@@ -265,6 +266,8 @@ function tablaGeneral() {
       } // Fin else
     })
     .fail(function (jqXHR, textStatus, errorThrown) {
+      $("#caratulas").empty();
+      mostrarError("No se pudieron cargar los registros. Recarga la página.");
       console.log("Error AJAX:", textStatus);
       console.log("Error:", errorThrown);
       console.log("Respuesta del servidor:", jqXHR.responseText);
@@ -330,7 +333,9 @@ function tablaFavoritas() {
 function crearTablaPendientes(lista) {
   $("#tituloTabla").text(config.nombrePluralContenido + " Pendientes");
   let numPend = lista.length;
-  $("#numRegistros").text(numPend + " Registros");
+  $("#numRegistros").text(
+    numPend + (numPend == 1 ? " Registro" : " Registros"),
+  );
 
   if (lista.length == 0) {
     let vacio =
@@ -448,7 +453,9 @@ function datosVista() {
 
 function actualizarVista() {
   $("#botonesVista .botVista").removeClass("active");
-  $('#botonesVista .botVista[data-vista="' + vistaActual + '"]').addClass("active");
+  $('#botonesVista .botVista[data-vista="' + vistaActual + '"]').addClass(
+    "active",
+  );
 
   if (vistaActual == "caratulas") {
     $("#tablas").addClass("d-none");
@@ -469,7 +476,9 @@ function mostrarCaratulas() {
   datosCaratulas = datosVista();
   paginaCaratulas = 1;
 
-  $("#caratulas").html('<div id="cuadriculaCaratulas"></div><div id="paginadorCaratulas"></div>');
+  $("#caratulas").html(
+    '<div id="cuadriculaCaratulas"></div><div id="paginadorCaratulas"></div>',
+  );
 
   pintarCaratulas();
 } // Fin mostrarCaratulas()
@@ -622,7 +631,10 @@ function posterReducido(poster) {
 } // Fin posterReducido()
 
 function cerrarMenusCaratulas() {
-  $("#caratulas .tarjetaCaratula.menuAbierto").removeClass("menuAbierto").find(".caratulaToggle").attr("aria-expanded", "false");
+  $("#caratulas .tarjetaCaratula.menuAbierto")
+    .removeClass("menuAbierto")
+    .find(".caratulaToggle")
+    .attr("aria-expanded", "false");
 } // Fin cerrarMenusCaratulas()
 
 function htmlCaratula(dato) {
@@ -652,15 +664,27 @@ function htmlCaratula(dato) {
       iconos += '<i class="bi bi-journal-text" title="Tiene notas"></i>';
     }
 
-    debajo = '<div class="estrellasCaratula">' + transformarRatingTabla(dato[config.rating]) + '<div class="iconosCaratula">' + iconos + "</div></div>";
+    debajo =
+      '<div class="estrellasCaratula">' +
+      transformarRatingTabla(dato[config.rating]) +
+      '<div class="iconosCaratula">' +
+      iconos +
+      "</div></div>";
   }
 
   // Cada acción del panel lleva la clase que ya usan los handlers de la tabla (info, notas, eliminar...), así que funcionan sin cambios
   const accion = function (clase, texto, modal = "", extra = "") {
     return (
-      '<li class="accionCaratula ' + clase + '" role="menuitem" tabindex="0" data-id="' + id + '"' + extra +
+      '<li class="accionCaratula ' +
+      clase +
+      '" role="menuitem" tabindex="0" data-id="' +
+      id +
+      '"' +
+      extra +
       (modal ? ' data-bs-toggle="modal" data-bs-target="#' + modal + '"' : "") +
-      ">" + texto + "</li>"
+      ">" +
+      texto +
+      "</li>"
     );
   };
 
@@ -668,15 +692,32 @@ function htmlCaratula(dato) {
   let menu = '<li class="nombreMenuCaratula">' + nombre + "</li>";
 
   if (pendiente) {
-    menu += accion("agregarPendTabla " + config.color, "Agregar", "modalAgregar");
+    menu += accion(
+      "agregarPendTabla " + config.color,
+      "Agregar",
+      "modalAgregar",
+    );
     menu += accion("info", "Información", "modalPendiente");
     menu += accion("eliminar", "Eliminar", "modalEliminar");
   } else {
     menu += accion("info", "Información", "modalPendiente");
-    menu += accion("favCaratula", favorito ? "Quitar de favoritos" : "Añadir a favoritos", "", ' data-fav="' + (favorito ? 1 : 0) + '"');
-    menu += accion("notas", tieneNotas ? "Ver notas" : "Añadir notas", "modalNotas");
+    menu += accion(
+      "favCaratula",
+      favorito ? "Quitar de favoritos" : "Añadir a favoritos",
+      "",
+      ' data-fav="' + (favorito ? 1 : 0) + '"',
+    );
+    menu += accion(
+      "notas",
+      tieneNotas ? "Ver notas" : "Añadir notas",
+      "modalNotas",
+    );
     menu += accion("editarValoracion", "Editar Valoración", "modalEditar");
-    menu += accion("editarFecha", "Editar Fecha" + config.pluralFecha, "modalEditar");
+    menu += accion(
+      "editarFecha",
+      "Editar Fecha" + config.pluralFecha,
+      "modalEditar",
+    );
 
     if (config.editarEstado) {
       menu += accion("editarEstado", "Editar Estado", "modalEditar");
@@ -1691,7 +1732,7 @@ function cambiarFechaHora(n) {
 
 function actualizarNumero() {
   let total = window.tabla.getDataCount();
-  $("#numRegistros").text(total + " Registros");
+  $("#numRegistros").text(total + (total == 1 ? " Registro" : " Registros"));
 } // Fin actualizarNumero()
 
 function mostrarCargando(contenedor, texto = "Buscando...") {
