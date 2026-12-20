@@ -42,6 +42,7 @@ $tokenCSRF = generarTokenCSRF();
     <!-- js -->
     <script src="js/jquery-4.0.0.min.js"></script>
     <script src="js/comun.js"></script>
+    <script src="js/importar.js"></script>
     <script src="js/configContenido.js"></script>
     <script src="js/funciones.js"></script>
     <script src="js/contenido.js"></script>

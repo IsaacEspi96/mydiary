@@ -150,4 +150,34 @@ class Pelicula
         } // Fin else
     } // Fin comprobar()
 
+
+    // Busca en el catálogo las películas con ese nombre y año (la colación de la Base de Datos ignora mayúsculas y acentos). Se usa en la importación de Letterboxd
+    public function buscarPorNombreAno($nombre, $ano)
+    {
+
+        $conexion = conexionBD();
+
+        if (is_array($conexion)) {
+            return $conexion;
+        } else {
+            try {
+                $consulta = $conexion->prepare("SELECT idPelicula, idApi FROM peliculas WHERE nombrePelicula = :nombre AND anoPelicula = :ano");
+
+                $consulta->bindParam(':nombre', $nombre);
+                $consulta->bindParam(':ano', $ano);
+                $consulta->execute();
+
+                return $consulta->fetchAll(PDO::FETCH_ASSOC);
+            } catch (PDOException $error) {
+                $respuesta = [
+                    'error' => 'Ocurrió un error al buscar la película en el catálogo.',
+                    'error_tecnico' => $error
+                ];
+
+                $conexion = null;
+                return $respuesta;
+            }
+        } // Fin else
+    } // Fin buscarPorNombreAno()
+
 } // Fin clase Pelicula

@@ -46,6 +46,9 @@
                         </div>
                         <p id="mensajeExportar" class="small text-danger mb-3 d-none"></p>
 
+                        <p class="small text-uppercase opacity-75 mb-1"><i class="bi bi-upload"></i> Importar películas</p>
+                        <p class="small mb-3"><a href="#" id="abrirImportar">Desde Letterboxd (.zip)</a></p>
+
                         <button id="cerrarSesion" type="button" class="btn btn-danger">Cerrar Sesión</button>
                     </div>
                 </form>
@@ -53,3 +56,6 @@
         </div>
     </div>
 </div>
+
+
+<?php include __DIR__ . '/modalImportar.php'; ?>

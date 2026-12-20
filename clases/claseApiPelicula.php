@@ -61,6 +61,36 @@ class ApiPelicula
         return $resultado;
     } // Fin buscar()
 
+
+    // Busca películas por nombre y, si se indica, por año de estreno. Se usa en la importación de Letterboxd
+    public function buscarPorNombreAno($nombre, $ano = null)
+    {
+
+        $url = "https://api.themoviedb.org/3/search/movie?include_adult=false&query=" . urlencode($nombre);
+
+        if ($ano !== null) {
+            $url .= "&year=" . (int) $ano;
+        }
+
+        $respuesta = $this->peticion($url);
+
+        // Si peticion() devolvió un array, hubo un error de conexión
+        if (is_array($respuesta)) {
+            return $respuesta;
+        }
+
+        $resultado = json_decode($respuesta, true);
+
+        if (isset($resultado['status_code'])) {
+            return [
+                'error' => 'TMDB devolvió un error.',
+                'error_tecnico' => $resultado
+            ];
+        }
+
+        return $resultado['results'] ?? [];
+    } // Fin buscarPorNombreAno()
+
     public function detalles($idApi)
     {
 

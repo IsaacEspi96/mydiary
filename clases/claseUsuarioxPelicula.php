@@ -346,6 +346,38 @@ class UsuarioxPelicula
         } // Fin else
     } // Fin comprobar()
 
+
+    // Devuelve el registro de esta película para el usuario (su id y si está pendiente), o false si no lo tiene. Se usa en la importación de Letterboxd
+    public function buscarRegistro()
+    {
+
+        $conexion = conexionBD();
+
+        if (is_array($conexion)) {
+            return $conexion;
+        } else {
+            try {
+                $consulta = $conexion->prepare("SELECT idUsuarioPelicula, pendientePelicula FROM usuariosxpeliculas WHERE idPelicula = :idPelicula AND idUsuario = :idUsuario");
+
+                $consulta->bindParam(':idPelicula', $this->idPelicula);
+                $consulta->bindParam(':idUsuario', $this->idUsuario);
+                $consulta->execute();
+
+                $resultado = $consulta->fetch(PDO::FETCH_ASSOC);
+
+                return $resultado ? $resultado : false;
+            } catch (PDOException $error) {
+                $respuesta = [
+                    'error' => 'Ocurrió un error al comprobar si ya tienes la película.',
+                    'error_tecnico' => $error
+                ];
+
+                $conexion = null;
+                return $respuesta;
+            }
+        } // Fin else
+    } // Fin buscarRegistro()
+
     public function nombre()
     {
 
