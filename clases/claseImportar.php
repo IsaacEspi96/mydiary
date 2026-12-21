@@ -483,8 +483,7 @@ class Importar
     {
         $buscado = $this->normalizar($nombre);
 
-        $exactos = [];
-        $cercanos = [];
+        $parecidos = [];
         $mismoTitulo = [];
         $resto = [];
 
@@ -495,10 +494,9 @@ class Importar
             $original = $this->normalizar($resultado['original_title'] ?? '');
             $igual = $buscado !== '' && ($buscado === $titulo || $buscado === $original);
 
-            if ($igual && ($ano === null || $anoResultado === $ano)) {
-                $exactos[] = $resultado;
-            } elseif ($igual && $anoResultado !== null && abs($anoResultado - $ano) == 1) {
-                $cercanos[] = $resultado;
+            // Parecidos: mismo título y el mismo año o con un año de diferencia
+            if ($igual && ($ano === null || ($anoResultado !== null && abs($anoResultado - $ano) <= 1))) {
+                $parecidos[] = $resultado;
             } elseif ($igual) {
                 $mismoTitulo[] = $resultado;
             } else {
@@ -506,24 +504,38 @@ class Importar
             }
         }
 
-        // Un único título idéntico con el mismo año: es esa
-        if (count($exactos) == 1) {
-            return ['estado' => 'seguro', 'resultado' => $exactos[0], 'aviso' => null];
+        // Una única película parecida: es esa. Si el año no coincide exactamente o tiene muy pocas valoraciones lo dejamos anotado para revisar
+        if (count($parecidos) == 1) {
+            $unico = $parecidos[0];
+            $anoUnico = (int) substr($unico['release_date'] ?? '', 0, 4);
+
+            return [
+                'estado' => 'seguro',
+                'resultado' => $unico,
+                'aviso' => ($ano !== null && $anoUnico !== $ano) ? 'En Letterboxd es de ' . $ano . ' y en TMDB de ' . $anoUnico . '.' : null,
+                'pocosVotos' => ($unico['vote_count'] ?? 0) < 10
+            ];
         }
 
-        if (count($exactos) > 1) {
-            return ['estado' => 'elegir', 'candidatas' => $exactos, 'motivo' => 'Hay varias películas con ese nombre y ese año.'];
-        }
+        if (count($parecidos) > 1) {
+            // Si una tiene muchísimas más valoraciones que las demás, es casi seguro la que se busca
+            usort($parecidos, function ($a, $b) {
+                return ($b['vote_count'] ?? 0) <=> ($a['vote_count'] ?? 0);
+            });
 
-        // Un único título idéntico que difiere en un año: la aceptamos y lo dejamos anotado
-        if (count($cercanos) == 1) {
-            $anoCercano = (int) substr($cercanos[0]['release_date'], 0, 4);
+            $votosPrimera = $parecidos[0]['vote_count'] ?? 0;
+            $votosSegunda = $parecidos[1]['vote_count'] ?? 0;
 
-            return ['estado' => 'seguro', 'resultado' => $cercanos[0], 'aviso' => 'En Letterboxd es de ' . $ano . ' y en TMDB de ' . $anoCercano . '.'];
-        }
+            if ($votosPrimera >= 100 && $votosPrimera >= 5 * $votosSegunda) {
+                return [
+                    'estado' => 'seguro',
+                    'resultado' => $parecidos[0],
+                    'aviso' => 'Había varias películas con ese título y un año parecido: se eligió la que más valoraciones tiene en TMDB (' . $votosPrimera . ').',
+                    'pocosVotos' => false
+                ];
+            }
 
-        if (count($cercanos) > 1) {
-            return ['estado' => 'elegir', 'candidatas' => $cercanos, 'motivo' => 'Hay varias películas con ese nombre y un año de diferencia.'];
+            return ['estado' => 'elegir', 'candidatas' => $parecidos, 'motivo' => 'Hay varias películas con ese nombre y un año parecido.'];
         }
 
         $candidatas = array_slice(array_merge($mismoTitulo, $resto), 0, 5);
@@ -535,35 +547,34 @@ class Importar
         return ['estado' => 'elegir', 'candidatas' => $candidatas, 'motivo' => 'No hay ninguna coincidencia exacta con el nombre y el año.'];
     } // Fin evaluar()
 
-    // Busca la película en TMDB por nombre y año
+    // Busca la película en TMDB por nombre y año. Se busca con y sin año y se juntan los resultados, porque con el año a veces no sale la que buscamos (Letterboxd y TMDB no siempre coinciden en el año)
     private function buscarEnTmdb($nombre, $ano)
     {
         $api = new ApiPelicula();
 
-        $resultados = $this->buscarConReintento($api, $nombre, $ano);
+        $resultados = $this->buscarConReintento($api, $nombre, null);
 
         if (isset($resultados['error'])) {
             return ['estado' => 'reintentar', 'mensaje' => $resultados['error']];
         }
 
-        $evaluacion = $this->evaluar($resultados, $nombre, $ano);
+        if ($ano !== null) {
+            $conAno = $this->buscarConReintento($api, $nombre, $ano);
 
-        // Si con el año no hay una coincidencia segura probamos también sin año, porque Letterboxd y TMDB a veces no coinciden en el año
-        if ($ano !== null && $evaluacion['estado'] != 'seguro') {
-            $sinAno = $this->buscarConReintento($api, $nombre, null);
-
-            if (!isset($sinAno['error'])) {
-                $todos = [];
-
-                foreach (array_merge($resultados, $sinAno) as $resultado) {
-                    $todos[$resultado['id']] = $resultado;
-                }
-
-                $evaluacion = $this->evaluar(array_values($todos), $nombre, $ano);
+            if (isset($conAno['error'])) {
+                return ['estado' => 'reintentar', 'mensaje' => $conAno['error']];
             }
+
+            $todos = [];
+
+            foreach (array_merge($resultados, $conAno) as $resultado) {
+                $todos[$resultado['id']] = $resultado;
+            }
+
+            $resultados = array_values($todos);
         }
 
-        return $evaluacion;
+        return $this->evaluar($resultados, $nombre, $ano);
     } // Fin buscarEnTmdb()
 
     // Devuelve el id de la película en nuestra tabla peliculas y, si todavía no está, la añade con todos sus detalles
@@ -630,7 +641,7 @@ class Importar
     } // Fin obtenerIdPelicula()
 
     // Añade la película al usuario. Si ya la tenía no la toca, salvo que estuviera como pendiente y ahora llegue como vista
-    private function registrar($idPelicula, $item, $aviso)
+    private function registrar($idPelicula, $item)
     {
         $registro = new UsuarioxPelicula();
         $registro->idUsuario = $this->idUsuario;
@@ -675,14 +686,15 @@ class Importar
             return ['estado' => 'error', 'mensaje' => $id['error']];
         }
 
-        return ['estado' => 'importada', 'aviso' => $aviso];
+        return ['estado' => 'importada'];
     } // Fin registrar()
 
     // Importa una película que viene del zip: la busca (en nuestro catálogo o en TMDB), la añade al catálogo si hace falta y la registra al usuario
     public function procesar($item)
     {
         $idPelicula = null;
-        $aviso = null;
+        $elegida = null;
+        $motivos = [];
 
         // Si la película ya está en nuestro catálogo con ese nombre y año no hace falta preguntar a TMDB
         if ($item['ano'] !== null) {
@@ -717,8 +729,17 @@ class Importar
                 ];
             }
 
-            $aviso = $busqueda['aviso'];
-            $obtenida = $this->obtenerIdPelicula((int) $busqueda['resultado']['id']);
+            $elegida = $busqueda['resultado'];
+
+            if ($busqueda['aviso'] !== null) {
+                $motivos[] = $busqueda['aviso'];
+            }
+
+            if ($busqueda['pocosVotos']) {
+                $motivos[] = 'Tiene muy pocas valoraciones en TMDB: comprueba que es la película que viste.';
+            }
+
+            $obtenida = $this->obtenerIdPelicula((int) $elegida['id']);
 
             if (isset($obtenida['estado'])) {
                 return $obtenida;
@@ -727,7 +748,22 @@ class Importar
             $idPelicula = $obtenida['id'];
         }
 
-        return $this->registrar($idPelicula, $item, $aviso);
+        $resultado = $this->registrar($idPelicula, $item);
+
+        // Si se ha importado con alguna duda lo anotamos, para que el usuario pueda revisarla y cambiarla
+        if ($resultado['estado'] == 'importada' && !empty($motivos)) {
+            $resultado['revisar'] = [
+                'motivo' => implode(' ', $motivos),
+                'idPelicula' => $idPelicula,
+                'tmdb' => [
+                    'id' => (int) $elegida['id'],
+                    'titulo' => $elegida['title'] ?? '',
+                    'ano' => !empty($elegida['release_date']) ? (int) substr($elegida['release_date'], 0, 4) : null
+                ]
+            ];
+        }
+
+        return $resultado;
     } // Fin procesar()
 
     // Importa una película con el identificador de TMDB que ha elegido el usuario
@@ -739,7 +775,45 @@ class Importar
             return $obtenida;
         }
 
-        return $this->registrar($obtenida['id'], $item, null);
+        return $this->registrar($obtenida['id'], $item);
     } // Fin procesarElegida()
+
+    // Cambia una película importada que estaba mal por la que indica el usuario (con su número de TMDB). Primero se añade la nueva y solo entonces se quita la anterior
+    public function corregir($item, $idApi, $idPeliculaMal)
+    {
+        $obtenida = $this->obtenerIdPelicula((int) $idApi);
+
+        if (isset($obtenida['estado'])) {
+            return $obtenida;
+        }
+
+        // Si es la misma película no hay nada que cambiar
+        if ($obtenida['id'] == (int) $idPeliculaMal) {
+            return ['estado' => 'existente'];
+        }
+
+        $anterior = new UsuarioxPelicula();
+        $anterior->idUsuario = $this->idUsuario;
+        $anterior->idPelicula = (int) $idPeliculaMal;
+
+        $registroAnterior = $anterior->buscarRegistro();
+
+        if (isset($registroAnterior['error'])) {
+            return ['estado' => 'error', 'mensaje' => $registroAnterior['error']];
+        }
+
+        $resultado = $this->registrar($obtenida['id'], $item);
+
+        if ($registroAnterior && in_array($resultado['estado'], ['importada', 'actualizada', 'existente'], true)) {
+            $anterior->idUsuarioPelicula = $registroAnterior['idUsuarioPelicula'];
+            $eliminado = $anterior->eliminar();
+
+            if (isset($eliminado['error'])) {
+                return ['estado' => 'error', 'mensaje' => 'Se añadió la película correcta, pero no se pudo quitar la anterior.'];
+            }
+        }
+
+        return $resultado;
+    } // Fin corregir()
 
 } // Fin clase Importar

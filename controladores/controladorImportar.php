@@ -75,6 +75,28 @@ try {
             echo json_encode(['resultados' => $resultados], JSON_INVALID_UTF8_SUBSTITUTE);
             break;
 
+        case 'corregir':
+
+            $items = json_decode($_POST['items'] ?? '', true);
+
+            if (!is_array($items) || count($items) != 1 || !is_array($items[0])) {
+                echo json_encode(['error' => 'Los datos enviados no son válidos.']);
+                break;
+            }
+
+            $item = $items[0];
+            $limpio = $letterboxd->validarItem($item);
+            $idApi = isset($item['idApi']) ? (string) $item['idApi'] : '';
+            $idPeliculaMal = isset($item['idPeliculaMal']) ? (string) $item['idPeliculaMal'] : '';
+
+            if ($limpio === null || !ctype_digit($idApi) || (int) $idApi < 1 || !ctype_digit($idPeliculaMal) || (int) $idPeliculaMal < 1) {
+                echo json_encode(['resultados' => [['estado' => 'error', 'mensaje' => 'Los datos enviados no son válidos.']]]);
+                break;
+            }
+
+            echo json_encode(['resultados' => [$letterboxd->corregir($limpio, (int) $idApi, (int) $idPeliculaMal)]], JSON_INVALID_UTF8_SUBSTITUTE);
+            break;
+
         default:
             echo json_encode([
                 'error' => 'Orden no válida.'

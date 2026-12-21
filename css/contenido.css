@@ -1049,3 +1049,15 @@ input[type="text"] {
   .tabulator-col-title {
   padding-right: 14px;
 }
+
+/* Importar desde Letterboxd: cuadros de texto y selector de archivo, con el mismo aspecto en todas las páginas */
+.modalContent input.manualImport,
+.modalContent #archivoZip{
+	background-color: #ffffff;
+	color: #2e3141;
+	border: 1px solid #ced4da;
+}
+.modalContent input.manualImport::placeholder{
+	color: #6c757d;
+	opacity: 1;
+}
