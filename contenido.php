@@ -46,9 +46,12 @@ $tokenCSRF = generarTokenCSRF();
     <script src="js/configContenido.js"></script>
     <script src="js/funciones.js"></script>
     <script src="js/contenido.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js"></script>
+    <script src="js/estadisticas.js"></script>
     <!-- css -->
     <link rel="stylesheet" href="css/contenido.css" />
-	<link rel="stylesheet" href="css/perfil.css" />
+    <link rel="stylesheet" href="css/perfil.css" />
+    <link rel="stylesheet" href="css/estadisticas.css" />
     <!-- Favicon -->
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 </head>
@@ -89,6 +92,8 @@ $tokenCSRF = generarTokenCSRF();
                 <button type="button" id="botPendientes" class="mt-4">Pendientes</button>
 
                 <button type="button" id="botAgregarPend" data-bs-toggle="modal" data-bs-target="#modalPendiente">Agregar Pendiente</button>
+
+                <button type="button" id="botEstadisticas" data-tipo="<?php echo $tipo; ?>"><i class="bi bi-bar-chart-line"></i> Estadísticas</button>
 
             </div>
 
@@ -136,6 +141,7 @@ $tokenCSRF = generarTokenCSRF();
     <div id="mensajes"></div>
 
     <?php include __DIR__ . '/vistas/modalesContenido.php'; ?>
+    <?php include __DIR__ . '/vistas/modalesEstadisticas.php'; ?>
 
     <!-- Scripts -->
 

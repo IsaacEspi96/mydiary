@@ -50,35 +50,7 @@ $tokenCSRF = generarTokenCSRF();
 		</footer>
 	</div> <!-- Fin Contenido -->
 
-	<!-- Modal Estadísticas -->
-	<div class="modal fade" id="modalEstadisticas" tabindex="-1" aria-labelledby="estadisticasModalLabel" aria-hidden="true">
-		<div class="modal-dialog modal-xl modal-dialog-scrollable modal-dialog-centered">
-			<div class="modalContent modal-content">
-				<div class="modal-header">
-					<h1 class="modal-title fs-5" id="estadisticasModalLabel"></h1>
-					<button type="button" class="btn shadow-none ms-auto text-warning" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
-				</div>
-				<div class="modal-body" id="contenidoEstadisticas">
-				</div>
-			</div>
-		</div>
-	</div> <!-- Fin Modal Estadísticas -->
-
-
-	<!-- Modal Mi top 5 -->
-	<div class="modal fade" id="modalTop" tabindex="-1" aria-labelledby="topModalLabel" aria-hidden="true">
-		<div class="modal-dialog modal-dialog-centered">
-			<div class="modalContent modal-content">
-				<div class="modal-header">
-					<h1 class="modal-title fs-5" id="topModalLabel"></h1>
-					<button type="button" class="btn shadow-none ms-auto text-warning" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
-				</div>
-				<div class="modal-body">
-					<div class="contenedorTop" id="contenidoTop"></div>
-				</div>
-			</div>
-		</div>
-	</div> <!-- Fin Modal Mi top 5 -->
+	<?php include __DIR__ . '/vistas/modalesEstadisticas.php'; ?>
 
 	<!-- Scripts -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
