@@ -1615,6 +1615,11 @@ $(document).ready(function(){
 
     // Pulsar una carátula abre su panel de acciones
     $('#caratulas').on('click', '.caratulaToggle', function(event){
+        if($(event.target).closest('.notas').length){
+            cerrarMenusCaratulas();
+            return;
+        }
+
         const tarjeta = $(this).closest('.tarjetaCaratula');
         const estabaAbierta = tarjeta.hasClass('menuAbierto');
 

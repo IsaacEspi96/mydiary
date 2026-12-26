@@ -946,6 +946,15 @@ input[type="text"] {
   color: #ffffff;
 }
 
+.iconosCaratula .notas {
+  padding: 4px;
+  margin: -4px;
+  transition: transform 0.2s;
+}
+.iconosCaratula .notas:hover {
+  transform: scale(1.25);
+}
+
 /* Panel de acciones: tapa el póster y aparece con un fundido al pulsar la carátula */
 .menuCaratula {
   position: absolute;

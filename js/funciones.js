@@ -624,7 +624,10 @@ function htmlCaratula(dato) {
       iconos += '<i class="bi bi-heart-fill text-danger" title="Favorito"></i>';
     }
     if (tieneNotas) {
-      iconos += '<i class="bi bi-journal-text" title="Tiene notas"></i>';
+      iconos +=
+        '<i class="notas bi bi-journal-text" data-id="' +
+        id +
+        '" data-bs-toggle="modal" data-bs-target="#modalNotas" title="Ver notas"></i>';
     }
 
     debajo =
