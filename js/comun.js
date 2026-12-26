@@ -81,7 +81,7 @@ $(document).ready(function () {
     }
     const avatarAnterior = $("#avatarPerfil").attr("src");
     const imagen = URL.createObjectURL(archivo);
-    $("#avatarPerfil").attr("src", imagen);
+    $("#avatarPerfil, #avatarCabecera").attr("src", imagen);
     const datos = new FormData();
     datos.append("orden", "editarAvatar");
     datos.append("avatar", archivo);
@@ -96,9 +96,9 @@ $(document).ready(function () {
     }).done(function (respuesta) {
       if (respuesta.error) {
         console.log(respuesta.error);
-        $("#avatarPerfil").attr("src", avatarAnterior);
+        $("#avatarPerfil, #avatarCabecera").attr("src", avatarAnterior);
       } else {
-        $("#avatarPerfil").attr("src", respuesta.avatar + "?v=" + Date.now());
+        $("#avatarPerfil, #avatarCabecera").attr("src", respuesta.avatar + "?v=" + Date.now());
       } // Fin else
       URL.revokeObjectURL(imagen);
     }); //Fin ajax

@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../includes/vistas.php'; ?>
 <div id="cabecera">
 
     <!-- Header -->
@@ -5,7 +6,7 @@
         <h1 id="marcaCabecera" class="text-white"> <i class="bi bi-journal-medical"></i> <a href="index.php">MyDiary</a> </h1>
         <div id="tituloCabecera" aria-live="polite"><span id="tituloTabla"></span><span id="numRegistros"></span></div>
         <nav>
-            <a id="botPerfil" class="text-white" href="#" role="button" data-bs-toggle="modal" data-bs-target="#modalPerfil">Perfil <i class="bi bi-person-fill"></i></a>
+            <a id="botPerfil" class="text-white" href="#" role="button" data-bs-toggle="modal" data-bs-target="#modalPerfil">Perfil<img id="avatarCabecera" class="avatarCabecera" src="<?php echo avatarMostrar(); ?>" alt="" onerror="if(this.getAttribute('src')!=='images/noAvatar.jpg'){this.src='images/noAvatar.jpg'}"></a>
             <a id="botMenu" class="text-white" href="#" role="button" data-bs-toggle="modal" data-bs-target="#modalMenu">Menu</a>
         </nav>
     </header>

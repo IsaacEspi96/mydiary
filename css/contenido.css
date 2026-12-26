@@ -465,6 +465,21 @@ body {
   color: #e879f9 !important;
 }
 
+/* Avatar del usuario en el botón Perfil de la cabecera */
+#header nav #botPerfil {
+  display: inline-flex;
+  align-items: center;
+}
+#header nav .avatarCabecera {
+  width: 1.9em;
+  height: 1.9em;
+  margin-left: 0.6em;
+  border: solid 1px rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background-color: #2e3141;
+  object-fit: cover;
+}
+
 /* Oculta el header y el menú cuando el modal está activo */
 body.modal-open header,
 body.modal-open #header {
