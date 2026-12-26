@@ -1,77 +1,37 @@
-/* css/index.css */
+/* css/index.css
+   Portada (index.php) y página de estadísticas (estadisticas.php).
+   Basado en la plantilla Dimension de HTML5 UP (html5up.net), con licencia Creative Commons Attribution 3.0.
+
+   Secciones: reset · base · texto · listas · formularios · botones · iconos · estructura (wrapper) · cabecera de la portada · pie · ventanas de sesión · colores propios */
 
 @import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:300italic,600italic,300,600");
 
-/* RESET (de la plantilla) */
-
+/* ===== RESET ===== */
 html,
 body,
 div,
 span,
-applet,
-object,
-iframe,
 h1,
 p,
-blockquote,
-pre,
 a,
-abbr,
-acronym,
-address,
-big,
-cite,
-code,
-del,
-dfn,
 em,
 img,
-ins,
-kbd,
-q,
-s,
-samp,
 small,
-strike,
 strong,
-sub,
-sup,
-tt,
-var,
 b,
-u,
 i,
-center,
-dl,
-dt,
-dd,
-ol,
 ul,
 li,
-fieldset,
 form,
 label,
-legend,
 article,
-aside,
 canvas,
 details,
-embed,
-figure,
-figcaption,
 footer,
 header,
-hgroup,
-menu,
 nav,
-output,
-ruby,
 section,
-summary,
-time,
-mark,
-audio,
-video {
+summary {
   margin: 0;
   padding: 0;
   border: 0;
@@ -89,8 +49,7 @@ input::-moz-focus-inner {
   padding: 0;
 }
 
-/* BASE */
-
+/* ===== BASE ===== */
 html {
   box-sizing: border-box;
   font-size: 16pt;
@@ -149,8 +108,7 @@ body.is-preload *:after {
   }
 }
 
-/* TEXTO */
-
+/* ===== TEXTO ===== */
 a {
   transition:
     color 0.2s ease-in-out,
@@ -207,8 +165,18 @@ h2 {
   }
 }
 
-/* FORMULARIOS */
+/* ===== LISTAS ===== */
+ul {
+  list-style: disc;
+  margin: 0 0 2rem 0;
+  padding-left: 1em;
+}
 
+ul li {
+  padding-left: 0.5em;
+}
+
+/* ===== FORMULARIOS ===== */
 form {
   margin: 0 0 2rem 0;
 }
@@ -262,39 +230,7 @@ input[type="email"]:focus {
   box-shadow: 0 0 0 1px #ffffff;
 }
 
-/* LISTAS */
-
-ul {
-  list-style: disc;
-  margin: 0 0 2rem 0;
-  padding-left: 1em;
-}
-
-ul li {
-  padding-left: 0.5em;
-}
-
-/* ICONOS (solo el logo; los iconos son de Bootstrap Icons) */
-
-.icon {
-  text-decoration: none;
-  border-bottom: none;
-  position: relative;
-}
-
-.icon:before {
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-font-smoothing: antialiased;
-  display: inline-block;
-  font-style: normal;
-  font-variant: normal;
-  text-rendering: auto;
-  line-height: inherit;
-  text-transform: none !important;
-}
-
-/* BOTONES */
-
+/* ===== BOTONES ===== */
 button {
   appearance: none;
   transition:
@@ -328,8 +264,25 @@ button:active {
   background-color: rgba(255, 255, 255, 0.175);
 }
 
-/* WRAPPER */
+/* ===== ICONOS (solo el logo; los iconos son de Bootstrap Icons) ===== */
+.icon {
+  text-decoration: none;
+  border-bottom: none;
+  position: relative;
+}
 
+.icon:before {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  line-height: inherit;
+  text-transform: none !important;
+}
+
+/* ===== ESTRUCTURA: WRAPPER ===== */
 #wrapper {
   display: flex;
   flex-direction: column;
@@ -365,8 +318,7 @@ button:active {
   }
 }
 
-/* HEADER */
-
+/* ===== CABECERA DE LA PORTADA ===== */
 #header {
   display: flex;
   flex-direction: column;
@@ -454,6 +406,14 @@ button:active {
   line-height: 2;
 }
 
+/* Navegación: las categorías y los botones de Perfil / Estadísticas */
+#navStats,
+#navSesion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 #header nav ul {
   margin-bottom: 0;
   list-style: none;
@@ -486,7 +446,6 @@ button:active {
   letter-spacing: 0.2rem;
   font-size: 0.8rem;
   border-bottom: 0;
-  display: block;
   box-sizing: border-box;
   width: 100%;
   white-space: nowrap;
@@ -546,19 +505,13 @@ body.is-preload #header .content .inner {
   }
 }
 
-@media screen and (max-width: 480px) {
-  #header {
-    padding: 1.5rem 0;
-  }
-
-  #header .content .inner {
-    padding: 2.5rem 0;
-  }
-
+/* Con poco ancho la navegación se apila en vertical (si no, las cuatro categorías se salen de la pantalla) */
+@media screen and (max-width: 560px) {
   #header nav ul {
-    flex-direction: column;
+    grid-auto-flow: row;
+    width: 100%;
     min-width: 10rem;
-    max-width: 100%;
+    max-width: 22rem;
   }
 
   #header nav ul li {
@@ -574,12 +527,20 @@ body.is-preload #header .content .inner {
     height: 3rem;
     line-height: 3rem;
     min-width: 0;
-    width: 100%;
   }
 }
 
-/* FOOTER */
+@media screen and (max-width: 480px) {
+  #header {
+    padding: 1.5rem 0;
+  }
 
+  #header .content .inner {
+    padding: 2.5rem 0;
+  }
+}
+
+/* ===== PIE ===== */
 #footer {
   transition:
     transform 0.325s ease-in-out,
@@ -603,49 +564,25 @@ body.is-preload #footer {
   opacity: 0;
 }
 
-/* CSS PROPIO */
-
-.icon,
-#marca {
-  color: #e879f9 !important;
-}
-#botFormSesionConfirmar,
-#botFormRegistroConfirmar,
-#botFormNombreConfirmar {
-  background-color: #f4b942 !important;
-}
-#navStats,
-#navSesion {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-#navStats ul,
-#navSesion ul {
-  width: 75%;
-}
-#navStats ul li,
-#navSesion ul li {
-  width: 100%;
-}
-
+/* ===== VENTANAS DE SESIÓN Y REGISTRO ===== */
 .modalContent {
   background-color: #1b1f22;
   color: white;
 }
+
 .modalContent .form-control:focus {
   background-color: white;
   color: black;
 }
 
-/* Importar desde Letterboxd: cuadros de texto y selector de archivo, con el mismo aspecto en todas las páginas */
-.modalContent input.manualImport,
-.modalContent #archivoZip{
-	background-color: #ffffff;
-	color: #2e3141;
-	border: 1px solid #ced4da;
+#botFormSesionConfirmar,
+#botFormRegistroConfirmar,
+#botFormNombreConfirmar {
+  background-color: #f4b942 !important;
 }
-.modalContent input.manualImport::placeholder{
-	color: #6c757d;
-	opacity: 1;
+
+/* ===== COLORES PROPIOS ===== */
+.icon,
+#marca {
+  color: #e879f9 !important;
 }

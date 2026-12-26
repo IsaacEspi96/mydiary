@@ -63,7 +63,7 @@ $tokenCSRF = generarTokenCSRF();
     <main class="container-fluid">
         <div class="row">
 
-            <div class="col-12 col-md-2 d-flex flex-column align-items-center gap-2">
+            <div id="controles" class="col-12 col-md-2 d-flex flex-column align-items-center gap-2">
 
                 <div id="botonesVista">
                     <button type="button" class="botVista" data-vista="caratulas" title="Ver como carátulas" aria-label="Ver como carátulas"><i class="bi bi-grid-3x3-gap-fill"></i></button>

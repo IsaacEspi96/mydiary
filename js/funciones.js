@@ -60,7 +60,7 @@ function crearTabla(lista, texto) {
   });
 
   window.tabla.on("tableBuilt", function () {
-    if (vistaActual == "caratulas") {
+    if (vistaEfectiva() == "caratulas") {
       actualizarVista();
     }
   });
@@ -406,6 +406,16 @@ function tablaPendientes() {
 
 // VISTA DE CARÁTULAS
 
+// Pantalla estrecha (la misma anchura en la que Bootstrap apila las columnas): en ella solo hay carátulas
+function esMovil() {
+  return window.matchMedia("(max-width: 767.98px)").matches;
+} // Fin esMovil()
+
+// Vista que se muestra ahora: en móvil siempre carátulas, aunque en pantalla grande se haya elegido la tabla
+function vistaEfectiva() {
+  return esMovil() ? "caratulas" : vistaActual;
+} // Fin vistaEfectiva()
+
 function datosVista() {
   if (tablaActual == "pendientes") {
     return listaPendientes;
@@ -420,7 +430,7 @@ function actualizarVista() {
     "active",
   );
 
-  if (vistaActual == "caratulas") {
+  if (vistaEfectiva() == "caratulas") {
     $("#tablas").addClass("d-none");
     $("#caratulas").removeClass("d-none");
     mostrarCaratulas();
@@ -447,7 +457,7 @@ function mostrarCaratulas() {
 } // Fin mostrarCaratulas()
 
 function refrescarVista() {
-  if (vistaActual == "caratulas" && tablaActual != "pendientes") {
+  if (vistaEfectiva() == "caratulas" && tablaActual != "pendientes") {
     datosCaratulas = datosVista();
     pintarCaratulas();
   }
@@ -470,30 +480,47 @@ function pintarCaratulas() {
 
   // Primera carátula de la página actual, para no perder el sitio si cambia la distribución (al cambiar el tamaño de la ventana, por ejemplo)
   const primera = (paginaCaratulas - 1) * caratulasPorPagina;
+  const movil = esMovil();
 
-  // Medimos la altura real de una carátula pintando la primera
-  cuadricula
-    .css({
-      "grid-template-columns": "repeat(auto-fill, " + caratulasAncho + "px)",
-      gap: caratulasHueco + "px",
-    })
-    .html(htmlCaratula(datosCaratulas[0]));
+  let columnas;
+  let filas;
 
-  const altoTarjeta = cuadricula.find(".tarjetaCaratula").outerHeight();
+  if (movil) {
+    // En móvil las carátulas se reparten todo el ancho y cada página tiene siempre el mismo número de filas
+    columnas = Math.max(
+      2,
+      Math.floor(
+        (cuadricula.width() + caratulasHueco) /
+          (caratulasAnchoMinMovil + caratulasHueco),
+      ),
+    );
+    filas = caratulasFilasMovil;
+  } else {
+    // Medimos la altura real de una carátula pintando la primera
+    cuadricula
+      .css({
+        "grid-template-columns": "repeat(auto-fill, " + caratulasAncho + "px)",
+        gap: caratulasHueco + "px",
+      })
+      .html(htmlCaratula(datosCaratulas[0]));
 
-  // Columnas que caben a lo ancho
-  const ancho = cuadricula.width();
-  const columnas = Math.max(
-    1,
-    Math.floor((ancho + caratulasHueco) / (caratulasAncho + caratulasHueco)),
-  );
+    const altoTarjeta = cuadricula.find(".tarjetaCaratula").outerHeight();
 
-  // Filas que caben a lo alto: desde donde empieza la cuadrícula hasta abajo, dejando sitio al paginador
-  const libre = window.innerHeight - cuadricula.offset().top - caratulasReserva;
-  const filas = Math.max(
-    1,
-    Math.floor((libre + caratulasHueco) / (altoTarjeta + caratulasHueco)),
-  );
+    // Columnas que caben a lo ancho
+    const ancho = cuadricula.width();
+    columnas = Math.max(
+      1,
+      Math.floor((ancho + caratulasHueco) / (caratulasAncho + caratulasHueco)),
+    );
+
+    // Filas que caben a lo alto: desde donde empieza la cuadrícula hasta abajo, dejando sitio al paginador
+    const libre =
+      window.innerHeight - cuadricula.offset().top - caratulasReserva;
+    filas = Math.max(
+      1,
+      Math.floor((libre + caratulasHueco) / (altoTarjeta + caratulasHueco)),
+    );
+  }
 
   caratulasPorPagina = columnas * filas;
 
@@ -514,10 +541,15 @@ function pintarCaratulas() {
   }
 
   cuadricula
-    .css(
-      "grid-template-columns",
-      "repeat(" + columnas + ", " + caratulasAncho + "px)",
-    )
+    .css({
+      "grid-template-columns":
+        "repeat(" +
+        columnas +
+        ", " +
+        (movil ? "minmax(0, 1fr)" : caratulasAncho + "px") +
+        ")",
+      gap: caratulasHueco + "px",
+    })
     .html(html);
 
   pintarPaginadorCaratulas(totalPaginas);

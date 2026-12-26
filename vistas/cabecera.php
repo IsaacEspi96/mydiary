@@ -6,8 +6,8 @@
         <h1 id="marcaCabecera" class="text-white"> <i class="bi bi-journal-medical"></i> <a href="index.php">MyDiary</a> </h1>
         <div id="tituloCabecera" aria-live="polite"><span id="tituloTabla"></span><span id="numRegistros"></span></div>
         <nav>
-            <a id="botPerfil" class="text-white" href="#" role="button" data-bs-toggle="modal" data-bs-target="#modalPerfil">Perfil<img id="avatarCabecera" class="avatarCabecera" src="<?php echo avatarMostrar(); ?>" alt="" onerror="if(this.getAttribute('src')!=='images/noAvatar.jpg'){this.src='images/noAvatar.jpg'}"></a>
-            <a id="botMenu" class="text-white" href="#" role="button" data-bs-toggle="modal" data-bs-target="#modalMenu">Menu</a>
+            <a id="botPerfil" class="text-white" href="#" role="button" aria-label="Perfil" data-bs-toggle="modal" data-bs-target="#modalPerfil"><span class="textoBoton">Perfil</span><img id="avatarCabecera" class="avatarCabecera" src="<?php echo avatarMostrar(); ?>" alt="" onerror="if(this.getAttribute('src')!=='images/noAvatar.jpg'){this.src='images/noAvatar.jpg'}"></a>
+            <a id="botMenu" class="text-white" href="#" role="button" aria-label="Menú" data-bs-toggle="modal" data-bs-target="#modalMenu"><span class="textoBoton">Menu</span></a>
         </nav>
     </header>
 

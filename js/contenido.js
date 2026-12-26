@@ -23,6 +23,8 @@ var caratulasPorPagina = 1;
 const caratulasAncho = 150;
 const caratulasHueco = 10;
 const caratulasReserva = 50;
+const caratulasFilasMovil = 4;
+const caratulasAnchoMinMovil = 100;
 
 $(document).ready(function(){
 
@@ -1879,6 +1881,7 @@ $(document).ready(function(){
 
     // Reposicionar vistas
     let temporizadorRedimensionar;
+    let eraMovil = esMovil();
     window.addEventListener("resize", function(){
         if(window.tabla){
             window.tabla.redraw(true);
@@ -1886,7 +1889,14 @@ $(document).ready(function(){
 
         clearTimeout(temporizadorRedimensionar);
         temporizadorRedimensionar = setTimeout(function(){
-            if($('#cuadriculaCaratulas').length > 0){
+            // Al pasar de pantalla grande a móvil (o al revés) cambia la vista que se muestra
+            if(esMovil() != eraMovil){
+                eraMovil = esMovil();
+
+                if(window.tabla){
+                    actualizarVista();
+                }
+            }else if($('#cuadriculaCaratulas').length > 0){
                 pintarCaratulas();
             }
         }, 200);

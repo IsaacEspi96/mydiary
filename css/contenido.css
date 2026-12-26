@@ -1,17 +1,17 @@
-/* css/contenido.css */
+/* css/contenido.css
+   Páginas de contenido (contenido.php): películas, series, videojuegos y libros.
+   Basado en la plantilla Spectral de HTML5 UP (html5up.net), con licencia Creative Commons Attribution 3.0.
+
+   Secciones: reset y base · texto · botones · cabecera · ventana del menú · columnas laterales · tabla (Tabulator) · carátulas · ventanas (modales) · historial · colores de cada categoría · móvil */
 
 /* Fuente de títulos y botones */
 @import url("https://fonts.googleapis.com/css?family=Raleway:200,700");
 
-/* RESET (de la plantilla) */
-
+/* ===== RESET ===== */
 html,
 body,
 div,
 span,
-applet,
-object,
-iframe,
 h1,
 h2,
 h3,
@@ -19,66 +19,23 @@ h4,
 h5,
 h6,
 p,
-blockquote,
-pre,
 a,
-abbr,
-acronym,
-address,
-big,
-cite,
-code,
-del,
-dfn,
 em,
 img,
-ins,
-kbd,
-q,
-s,
-samp,
 small,
-strike,
 strong,
-sub,
-sup,
-tt,
-var,
 b,
-u,
 i,
-center,
-dl,
-dt,
-dd,
-ol,
 ul,
 li,
-fieldset,
 form,
 label,
-legend,
-caption,
-article,
-aside,
 canvas,
 details,
-embed,
-figure,
-figcaption,
-footer,
 header,
-hgroup,
-menu,
 nav,
-output,
-ruby,
 section,
-summary,
-time,
-mark,
-audio,
-video {
+summary {
   margin: 0;
   padding: 0;
   font-size: 100%;
@@ -97,8 +54,7 @@ textarea {
   appearance: none;
 }
 
-/* BASE */
-
+/* ===== BASE ===== */
 body {
   background-color: #2e3141;
   background-image:
@@ -108,6 +64,7 @@ body {
   background-attachment: fixed, fixed;
   background-position: center, center;
   line-height: 1;
+  padding-top: 6em;
   -webkit-text-size-adjust: none;
 }
 
@@ -129,6 +86,7 @@ body {
   }
 }
 
+/* ===== TEXTO ===== */
 a {
   transition:
     color 0.2s ease-in-out,
@@ -170,25 +128,6 @@ h6 {
   margin: 0 0 1em 0;
 }
 
-h1 a,
-h2 a,
-h3 a,
-h4 a,
-h5 a,
-h6 a {
-  text-decoration: none;
-  border-bottom: 0;
-}
-
-h1 span,
-h2 span,
-h3 span,
-h4 span,
-h5 span,
-h6 span {
-  font-weight: 200;
-}
-
 ul {
   list-style: disc;
   margin: 0 0 2em 0;
@@ -199,8 +138,11 @@ ul li {
   padding-left: 0.5em;
 }
 
-/* BOTONES */
+input[type="text"] {
+  color: #2e3141;
+}
 
+/* ===== BOTONES ===== */
 button {
   appearance: none;
   transition: background-color 0.2s ease-in-out;
@@ -236,16 +178,15 @@ button:disabled {
   opacity: 0.25;
 }
 
-@media screen and (max-width: 480px) {
-  button {
-    padding: 0;
-  }
+.fav,
+.notas,
+.botPuntos,
+.dropdown-item {
+  cursor: pointer;
 }
 
-/* CABECERA */
-
+/* ===== CABECERA ===== */
 #header {
-  transition: background-color 0.2s ease-in-out;
   background-color: rgba(53, 56, 73, 0.95);
   height: 3.5em;
   left: 0;
@@ -258,18 +199,16 @@ button:disabled {
 }
 
 #header h1 {
-  transition:
-    opacity 0.2s ease-in-out,
-    visibility 0.2s;
-  border-bottom: 0;
   font-size: 0.8em;
   margin-bottom: 0;
-  opacity: 1;
-  visibility: visible;
 }
 
 #header h1 a {
   border: 0;
+}
+
+#marcaCabecera {
+  color: #e879f9 !important;
 }
 
 #header nav {
@@ -295,6 +234,14 @@ button:disabled {
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
 }
 
+#header nav a:hover {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+#header nav a:active {
+  background-color: rgba(255, 255, 255, 0.075);
+}
+
 /* Icono de las tres rayas del botón Menu (Bootstrap Icons) */
 #header nav a#botMenu:before {
   content: "\f479";
@@ -307,61 +254,58 @@ button:disabled {
   line-height: inherit;
 }
 
-#header nav a:hover {
-  background-color: rgba(255, 255, 255, 0.025);
+/* Avatar del usuario en el botón Perfil */
+#header nav #botPerfil {
+  display: inline-flex;
+  align-items: center;
+}
+#header nav .avatarCabecera {
+  width: 1.9em;
+  height: 1.9em;
+  margin-left: 0.6em;
+  border: solid 1px rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background-color: #2e3141;
+  object-fit: cover;
 }
 
-#header nav a:active {
-  background-color: rgba(255, 255, 255, 0.075);
+/* Título de la sección y número de registros, en el centro de la cabecera */
+#tituloCabecera {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 30em);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: Raleway, Helvetica, sans-serif;
+  font-size: 1.05em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+}
+#numRegistros {
+  font-size: 0.9em;
+  opacity: 0.85;
+}
+#numRegistros:not(:empty)::before {
+  content: "·";
+  margin: 0 0.7em;
 }
 
-@media screen and (max-width: 736px) {
-  #header {
-    height: 2.75em;
-    line-height: 2.75em;
-  }
-
-  #header nav {
-    top: 0;
-    right: 0;
-    height: inherit;
-    line-height: inherit;
-  }
-
-  #header nav a {
-    height: inherit;
-    line-height: inherit;
-    box-shadow: none;
-    padding: 0 1em;
-    border-radius: 0;
-  }
-
-  #header nav a:hover,
-  #header nav a:active {
-    background-color: inherit;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  #header nav a {
-    width: 4em;
-    white-space: nowrap;
-    text-indent: 4em;
-  }
-
-  #header nav a#botMenu:before {
-    width: inherit;
-    position: absolute;
-    top: 0;
-    left: 0;
-    text-indent: 0;
-    text-align: right;
-    margin-left: 0;
-    padding-right: 1.25em;
+@media screen and (max-width: 800px) {
+  #tituloCabecera {
+    display: none;
   }
 }
 
-/* MENU: ventana con el mismo aspecto que la del Perfil */
+/* La cabecera desaparece mientras hay una ventana abierta */
+body.modal-open #header {
+  display: none !important;
+}
+
+/* ===== VENTANA DEL MENÚ (misma que la del Perfil) ===== */
 #modalMenu {
   font-family: "Source Sans Pro", sans-serif;
   font-size: 16px;
@@ -421,8 +365,6 @@ button:disabled {
   background-color: rgba(255, 255, 255, 0.075);
   color: #ffffff !important;
 }
-
-/* X para cerrar, la misma que la del Perfil */
 #modalMenu .menuCerrar {
   position: absolute;
   top: 8px;
@@ -455,110 +397,7 @@ button:disabled {
   outline-offset: 2px;
 }
 
-/*	CSS PROPIO	*/
-
-body {
-  padding-top: 6em;
-}
-
-#marcaCabecera {
-  color: #e879f9 !important;
-}
-
-/* Avatar del usuario en el botón Perfil de la cabecera */
-#header nav #botPerfil {
-  display: inline-flex;
-  align-items: center;
-}
-#header nav .avatarCabecera {
-  width: 1.9em;
-  height: 1.9em;
-  margin-left: 0.6em;
-  border: solid 1px rgba(255, 255, 255, 0.6);
-  border-radius: 50%;
-  background-color: #2e3141;
-  object-fit: cover;
-}
-
-/* Oculta el header y el menú cuando el modal está activo */
-body.modal-open header,
-body.modal-open #header {
-  display: none !important;
-}
-
-.modalContent {
-  /*background: #4c5c96;*/
-  /*background: #1b1f22 !important;*/
-  /*background: rgba(46, 49, 65) !important;*/
-  background: rgba(53, 56, 73) !important;
-  color: white;
-}
-
-.estrella {
-  cursor: pointer;
-  transition:
-    transform 0.2s,
-    color 0.2s;
-}
-
-.estrella:hover {
-  transform: scale(1.3);
-}
-
-.estrella {
-  position: relative;
-}
-
-/* Esto hace que una celda no se traspase si es muy larga,
-sino que crea dos filas */
-.tabulator-cell.expandirCelda {
-  white-space: normal !important;
-}
-
-/* Título de la sección y número de registros, en el centro de la cabecera */
-#tituloCabecera {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: calc(100% - 30em);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: Raleway, Helvetica, sans-serif;
-  font-size: 1.05em;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #ffffff;
-}
-#numRegistros {
-  font-size: 0.9em;
-  opacity: 0.85;
-}
-#numRegistros:not(:empty)::before {
-  content: "·";
-  margin: 0 0.7em;
-}
-
-@media screen and (max-width: 800px) {
-  #tituloCabecera {
-    display: none;
-  }
-}
-
-.tresPuntos {
-  top: 50%;
-  right: 0.5rem;
-  margin-top: -0.8rem;
-}
-.botPuntos {
-  position: relative;
-}
-.menuTabla {
-  background-color: #2e3141;
-  position: absolute;
-  z-index: 2000 !important;
-}
+/* ===== COLUMNAS LATERALES: BUSCADOR, BOTONES DE VISTA Y FILTROS ===== */
 #cajaBusqueda,
 #botonBuscar {
   height: 25px !important;
@@ -578,243 +417,30 @@ sino que crea dos filas */
   font-size: 0.8rem;
 }
 
-.menuTabla li {
-  color: white;
-
-  cursor: pointer;
-}
-.menuTabla li:hover {
-  background-color: #45558d;
-  color: white;
-}
-
-input[type="text"] {
-  color: #2e3141;
-}
-
-.card-body {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#tablas {
-  width: 100%;
-}
-
-/* Forzamos que la tabla no cambie de tamaño total */
-#tablas .tabulator {
-  color: black;
-  width: 100% !important;
-  max-width: 850px; /* Ancho fijo para el contenedor */
-  table-layout: fixed !important; /* IMPORTANTE: Respeta los anchos de columna */
-  margin: 0 auto;
-  overflow: visible !important;
-}
-
-/* Ajuste para que el texto largo no rompa la tabla */
-.tabulator-row {
-  word-wrap: break-word;
-  text-overflow: ellipsis; /* Si el nombre es larguísimo pone "..." */
-  overflow: visible !important;
-}
-.tabulator .tabulator-footer .tabulator-page {
-  background: rgba(46, 49, 65, 0.8);
-  color: white;
-  border: 1px solid #2e3141;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
-  height: 35px;
-  line-height: 35px; /* Centra el texto verticalmente */
-  padding: 0 10px;
-  font-size: 0.9rem;
-}
-.tabulator .tabulator-footer .tabulator-page.active {
-  background: #ffc107;
-  color: white;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
-  height: 35px;
-  line-height: 35px; /* Centra el texto verticalmente */
-  padding: 0 10px;
-  font-size: 0.9rem;
-}
-.tabulator .tabulator-footer .tabulator-page:hover {
-  background: rgba(46, 49, 65, 0.8);
-  color: white;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
-  height: 35px;
-  line-height: 35px; /* Centra el texto verticalmente */
-  padding: 0 10px;
-  font-size: 0.9rem;
-}
-.tabulator .tabulator-footer .tabulator-page.active:hover {
-  background: #ffc107;
-  color: white;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
-  height: 35px;
-  line-height: 35px; /* Centra el texto verticalmente */
-  padding: 0 10px;
-  font-size: 0.9rem;
-}
-.tabulator .tabulator-footer .tabulator-page:disabled {
-  background: rgba(46, 49, 65, 0.8);
-  color: white;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
-  height: 35px;
-  line-height: 35px; /* Centra el texto verticalmente */
-  padding: 0 10px;
-  font-size: 0.9rem;
-}
-
-.tabulator .tabulator-footer select {
-  background: rgba(46, 49, 65, 0.8);
-  color: white;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
-  height: 35px;
-  line-height: 35px; /* Centra el texto verticalmente */
-  padding: 0 10px;
-  font-size: 0.9rem;
-}
-
-.tabulator .tabulator-cell {
-  overflow: visible !important;
-}
-
-.tabulator .tabulator-col-title {
-  white-space: normal;
-  line-height: 1.2;
-}
-
-.tabulator-tableholder {
-  overflow: visible !important;
-}
-
-.tabulator {
-  overflow: visible !important;
-}
-
-/* Alinear verticalmente la celda del nombre */
-
-.tabulator-cell.nombreTabla > div {
-  position: relative;
-  height: 100%;
-}
-.tabulator-cell.nombreTabla > div > .text-center {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  transform: translateY(-50%);
-}
-
-/* Separacion de botones inferiores de la tabla */
-/* Separación entre Anterior y los números */
-.tabulator .tabulator-page[data-page="prev"] {
-  margin-right: 0.75rem;
-}
-
-/* Separación entre los números y Siguiente */
-.tabulator .tabulator-page[data-page="next"] {
-  margin-left: 0.75rem;
-}
-/* Separación entre Primera y Filas */
-.tabulator .tabulator-page[data-page="first"] {
-  margin-left: 1.5rem;
-}
-
-.tabulator-pages {
-  display: inline-flex;
-  justify-content: center;
-  width: 250px; /* ajusta a tu gusto */
-}
-
-.tabulator-pages .tabulator-page {
-  width: 36px;
-  min-width: 36px;
+/* Botones para cambiar entre la vista de carátulas y la de tabla */
+.botVista {
+  width: 2.1rem;
+  height: 1.9rem;
   padding: 0;
-}
-
-.tabulator .tabulator-row.tabulator-selectable {
-  cursor: default;
-}
-
-.fav,
-.notas,
-.botPuntos,
-.dropdown-item {
-  cursor: pointer;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .tabulator .tabulator-footer .tabulator-page:not(.disabled):hover {
-    background: rgba(46, 49, 65, 0.8) !important;
-    border-color: #2e3141 !important;
-    color: white !important;
-  }
-}
-
-/* Modal Buscar Api */
-.resultadoApi,
-.temporadaOpcion,
-.episodioOpcion,
-.serieCompleta,
-.temporadaCompleta {
-  cursor: pointer;
-  border-radius: 10px;
-  padding: 10px;
-  transition: 0.2s;
-}
-.resultadoApi:hover,
-.temporadaOpcion:hover,
-.episodioOpcion:hover,
-.serieCompleta:hover,
-.temporadaCompleta:hover {
-  transform: scale(1.1);
-}
-.serieCompleta,
-.temporadaCompleta {
-  border: 1px solid;
-}
-.resultadoApi.principal {
-  text-align: center;
-  margin: auto;
-  width: 50%;
-}
-.resultadoApi.principal img {
-  width: 180px;
-  height: 270px;
-  object-fit: cover;
-}
-.resultadoApi.secundario img {
-  width: 80px;
-  height: 120px;
-  object-fit: cover;
-}
-.resultadoApi.secundario {
+  line-height: 1.9rem;
   font-size: 0.85rem;
+  opacity: 0.7;
+}
+.botVista:hover,
+.botVista.active {
+  opacity: 1;
+}
+.botVista.active {
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5);
 }
 
-#mensajes {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10000 !important;
-  width: 400px;
-  max-width: 90%;
+/* Botones de Series, Temporadas y Episodios */
+.botonSerie.active {
+  border-color: #ff8a3d;
 }
 
-#contenidoAgregar {
-  max-height: 60vh;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-#contenidoAgregarPend {
-  max-height: 65vh;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-/* Historial */
-
+/* ===== HISTORIAL ===== */
 .tarjetaHistorial {
   background-color: rgba(46, 49, 65);
 }
@@ -841,67 +467,153 @@ input[type="text"] {
   line-height: 1 !important;
 }
 
-/* Colores */
-
-.colorPelicula {
-  color: #ffd700 !important;
-}
-.tablaPelicula .tabulator-page.active,
-.tablaPelicula .tabulator-page.active:hover,
-.colorPeliculaBoton {
-  background-color: #ffd700 !important;
+/* ===== TABLA (Tabulator) ===== */
+#tablas {
+  width: 100%;
 }
 
-.colorSerie {
-  color: #ff8a3d !important;
-}
-.tablaSerie .tabulator-page.active,
-.tablaSerie .tabulator-page.active:hover,
-.colorSerieBoton {
-  background-color: #ff8a3d !important;
-}
-
-.colorJuego {
-  color: #a3e635 !important;
-}
-.tablaJuego .tabulator-page.active,
-.tablaJuego .tabulator-page.active:hover,
-.colorJuegoBoton {
-  background-color: #a3e635 !important;
+#tablas .tabulator {
+  color: black;
+  width: 100% !important;
+  max-width: 850px;
+  margin: 0 auto;
+  overflow: visible !important;
 }
 
-.colorLibro {
-  color: #20b8d8 !important;
-}
-.tablaLibro .tabulator-page.active,
-.tablaLibro .tabulator-page.active:hover,
-.colorLibroBoton {
-  background-color: #20b8d8 !important;
+.tabulator {
+  overflow: visible !important;
 }
 
-.botonSerie.active {
-  border-color: #ff8a3d;
+.tabulator-tableholder {
+  overflow: visible !important;
 }
 
-/* Vista de carátulas */
-
-.botVista {
-  width: 2.1rem;
-  height: 1.9rem;
-  padding: 0;
-  line-height: 1.9rem;
-  font-size: 0.85rem;
-  opacity: 0.7;
-}
-.botVista:hover,
-.botVista.active {
-  opacity: 1;
-}
-.botVista.active {
-  background-color: rgba(255, 255, 255, 0.15);
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+.tabulator-row {
+  word-wrap: break-word;
+  overflow: visible !important;
 }
 
+.tabulator .tabulator-row.tabulator-selectable {
+  cursor: default;
+}
+
+.tabulator .tabulator-cell {
+  overflow: visible !important;
+}
+
+.tabulator .tabulator-col-title {
+  white-space: normal;
+  line-height: 1.2;
+}
+
+/* Una celda no se traspasa si es muy larga, sino que crea dos filas */
+.tabulator-cell.expandirCelda {
+  white-space: normal !important;
+}
+
+/* Celda del nombre: alineada en vertical */
+.tabulator-cell.nombreTabla > div {
+  position: relative;
+  height: 100%;
+}
+.tabulator-cell.nombreTabla > div > .text-center {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+}
+
+/* Menú de los tres puntos de cada fila */
+.tresPuntos {
+  top: 50%;
+  right: 0.5rem;
+  margin-top: -0.8rem;
+}
+.botPuntos {
+  position: relative;
+}
+.menuTabla {
+  background-color: #2e3141;
+  position: absolute;
+  z-index: 2000 !important;
+}
+.menuTabla li {
+  color: white;
+  cursor: pointer;
+}
+.menuTabla li:hover {
+  background-color: #45558d;
+  color: white;
+}
+
+/* Tarjetas de la lista de pendientes y del historial */
+.card-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Paginador */
+.tabulator .tabulator-footer .tabulator-page,
+.tabulator .tabulator-footer .tabulator-page:hover,
+.tabulator .tabulator-footer .tabulator-page:disabled {
+  background: rgba(46, 49, 65, 0.8);
+  color: white;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
+  height: 35px;
+  line-height: 35px; /* Centra el texto verticalmente */
+  padding: 0 10px;
+  font-size: 0.9rem;
+}
+.tabulator .tabulator-footer .tabulator-page {
+  border: 1px solid #2e3141;
+}
+.tabulator .tabulator-footer .tabulator-page.active,
+.tabulator .tabulator-footer .tabulator-page.active:hover {
+  background: #ffc107;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tabulator .tabulator-footer .tabulator-page:not(.disabled):hover {
+    background: rgba(46, 49, 65, 0.8) !important;
+    border-color: #2e3141 !important;
+    color: white !important;
+  }
+}
+
+.tabulator .tabulator-footer select {
+  background: rgba(46, 49, 65, 0.8);
+  color: white;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
+  height: 35px;
+  line-height: 35px;
+  padding: 0 10px;
+  font-size: 0.9rem;
+}
+
+/* Separación de los botones del paginador */
+.tabulator .tabulator-page[data-page="prev"] {
+  margin-right: 0.75rem;
+}
+.tabulator .tabulator-page[data-page="next"] {
+  margin-left: 0.75rem;
+}
+.tabulator .tabulator-page[data-page="first"] {
+  margin-left: 1.5rem;
+}
+
+.tabulator-pages {
+  display: inline-flex;
+  justify-content: center;
+  width: 250px;
+}
+.tabulator-pages .tabulator-page {
+  width: 36px;
+  min-width: 36px;
+}
+
+/* ===== CARÁTULAS ===== */
 /* Cuadrícula: las columnas y el hueco los pone el JavaScript según el tamaño de la ventana */
 #cuadriculaCaratulas {
   display: grid;
@@ -914,8 +626,10 @@ input[type="text"] {
   text-align: center;
   transition: transform 0.2s;
 }
-.tarjetaCaratula:hover {
-  transform: scale(1.05);
+@media (hover: hover) {
+  .tarjetaCaratula:hover {
+    transform: scale(1.05);
+  }
 }
 .tarjetaCaratula:hover,
 .tarjetaCaratula.menuAbierto {
@@ -960,7 +674,6 @@ input[type="text"] {
   font-size: 0.7rem;
   color: #ffffff;
 }
-
 .iconosCaratula .notas {
   padding: 4px;
   margin: -4px;
@@ -1050,22 +763,298 @@ input[type="text"] {
   background-color: rgba(46, 49, 65, 0.8);
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.125);
 }
-#tablas
-  .tabulator
-  .tabulator-header
-  .tabulator-col.tabulator-sortable
-  .tabulator-col-title {
-  padding-right: 14px;
+
+/* ===== VENTANAS (MODALES) ===== */
+.modalContent {
+  background: rgba(53, 56, 73) !important;
+  color: white;
 }
 
-/* Importar desde Letterboxd: cuadros de texto y selector de archivo, con el mismo aspecto en todas las páginas */
-.modalContent input.manualImport,
-.modalContent #archivoZip {
-  background-color: #ffffff;
-  color: #2e3141;
-  border: 1px solid #ced4da;
+/* Estrellas de los formularios */
+.estrella {
+  position: relative;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    color 0.2s;
 }
-.modalContent input.manualImport::placeholder {
-  color: #6c757d;
-  opacity: 1;
+.estrella:hover {
+  transform: scale(1.3);
+}
+
+/* Buscar en la API: resultados, temporadas y episodios */
+.resultadoApi,
+.temporadaOpcion,
+.episodioOpcion,
+.serieCompleta,
+.temporadaCompleta {
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 10px;
+  transition: 0.2s;
+}
+.resultadoApi:hover,
+.temporadaOpcion:hover,
+.episodioOpcion:hover,
+.serieCompleta:hover,
+.temporadaCompleta:hover {
+  transform: scale(1.1);
+}
+.serieCompleta,
+.temporadaCompleta {
+  border: 1px solid;
+}
+.resultadoApi.principal {
+  text-align: center;
+  margin: auto;
+  width: 50%;
+}
+.resultadoApi.principal img {
+  width: 180px;
+  height: 270px;
+  object-fit: cover;
+}
+.resultadoApi.secundario img {
+  width: 80px;
+  height: 120px;
+  object-fit: cover;
+}
+.resultadoApi.secundario {
+  font-size: 0.85rem;
+}
+
+/* Contenido de las ventanas de agregar: scroll interno */
+#contenidoAgregar {
+  max-height: 60vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+#contenidoAgregarPend {
+  max-height: 65vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Avisos de éxito y error */
+#mensajes {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000 !important;
+  width: 400px;
+  max-width: 90%;
+}
+
+/* ===== COLORES DE CADA CATEGORÍA ===== */
+.colorPelicula {
+  color: #ffd700 !important;
+}
+.tablaPelicula .tabulator-page.active,
+.tablaPelicula .tabulator-page.active:hover,
+.colorPeliculaBoton {
+  background-color: #ffd700 !important;
+}
+
+.colorSerie {
+  color: #ff8a3d !important;
+}
+.tablaSerie .tabulator-page.active,
+.tablaSerie .tabulator-page.active:hover,
+.colorSerieBoton {
+  background-color: #ff8a3d !important;
+}
+
+.colorJuego {
+  color: #a3e635 !important;
+}
+.tablaJuego .tabulator-page.active,
+.tablaJuego .tabulator-page.active:hover,
+.colorJuegoBoton {
+  background-color: #a3e635 !important;
+}
+
+.colorLibro {
+  color: #20b8d8 !important;
+}
+.tablaLibro .tabulator-page.active,
+.tablaLibro .tabulator-page.active:hover,
+.colorLibroBoton {
+  background-color: #20b8d8 !important;
+}
+
+/* ===== MÓVIL (menos de 768 px, donde Bootstrap apila las columnas) =====
+   Todo lo que cambia va aquí, para que a tamaño normal no se vea afectado nada.
+   Bootstrap marca sus utilidades (flex-column, mt-4, gap-4...) con !important, por eso aquí hace falta también */
+@media screen and (max-width: 767.98px) {
+  /* Página */
+  body {
+    padding-top: 4.25em;
+    overflow-x: hidden;
+  }
+  main .row > .col-md-8 {
+    margin-top: 0.75rem;
+  }
+
+  /* Cabecera: icono de MyDiary, título y recuento, y a la derecha solo el avatar y el icono del menú */
+  #header {
+    height: 2.75em;
+    line-height: 2.75em;
+    padding: 0 0.75em;
+  }
+  #header h1 {
+    font-size: 1.1em;
+  }
+  #marcaCabecera a {
+    display: none;
+  }
+  #tituloCabecera {
+    display: block;
+    left: 2.8em;
+    right: 7.6em;
+    max-width: none;
+    transform: none;
+    font-size: 0.8em;
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+  #header nav {
+    top: 0;
+    right: 0;
+    height: inherit;
+    line-height: inherit;
+  }
+  #header nav a {
+    height: inherit;
+    line-height: inherit;
+    padding: 0 0.9em;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  #header nav a:hover,
+  #header nav a:active {
+    background-color: inherit;
+  }
+  #header nav .textoBoton {
+    display: none;
+  }
+  #header nav .avatarCabecera {
+    width: 1.7rem;
+    height: 1.7rem;
+    margin-left: 0;
+  }
+  #header nav a#botMenu:before {
+    float: none;
+    margin-left: 0;
+    font-size: 1.15rem;
+  }
+
+  /* Columna de controles: filas compactas que se parten (el cambio de vista no hace falta: solo hay carátulas) */
+  #controles {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem !important;
+  }
+  #controles > * {
+    margin-top: 0 !important;
+  }
+  #botonesVista {
+    display: none;
+  }
+  #controles #capaHistorial,
+  #controles search {
+    flex: 1 1 100%;
+  }
+  #controles search {
+    display: flex;
+    justify-content: center;
+  }
+  #controles #buscarForm {
+    margin-top: 0 !important;
+    width: 100%;
+    justify-content: center;
+  }
+  #controles search .input-group {
+    width: 100% !important;
+    max-width: 320px;
+  }
+  #controles > button {
+    flex: 1 1 40%;
+    height: 2.75em;
+    padding: 0 0.5em;
+    font-size: 0.7em;
+    letter-spacing: 0.05em;
+  }
+
+  /* Series, Temporadas y Episodios */
+  #nuevosBotones .botonSerie {
+    height: 2.75em;
+    padding: 0 0.25em;
+    font-size: 0.65em;
+    letter-spacing: 0.05em;
+  }
+
+  /* Carátulas más pequeñas y con sus iconos más juntos */
+  .estrellasCaratula {
+    height: 1rem;
+    font-size: 0.65rem;
+  }
+  .iconosCaratula {
+    left: calc(50% + 1.65rem + 3px);
+    font-size: 0.6rem;
+  }
+  .nombreMenuCaratula {
+    font-size: 0.85rem;
+  }
+  .accionCaratula {
+    font-size: 0.65rem;
+  }
+  #paginadorCaratulas {
+    gap: 4px;
+  }
+  .paginaCaratulas {
+    min-width: 30px;
+    height: 32px;
+    padding: 0 6px;
+    line-height: 32px;
+    font-size: 0.8rem;
+  }
+
+  /* Filtros por valoración: los botones fluyen en filas, sin las parejas de la versión de escritorio */
+  #botones {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem !important;
+    margin-top: 1rem;
+    padding-bottom: 1.5rem;
+  }
+  #botones > div {
+    display: contents !important;
+  }
+  #botones > h1 {
+    flex: 0 0 100%;
+    margin: 0;
+    font-size: 0.85em;
+  }
+  #botones .botEstrella {
+    height: 2.4em;
+    padding: 0 0.6em;
+    font-size: 0.6em;
+  }
+  #botones > #botTodos {
+    flex: 1 1 100%;
+    margin-top: 0 !important;
+    height: 2.75em;
+    font-size: 0.7em;
+  }
+
+  /* Ventanas */
+  .modal .border-end {
+    border-right: 0 !important;
+  }
+  .resultadoApi.principal {
+    width: 70%;
+  }
 }

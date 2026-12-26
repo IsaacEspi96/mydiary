@@ -1,5 +1,12 @@
+/* css/perfil.css
+   Ventanas de Perfil e Importar desde Letterboxd. Las cargan index.php y las páginas de contenido, y se ven igual en las dos.
+   Todas las reglas van limitadas a su ventana y con medidas en px, para que no dependan del tamaño de letra de cada página ni de sus reglas generales.
+
+   Secciones: Perfil (recuadro · cerrar · avatar · nombre · estadísticas · secciones · cerrar sesión · foco) · Importar desde Letterboxd · Móvil */
+
 @import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,600");
 
+/* ===== PERFIL: RECUADRO ===== */
 #modalPerfil {
   font-family: "Source Sans Pro", sans-serif;
   font-size: 16px;
@@ -7,8 +14,6 @@
   line-height: 1.5;
   color: #ffffff;
 }
-
-/* Recuadro */
 #modalPerfil .modal-dialog {
   max-width: 380px;
 }
@@ -24,7 +29,35 @@
   text-align: center;
 }
 
-/* Avatar y botón del lápiz */
+/* ===== PERFIL: X PARA CERRAR (morado de index.php) ===== */
+#modalPerfil .perfilCerrar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background-color: transparent;
+  box-shadow: none;
+  color: #e879f9 !important;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+}
+#modalPerfil .perfilCerrar:hover {
+  background-color: rgba(232, 121, 249, 0.15);
+}
+
+/* ===== PERFIL: AVATAR Y BOTÓN DEL LÁPIZ ===== */
 #modalPerfil .perfilAvatar {
   position: relative;
   display: inline-block;
@@ -65,7 +98,7 @@
   border-color: #e879f9;
 }
 
-/* Nombre */
+/* ===== PERFIL: NOMBRE (se ve como texto y al pulsarlo se convierte en un cuadro de texto) ===== */
 #modalPerfil .perfilNombre {
   margin: 0 0 18px 0;
   font-family: "Source Sans Pro", sans-serif;
@@ -76,105 +109,6 @@
   text-transform: none;
   overflow-wrap: anywhere;
 }
-
-/* Botón de estadísticas */
-#modalPerfil .perfilBoton {
-  display: inline-block;
-  height: 40px;
-  padding: 0 22px;
-  line-height: 38px;
-  border: solid 1px #e879f9;
-  border-radius: 4px;
-  font-size: 13px;
-  font-weight: 300;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  transition: background-color 0.2s ease-in-out;
-}
-#modalPerfil .perfilBoton:hover,
-#modalPerfil .perfilBoton:focus-visible {
-  background-color: #e879f9;
-}
-
-/* Secciones (descargar e importar) */
-#modalPerfil .perfilSeccion {
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: solid 1px rgba(255, 255, 255, 0.2);
-}
-#modalPerfil .perfilTitulo {
-  margin: 0 0 10px 0;
-  font-family: "Source Sans Pro", sans-serif;
-  font-size: 12px;
-  font-weight: 300;
-  letter-spacing: 3px;
-  line-height: 1.4;
-  text-transform: uppercase;
-  color: #ffffff;
-  opacity: 0.75;
-}
-#modalPerfil .perfilTitulo i {
-  margin-right: 6px;
-}
-#modalPerfil .perfilEnlaces {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-#modalPerfil .perfilEnlace {
-  display: inline-block;
-  padding: 4px 12px;
-  border: solid 1px rgba(255, 255, 255, 0.35);
-  border-radius: 4px;
-  color: #ffffff;
-  font-size: 14px;
-  line-height: 1.4;
-  transition:
-    background-color 0.2s ease-in-out,
-    border-color 0.2s ease-in-out;
-}
-#modalPerfil .perfilEnlace:hover,
-#modalPerfil .perfilEnlace:focus-visible {
-  border-color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.075);
-  color: #ffffff !important;
-}
-#modalPerfil .perfilError {
-  margin: 10px 0 0 0;
-  font-size: 13px;
-  color: #ff8a8a;
-}
-
-/* Cerrar sesión */
-#modalPerfil .perfilSalir {
-  margin-top: 26px;
-  height: 40px;
-  padding: 0 22px;
-  line-height: 38px;
-  border: solid 1px #dc3545;
-  border-radius: 4px;
-  background-color: transparent;
-  box-shadow: none;
-  font-family: "Source Sans Pro", sans-serif;
-  font-size: 13px;
-  font-weight: 300;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-#modalPerfil .perfilSalir:hover,
-#modalPerfil .perfilSalir:focus-visible {
-  background-color: #dc3545;
-}
-
-/* Foco visible con el teclado */
-#modalPerfil a:focus-visible,
-#modalPerfil button:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
-}
-
-/* Nombre editable: se ve como texto y, al pulsarlo, se convierte en un cuadro de texto con la misma letra */
 #modalPerfil .perfilNombreBoton {
   display: inline-flex;
   align-items: center;
@@ -236,34 +170,124 @@
 #modalPerfil .perfilNombreInput:disabled {
   opacity: 0.6;
 }
+
+/* ===== PERFIL: BOTÓN DE ESTADÍSTICAS ===== */
+#modalPerfil .perfilBoton {
+  display: inline-block;
+  height: 40px;
+  padding: 0 22px;
+  line-height: 38px;
+  border: solid 1px #e879f9;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease-in-out;
+}
+#modalPerfil .perfilBoton:hover,
+#modalPerfil .perfilBoton:focus-visible {
+  background-color: #e879f9;
+}
+
+/* ===== PERFIL: SECCIONES (descargar e importar) ===== */
+#modalPerfil .perfilSeccion {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: solid 1px rgba(255, 255, 255, 0.2);
+}
+#modalPerfil .perfilTitulo {
+  margin: 0 0 10px 0;
+  font-family: "Source Sans Pro", sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #ffffff;
+  opacity: 0.75;
+}
+#modalPerfil .perfilTitulo i {
+  margin-right: 6px;
+}
+#modalPerfil .perfilEnlaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+#modalPerfil .perfilEnlace {
+  display: inline-block;
+  padding: 4px 12px;
+  border: solid 1px rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.4;
+  transition:
+    background-color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out;
+}
+#modalPerfil .perfilEnlace:hover,
+#modalPerfil .perfilEnlace:focus-visible {
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.075);
+  color: #ffffff !important;
+}
+
+/* ===== PERFIL: MENSAJES DE ERROR ===== */
+#modalPerfil .perfilError {
+  margin: 10px 0 0 0;
+  font-size: 13px;
+  color: #ff8a8a;
+}
 #modalPerfil #mensajeNombre {
   margin: -10px 0 14px 0;
 }
 
-/* X para cerrar, en la esquina superior derecha, con el morado de index.php */
-#modalPerfil .perfilCerrar {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  margin: 0;
-  padding: 0;
-  border: 0;
+/* ===== PERFIL: CERRAR SESIÓN ===== */
+#modalPerfil .perfilSalir {
+  margin-top: 26px;
+  height: 40px;
+  padding: 0 22px;
+  line-height: 38px;
+  border: solid 1px #dc3545;
   border-radius: 4px;
   background-color: transparent;
   box-shadow: none;
-  color: #e879f9 !important;
-  cursor: pointer;
-  font-size: 16px;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
+  font-family: "Source Sans Pro", sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
-#modalPerfil .perfilCerrar:hover {
-  background-color: rgba(232, 121, 249, 0.15);
+#modalPerfil .perfilSalir:hover,
+#modalPerfil .perfilSalir:focus-visible {
+  background-color: #dc3545;
+}
+
+/* ===== PERFIL: FOCO VISIBLE CON EL TECLADO ===== */
+#modalPerfil a:focus-visible,
+#modalPerfil button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* ===== IMPORTAR DESDE LETTERBOXD: cuadros de texto y selector de archivo ===== */
+#modalImportar input.manualImport,
+#modalImportar #archivoZip {
+  background-color: #ffffff;
+  color: #2e3141;
+  border: 1px solid #ced4da;
+}
+#modalImportar input.manualImport::placeholder {
+  color: #6c757d;
+  opacity: 1;
+}
+
+/* ===== MÓVIL ===== */
+@media screen and (max-width: 420px) {
+  #modalPerfil .perfilCuerpo {
+    padding: 24px 18px 20px 18px;
+  }
 }
