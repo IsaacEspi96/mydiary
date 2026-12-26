@@ -65,7 +65,12 @@ $tokenCSRF = generarTokenCSRF();
 
             <div class="col-12 col-md-2 d-flex flex-column align-items-center gap-2">
 
-                <div id="capaHistorial" class="position-relative w-100">
+                <div id="botonesVista">
+                    <button type="button" class="botVista" data-vista="caratulas" title="Ver como carátulas" aria-label="Ver como carátulas"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+                    <button type="button" class="botVista" data-vista="tabla" title="Ver como tabla" aria-label="Ver como tabla"><i class="bi bi-table"></i></button>
+                </div>
+
+                <div id="capaHistorial" class="position-relative w-100 mt-2">
                     <button type="button" id="botHistorial" class="btn w-100 py-0" data-bs-toggle="collapse" data-bs-target="#panelHistorial"> Historial </button>
 
                     <div id="panelHistorial" class="collapse">
@@ -75,7 +80,7 @@ $tokenCSRF = generarTokenCSRF();
                 </div>
 
                 <search>
-                    <form id="buscarForm" class="d-flex align-items-center mt-4">
+                    <form id="buscarForm" class="d-flex align-items-center my-4">
                         <div class="input-group input-group-sm" style="width: 180px;">
                             <input type="search" class="form-control" id="cajaBusqueda" placeholder="" aria-label="Buscar en tus registros" required>
                             <button type="submit" class="btn" id="botonBuscar" aria-label="Buscar">
@@ -85,7 +90,7 @@ $tokenCSRF = generarTokenCSRF();
                     </form>
                 </search>
 
-                <button type="button" class="mt-4" id="botAgregar" data-bs-toggle="modal" data-bs-target="#modalAgregar"></button>
+                <button type="button" id="botAgregar" data-bs-toggle="modal" data-bs-target="#modalAgregar"></button>
 
                 <button type="button" id="botFav">Favoritas</button>
 
@@ -93,13 +98,12 @@ $tokenCSRF = generarTokenCSRF();
 
                 <button type="button" id="botAgregarPend" data-bs-toggle="modal" data-bs-target="#modalPendiente">Agregar Pendiente</button>
 
-                <button type="button" id="botEstadisticas" data-tipo="<?php echo $tipo; ?>"><i class="bi bi-bar-chart-line"></i> Estadísticas</button>
+                <button type="button" id="botEstadisticas" class="mt-4" data-tipo="<?php echo $tipo; ?>"> Estadísticas</button>
 
             </div>
 
             <div class="col-12 col-md-8">
                 <div id="nuevosBotones"></div>
-                <div id="tituloTablas"></div>
 
                 <div class="w-100 d-none" id="tablas"></div>
                 <div class="w-100" id="caratulas"></div>

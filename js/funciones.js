@@ -3,29 +3,8 @@
 function crearTabla(lista, texto) {
   texto = escaparHTML(texto);
 
-  let titulo = '<div id="cabeceraTabla" class="text-white text-center py-2">';
-  titulo +=
-    '<h1 id="tituloTabla" class="m-0 mb-2 ' +
-    config.color +
-    '">' +
-    texto +
-    "</h1>";
-  if (lista.length == 1) {
-    titulo +=
-      '<h3 id="numRegistros" class="m-0">' +
-      lista.length +
-      " Registro</h3>" +
-      botonesVistaHTML() +
-      "</div>";
-  } else {
-    titulo +=
-      '<h3 id="numRegistros" class="m-0">' +
-      lista.length +
-      " Registros</h3>" +
-      botonesVistaHTML() +
-      "</div>";
-  }
-  $("#tituloTablas").html(titulo);
+  $("#tituloTabla").html(texto).attr("class", config.color);
+  escribirNumRegistros(lista.length);
 
   window.tabla = new Tabulator("#tablas", {
     data: lista,
@@ -332,10 +311,7 @@ function tablaFavoritas() {
 
 function crearTablaPendientes(lista) {
   $("#tituloTabla").text(config.nombrePluralContenido + " Pendientes");
-  let numPend = lista.length;
-  $("#numRegistros").text(
-    numPend + (numPend == 1 ? " Registro" : " Registros"),
-  );
+  escribirNumRegistros(lista.length);
 
   if (lista.length == 0) {
     let vacio =
@@ -429,19 +405,6 @@ function tablaPendientes() {
 } // Fin tablaPendientes()
 
 // VISTA DE CARÁTULAS
-
-function botonesVistaHTML() {
-  return (
-    '<div id="botonesVista">' +
-    '<button type="button" class="botVista' +
-    (vistaActual == "caratulas" ? " active" : "") +
-    '" data-vista="caratulas" title="Ver como carátulas" aria-label="Ver como carátulas"><i class="bi bi-grid-3x3-gap-fill"></i></button>' +
-    '<button type="button" class="botVista' +
-    (vistaActual == "tabla" ? " active" : "") +
-    '" data-vista="tabla" title="Ver como tabla" aria-label="Ver como tabla"><i class="bi bi-table"></i></button>' +
-    "</div>"
-  );
-} // Fin botonesVistaHTML()
 
 function datosVista() {
   if (tablaActual == "pendientes") {
@@ -1730,9 +1693,18 @@ function cambiarFechaHora(n) {
   return `${dia}-${mes}-${ano} ${hora.substring(0, 5)}`;
 } // Fin cambiarFechaHora()
 
+function formatoMiles(numero) {
+  return Number(numero).toLocaleString("es-ES", { useGrouping: "always" });
+} // Fin formatoMiles()
+
+function escribirNumRegistros(total) {
+  $("#numRegistros").text(
+    formatoMiles(total) + (total == 1 ? " registro" : " registros"),
+  );
+} // Fin escribirNumRegistros()
+
 function actualizarNumero() {
-  let total = window.tabla.getDataCount();
-  $("#numRegistros").text(total + (total == 1 ? " Registro" : " Registros"));
+  escribirNumRegistros(window.tabla.getDataCount());
 } // Fin actualizarNumero()
 
 function mostrarCargando(contenedor, texto = "Buscando...") {

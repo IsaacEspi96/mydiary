@@ -3,6 +3,7 @@
     <!-- Header -->
     <header id="header">
         <h1 id="marcaCabecera" class="text-white"> <i class="bi bi-journal-medical"></i> <a href="index.php">MyDiary</a> </h1>
+        <div id="tituloCabecera" aria-live="polite"><span id="tituloTabla"></span><span id="numRegistros"></span></div>
         <nav>
             <a id="botPerfil" class="text-white" href="#" role="button" data-bs-toggle="modal" data-bs-target="#modalPerfil">Perfil <i class="bi bi-person-fill"></i></a>
             <a href="#menu">Menu</a>

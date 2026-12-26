@@ -20,11 +20,13 @@ var datosCaratulas = [];
 var listaPendientes = [];
 var paginaCaratulas = 2;
 var caratulasPorPagina = 1;
-const caratulasAncho = 125;
+const caratulasAncho = 150;
 const caratulasHueco = 10;
 const caratulasReserva = 50;
 
 $(document).ready(function(){
+
+    $('#botonesVista .botVista[data-vista="' + vistaActual + '"]').addClass('active');
 
     if(vistaActual == 'caratulas'){
         mostrarCargando('#caratulas', 'Cargando...');
@@ -1592,7 +1594,7 @@ $(document).ready(function(){
 
 
     // Funcionalidad de botones para cambiar vista
-    $('#tituloTablas').on('click', '.botVista', function(){
+    $('#botonesVista').on('click', '.botVista', function(){
         vistaActual = $(this).data('vista');
         actualizarVista();
     });
