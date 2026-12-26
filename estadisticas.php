@@ -40,7 +40,7 @@ $tokenCSRF = generarTokenCSRF();
 					<i class="icon bi bi-bar-chart-fill"></i>
 				</div>
 				<div class="usuarioStats">
-					<img src="<?php echo avatarMostrar(); ?>" alt="" class="avatarStats">
+					<img src="<?php echo avatarMostrar(); ?>" alt="" class="avatarStats" onerror="if(this.getAttribute('src')!=='images/noAvatar.jpg'){this.src='images/noAvatar.jpg'}">
 					<span class="nombreUsuarioStats"><?php echo nombreMostrar(); ?></span>
 				</div>
 			</div>

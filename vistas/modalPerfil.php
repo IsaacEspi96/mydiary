@@ -6,7 +6,7 @@
             <div class="modal-body perfilCuerpo">
 
                 <div class="perfilAvatar">
-                    <img id="avatarPerfil" src="<?php echo avatarMostrar(); ?>" alt="Avatar de usuario" />
+                    <img id="avatarPerfil" src="<?php echo avatarMostrar(); ?>" alt="Avatar de usuario" onerror="if(this.getAttribute('src')!=='images/noAvatar.jpg'){this.src='images/noAvatar.jpg'}" />
 
                     <button type="button" id="editarAvatar" class="perfilEditar" title="Editar avatar" aria-label="Editar avatar"><i class="bi bi-pencil-fill"></i></button>
 

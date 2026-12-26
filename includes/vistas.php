@@ -15,5 +15,12 @@ function nombreMostrar()
 
 function avatarMostrar()
 {
-    return escapar(!empty($_SESSION['avatar']) ? $_SESSION['avatar'] : 'images/noAvatar.jpg');
+    $ruta = !empty($_SESSION['avatar']) ? $_SESSION['avatar'] : '';
+
+    // Si el archivo del avatar ya no está en la carpeta, se usa el avatar por defecto
+    if ($ruta !== '' && is_file(__DIR__ . '/../' . $ruta)) {
+        return escapar($ruta);
+    }
+
+    return 'images/noAvatar.jpg';
 } // Fin avatarMostrar()
