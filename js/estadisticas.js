@@ -600,9 +600,11 @@
     html +=
       '<header class="cabeceraTarjeta"><i class="iconoStats bi ' +
       categoria.icono +
-      '"></i><h2>' +
+      '"></i><h2><a href="contenido.php?tipo=' +
+      categoria.tipo +
+      '">' +
       categoria.nombre +
-      "</h2></header>";
+      "</a></h2></header>";
 
     // Sin registros no mostramos ninguna estadística
     if (registrosCategoria(datos) == 0) {

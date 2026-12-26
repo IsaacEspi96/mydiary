@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/arranque.php';
 require_once __DIR__ . '/includes/comprobarSesion.php';
+require_once __DIR__ . '/includes/vistas.php';
 
 // Las estadísticas son personales: sin sesión volvemos al inicio
 if (!isset($_SESSION['idUsuario'])) {
@@ -34,8 +35,14 @@ $tokenCSRF = generarTokenCSRF();
 	<!-- Contenido -->
 	<div id="wrapper">
 		<header id="cabeceraStats">
-			<div class="logo">
-				<i class="icon bi bi-bar-chart-fill"></i>
+			<div class="filaLogoStats">
+				<div class="logo">
+					<i class="icon bi bi-bar-chart-fill"></i>
+				</div>
+				<div class="usuarioStats">
+					<img src="<?php echo avatarMostrar(); ?>" alt="" class="avatarStats">
+					<span class="nombreUsuarioStats"><?php echo nombreMostrar(); ?></span>
+				</div>
 			</div>
 			<h1 id="marca">Estadísticas</h1>
 			<p id="totalDiario">&nbsp;</p>
