@@ -378,6 +378,39 @@ class UsuarioxPelicula
         } // Fin else
     } // Fin buscarRegistro()
 
+
+    // Registros del usuario de otras películas con ese nombre y con un año entre los dos indicados. Se usa en la importación de Letterboxd para avisar de posibles errores
+    public function buscarHomonimas($nombre, $anoMin, $anoMax, $idPeliculaExcluida)
+    {
+
+        $conexion = conexionBD();
+
+        if (is_array($conexion)) {
+            return $conexion;
+        } else {
+            try {
+                $consulta = $conexion->prepare("SELECT up.idUsuarioPelicula, p.idPelicula, p.idApi, p.nombrePelicula, p.anoPelicula FROM usuariosxpeliculas up INNER JOIN peliculas p ON up.idPelicula = p.idPelicula WHERE up.idUsuario = :idUsuario AND p.nombrePelicula = :nombre AND p.anoPelicula BETWEEN :anoMin AND :anoMax AND p.idPelicula <> :idPelicula");
+
+                $consulta->bindParam(':idUsuario', $this->idUsuario);
+                $consulta->bindParam(':nombre', $nombre);
+                $consulta->bindParam(':anoMin', $anoMin);
+                $consulta->bindParam(':anoMax', $anoMax);
+                $consulta->bindParam(':idPelicula', $idPeliculaExcluida);
+                $consulta->execute();
+
+                return $consulta->fetchAll(PDO::FETCH_ASSOC);
+            } catch (PDOException $error) {
+                $respuesta = [
+                    'error' => 'Ocurrió un error al buscar películas con el mismo título.',
+                    'error_tecnico' => $error
+                ];
+
+                $conexion = null;
+                return $respuesta;
+            }
+        } // Fin else
+    } // Fin buscarHomonimas()
+
     public function nombre()
     {
 

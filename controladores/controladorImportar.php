@@ -97,6 +97,18 @@ try {
             echo json_encode(['resultados' => [$letterboxd->corregir($limpio, (int) $idApi, (int) $idPeliculaMal)]], JSON_INVALID_UTF8_SUBSTITUTE);
             break;
 
+        case 'quitar':
+
+            $idRegistro = (string) ($_POST['idUsuarioPelicula'] ?? '');
+
+            if (!ctype_digit($idRegistro) || (int) $idRegistro < 1) {
+                echo json_encode(['error' => 'El registro no es válido.']);
+                break;
+            }
+
+            echo json_encode($letterboxd->quitarRegistro((int) $idRegistro));
+            break;
+
         default:
             echo json_encode([
                 'error' => 'Orden no válida.'

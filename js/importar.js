@@ -222,6 +222,8 @@ function registrarResultado(item, resultado) {
           corregida: false,
         });
       }
+
+      anotarHomonimas(item, resultado);
       break;
 
     case "actualizada":
@@ -344,6 +346,7 @@ async function empezarImportacion() {
     problemas: [],
     revisar: [],
     errores: [],
+    homonimas: [],
   };
   importando = true;
   cancelarImport = false;
@@ -569,6 +572,67 @@ function corregirRevisada(fila) {
     }); // Fin ajax
 } // Fin corregirRevisada()
 
+// Si al importar una película el usuario ya tenía otra distinta con el mismo título, lo apuntamos para avisarle
+function anotarHomonimas(item, resultado) {
+  if (resultado.homonimas && resultado.homonimas.length > 0) {
+    resultadoImport.homonimas.push({
+      item: item,
+      nueva: resultado.nueva,
+      homonimas: resultado.homonimas,
+      resuelta: false,
+    });
+  }
+} // Fin anotarHomonimas()
+
+// HTML de un aviso de película con el mismo título que otra que el usuario ya tenía
+function htmlHomonima(dato, indice) {
+  const item = dato.item;
+  const nueva = dato.nueva;
+
+  let html =
+    '<div class="homonimaImport border-top border-secondary py-2 small" data-h="' +
+    indice +
+    '">';
+  html +=
+    "<div>Se ha importado <strong>" +
+    escaparHTML(item.nombre) +
+    "</strong>" +
+    (item.ano ? " (" + item.ano + ")" : "");
+
+  if (nueva) {
+    html +=
+      ' como <a href="https://www.themoviedb.org/movie/' +
+      nueva.idApi +
+      '" target="_blank" rel="noopener noreferrer">' +
+      escaparHTML(nueva.nombre) +
+      (nueva.ano ? " (" + nueva.ano + ")" : "") +
+      ' <i class="bi bi-box-arrow-up-right"></i></a>';
+  }
+
+  html += ". Pero ya tenías registrada otra con el mismo título:</div>";
+
+  for (const homonima of dato.homonimas) {
+    html +=
+      '<div class="filaHomonima d-flex flex-wrap align-items-center gap-2 my-1">';
+    html +=
+      '<a href="https://www.themoviedb.org/movie/' +
+      homonima.idApi +
+      '" target="_blank" rel="noopener noreferrer">' +
+      escaparHTML(homonima.nombre) +
+      (homonima.ano ? " (" + homonima.ano + ")" : "") +
+      ' <i class="bi bi-box-arrow-up-right"></i></a>';
+    html +=
+      '<button type="button" class="btn btn-danger btn-sm quitarHomonima" data-registro="' +
+      homonima.idUsuarioPelicula +
+      '">Quitar la que ya tenía</button></div>';
+  }
+
+  html +=
+    '<button type="button" class="btn btn-secondary btn-sm dejarHomonimas mt-1">Dejar las dos</button><div class="mensajeHomonima text-danger mt-1"></div></div>';
+
+  return html;
+} // Fin htmlHomonima()
+
 // Paso 4: el informe final
 function pasoFinal() {
   importando = false;
@@ -603,6 +667,27 @@ function pasoFinal() {
       " de " +
       numeroImport(r.total) +
       ". Si la repites, lo ya importado no se duplica.</p>";
+  }
+
+  const homonimasPendientes = r.homonimas.filter(function (dato) {
+    return !dato.resuelta;
+  });
+
+  if (homonimasPendientes.length > 0) {
+    html +=
+      '<div class="border border-warning rounded p-3 mb-3"><div class="fw-bold mb-1">Posibles errores anteriores (' +
+      numeroImport(homonimasPendientes.length) +
+      ")</div>";
+    html +=
+      '<p class="small opacity-75 mb-2">Al importar estas películas ya tenías registrada otra distinta con el mismo título y el mismo año (o uno de diferencia). Puede ser un error de una importación anterior. Si la que ya tenías no es la tuya, quítala.</p><div id="listaHomonimas">';
+
+    r.homonimas.forEach(function (dato, indice) {
+      if (!dato.resuelta) {
+        html += htmlHomonima(dato, indice);
+      }
+    });
+
+    html += "</div></div>";
   }
 
   if (
@@ -724,6 +809,7 @@ async function importarElegidas() {
     if (resultado.estado == "importada") {
       resultadoImport.importadas++;
       problema.resuelto = true;
+      anotarHomonimas(problema.item, resultado);
     } else if (resultado.estado == "actualizada") {
       resultadoImport.actualizadas++;
       problema.resuelto = true;
@@ -793,6 +879,67 @@ $(document).ready(function () {
 
   $("#contenidoImportar").on("click", ".aplicarCambio", function () {
     corregirRevisada($(this).closest(".revisarImport"));
+  });
+
+  // Quitar la película que ya tenía el usuario (posible error de una importación anterior)
+  $("#contenidoImportar").on("click", ".quitarHomonima", function () {
+    const boton = $(this);
+    const bloque = boton.closest(".homonimaImport");
+    const dato = resultadoImport.homonimas[Number(bloque.attr("data-h"))];
+    const idRegistro = boton.attr("data-registro");
+
+    boton.prop("disabled", true).text("Quitando...");
+
+    $.ajax({
+      method: "POST",
+      url: controladorImportar,
+      dataType: "json",
+      data: {
+        orden: "quitar",
+        idUsuarioPelicula: idRegistro,
+      },
+    })
+      .done(function (respuesta) {
+        if (respuesta.error) {
+          bloque.find(".mensajeHomonima").text(respuesta.error);
+          boton.prop("disabled", false).text("Quitar la que ya tenía");
+        } else {
+          // Quitamos esa película de la lista y, si no queda ninguna más, damos el aviso por resuelto
+          dato.homonimas = dato.homonimas.filter(function (homonima) {
+            return homonima.idUsuarioPelicula != idRegistro;
+          });
+
+          boton.closest(".filaHomonima").remove();
+
+          if (dato.homonimas.length == 0) {
+            dato.resuelta = true;
+            bloque.html(
+              '<div class="text-success">✓ ' +
+                escaparHTML(dato.item.nombre) +
+                ": se quitó la anterior.</div>",
+            );
+          }
+        }
+      })
+      .fail(function () {
+        bloque
+          .find(".mensajeHomonima")
+          .text("No se pudo conectar con el servidor.");
+        boton.prop("disabled", false).text("Quitar la que ya tenía");
+      }); // Fin ajax
+  });
+
+  // Dejar las dos películas
+  $("#contenidoImportar").on("click", ".dejarHomonimas", function () {
+    const bloque = $(this).closest(".homonimaImport");
+    const dato = resultadoImport.homonimas[Number(bloque.attr("data-h"))];
+
+    dato.resuelta = true;
+    bloque.html(
+      '<div class="opacity-75">' +
+        escaparHTML(dato.item.nombre) +
+        ": se han dejado las dos.</div>",
+    );
   });
 
   $("#contenidoImportar").on("click", "#terminarImport", cerrarImportar);

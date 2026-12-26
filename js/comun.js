@@ -104,27 +104,6 @@ $(document).ready(function () {
     }); //Fin ajax
   });
 
-  // Números totales en el perfil
-  $("#modalPerfil").on("shown.bs.modal", function () {
-    $.ajax({
-      method: "POST",
-      url: controladorUsuario,
-      dataType: "json",
-      data: {
-        orden: "numeroTotal",
-      },
-    }).done(function (respuesta) {
-      if (respuesta.error) {
-        console.log(respuesta.error);
-      } else {
-        $("#totalPeliculas").text(respuesta.peliculas.length);
-        $("#totalJuegos").text(respuesta.juegos.length);
-        $("#totalLibros").text(respuesta.libros.length);
-        $("#totalSeries").text(respuesta.series.length);
-      } // Fin else
-    }); // Fin ajax
-  }); // Fin de números totales en el perfil
-
   // Descargar los datos de una categoría en un archivo CSV (desde el perfil)
   $("#modalPerfil").on("click", ".descargarCSV", function (event) {
     event.preventDefault();

@@ -48,6 +48,7 @@ $tokenCSRF = generarTokenCSRF();
     <script src="js/contenido.js"></script>
     <!-- css -->
     <link rel="stylesheet" href="css/contenido.css" />
+	<link rel="stylesheet" href="css/perfil.css" />
     <!-- Favicon -->
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 </head>

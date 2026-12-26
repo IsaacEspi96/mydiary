@@ -28,7 +28,6 @@ switch ($_POST['orden']) {
         $usuario->email = trim($_POST['email'] ?? '');
         $usuario->contrasena = $_POST['contrasena'] ?? '';
 
-        // Validamos los datos en el servidor, no solo en el navegador
         $resultado = $usuario->validarDatos($_POST['contrasena2'] ?? '');
 
         if ($resultado === null) {
@@ -48,7 +47,6 @@ switch ($_POST['orden']) {
             break;
         }
 
-        // El id sale de la sesión, nunca del navegador
         $usuario = new Usuario();
         $usuario->idUsuario = $_SESSION['idUsuario'];
         $usuario->nombreUsuario = $nombre;
@@ -74,30 +72,6 @@ switch ($_POST['orden']) {
         $respuesta = $usuario->cerrarSesion();
 
         echo json_encode($respuesta);
-        break;
-
-    case 'numeroTotal':
-
-        comprobarSesion();
-
-        $usuarioxPelicula = new UsuarioxPelicula();
-        $usuarioxPelicula->idUsuario = $_SESSION['idUsuario'];
-
-        $usuarioxSerie = new UsuarioxSerie();
-        $usuarioxSerie->idUsuario = $_SESSION['idUsuario'];
-
-        $usuarioxJuego = new UsuarioxJuego();
-        $usuarioxJuego->idUsuario = $_SESSION['idUsuario'];
-
-        $usuarioxLibro = new UsuarioxLibro();
-        $usuarioxLibro->idUsuario = $_SESSION['idUsuario'];
-
-        echo json_encode([
-            'peliculas' => $usuarioxPelicula->listarTodo(),
-            'series' => $usuarioxSerie->listarTodo(),
-            'juegos' => $usuarioxJuego->listarTodo(),
-            'libros' => $usuarioxLibro->listarTodo()
-        ]);
         break;
 
     default:
