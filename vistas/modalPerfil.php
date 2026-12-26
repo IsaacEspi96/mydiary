@@ -13,7 +13,10 @@
                     <input type="file" id="inputAvatar" accept="image/jpeg,image/png,image/webp" class="d-none">
                 </div>
 
-                <h2 class="perfilNombre"><?php echo nombreMostrar(); ?></h2>
+                <h2 class="perfilNombre">
+                    <button type="button" id="editarNombrePerfil" class="perfilNombreBoton" title="Editar nombre" aria-label="Editar nombre: <?php echo nombreMostrar(); ?>"><span class="nombreUsuarioActual"><?php echo nombreMostrar(); ?></span></button>
+                </h2>
+                <p id="mensajeNombre" class="perfilError d-none" role="alert"></p>
 
                 <a href="estadisticas.php" class="perfilBoton">Estadísticas</a>
 

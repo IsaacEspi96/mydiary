@@ -104,7 +104,119 @@ $(document).ready(function () {
     }); //Fin ajax
   });
 
-  // Descargar los datos de una categoría en un archivo CSV (desde el perfil)
+  // Funcionalidad de editar el nombre del perfil: al pulsarlo se convierte en un cuadro de texto
+  $("#editarNombrePerfil").click(function () {
+    const boton = $(this);
+    const actual = boton.find(".nombreUsuarioActual").text();
+    const mensaje = $("#mensajeNombre");
+    let guardando = false;
+    let terminado = false;
+
+    mensaje.addClass("d-none").text("");
+
+    const campo = $(
+      '<input type="text" id="inputNombrePerfil" class="perfilNombreInput" maxlength="50" autocomplete="off" aria-label="Nombre de usuario">',
+    ).val(actual);
+
+    boton.addClass("d-none").after(campo);
+    campo.trigger("focus").select();
+
+    // Vuelve a mostrar el nombre como texto
+    function cerrar(devolverFoco) {
+      terminado = true;
+      campo.remove();
+      boton.removeClass("d-none");
+
+      if (devolverFoco) {
+        boton.trigger("focus");
+      }
+    } // Fin cerrar()
+
+    // Guarda el nombre nuevo si es válido y distinto del actual
+    function guardar(porTeclado) {
+      if (terminado || guardando) {
+        return;
+      }
+
+      const nombre = campo.val().trim();
+
+      if (nombre === actual) {
+        cerrar(porTeclado);
+        return;
+      }
+
+      if (nombre === "") {
+        if (porTeclado) {
+          mensaje.text("El nombre no puede estar vacío.").removeClass("d-none");
+        } else {
+          cerrar(false);
+        }
+        return;
+      }
+
+      guardando = true;
+      campo.prop("disabled", true);
+
+      $.ajax({
+        method: "POST",
+        url: controladorUsuario,
+        dataType: "json",
+        data: {
+          orden: "editarNombre",
+          nombreUsuario: nombre,
+        },
+      })
+        .done(function (respuesta) {
+          if (respuesta.error) {
+            guardando = false;
+            campo.prop("disabled", false).trigger("focus");
+            mensaje.text(respuesta.error).removeClass("d-none");
+          } else {
+            // El servidor devuelve el nombre ya limpio, tal como se ha guardado
+            const nuevo = respuesta.exito_tecnico || nombre;
+
+            $(".nombreUsuarioActual").text(nuevo);
+            boton.attr("aria-label", "Editar nombre: " + nuevo);
+            cerrar(porTeclado);
+          }
+        })
+        .fail(function () {
+          guardando = false;
+          campo.prop("disabled", false).trigger("focus");
+          mensaje
+            .text("No se pudo guardar el nombre. Inténtalo de nuevo.")
+            .removeClass("d-none");
+        }); // Fin ajax
+    } // Fin guardar()
+
+    campo.on("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        guardar(true);
+      } else if (event.key === "Escape") {
+        // Escape cancela la edición, pero sin cerrar también el perfil
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (!guardando) {
+          cerrar(true);
+        }
+      }
+    });
+
+    campo.on("blur", function () {
+      guardar(false);
+    });
+  });
+
+  // Al cerrar el perfil se cancela la edición del nombre que hubiera empezada
+  $("#modalPerfil").on("hidden.bs.modal", function () {
+    $("#inputNombrePerfil").remove();
+    $("#editarNombrePerfil").removeClass("d-none");
+    $("#mensajeNombre").addClass("d-none").text("");
+  });
+
+  // Descargar los datos de una categoría en un archivo CSV
   $("#modalPerfil").on("click", ".descargarCSV", function (event) {
     event.preventDefault();
 

@@ -66,7 +66,7 @@ $tokenCSRF = generarTokenCSRF();
 							</ul>
 						</nav>
 					<?php else:
-						echo '<p>Bienvenido, ' . nombreMostrar() . '</p>'; ?>
+						echo '<p>Bienvenido, <span class="nombreUsuarioActual">' . nombreMostrar() . '</span></p>'; ?>
 						<nav id="navStats">
 							<ul>
 								<li>
