@@ -3,6 +3,7 @@
 <div class="modal fade" id="modalPerfil" tabindex="-1" aria-label="Perfil de usuario" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modalContent modal-content">
+            <button type="button" class="perfilCerrar" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
             <div class="modal-body perfilCuerpo">
 
                 <div class="perfilAvatar">
