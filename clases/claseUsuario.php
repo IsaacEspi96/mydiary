@@ -268,8 +268,10 @@ class Usuario
             }
 
             if ($_FILES['avatar']['error'] !== UPLOAD_ERR_OK) {
+                $codigo = $_FILES['avatar']['error'];
+
                 return [
-                    'error' => 'No se pudo subir la imagen.'
+                    'error' => ($codigo === UPLOAD_ERR_INI_SIZE || $codigo === UPLOAD_ERR_FORM_SIZE) ? 'La imagen es demasiado grande para el servidor.' : 'No se pudo subir la imagen.'
                 ];
             }
 

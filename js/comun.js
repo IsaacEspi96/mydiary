@@ -75,16 +75,43 @@ $(document).ready(function () {
   // Funcionalidad de confirmar en editar avatar
   $("#inputAvatar").change(function () {
     const archivo = this.files[0];
+    const mensaje = $("#mensajeAvatar");
 
     if (!archivo) {
       return;
     }
+
+    mensaje.addClass("d-none").text("");
+
+    // Comprobamos el archivo antes de enviarlo (el servidor lo vuelve a comprobar)
+    if (!["image/jpeg", "image/png", "image/webp"].includes(archivo.type)) {
+      mensaje
+        .text("El archivo debe ser una imagen JPG, PNG o WEBP.")
+        .removeClass("d-none");
+      $("#inputAvatar").val("");
+      return;
+    }
+
+    if (archivo.size > 5 * 1024 * 1024) {
+      mensaje
+        .text("El avatar no puede superar los 5 MB.")
+        .removeClass("d-none");
+      $("#inputAvatar").val("");
+      return;
+    }
+
     const avatarAnterior = $("#avatarPerfil").attr("src");
     const imagen = URL.createObjectURL(archivo);
     $("#avatarPerfil, #avatarCabecera").attr("src", imagen);
     const datos = new FormData();
     datos.append("orden", "editarAvatar");
     datos.append("avatar", archivo);
+
+    // Si algo falla volvemos al avatar anterior y se lo decimos al usuario
+    const fallo = function (texto) {
+      $("#avatarPerfil, #avatarCabecera").attr("src", avatarAnterior);
+      mensaje.text(texto).removeClass("d-none");
+    };
 
     $.ajax({
       method: "POST",
@@ -93,18 +120,34 @@ $(document).ready(function () {
       dataType: "json",
       processData: false,
       contentType: false,
-    }).done(function (respuesta) {
-      if (respuesta.error) {
-        console.log(respuesta.error);
-        $("#avatarPerfil, #avatarCabecera").attr("src", avatarAnterior);
-      } else {
-        $("#avatarPerfil, #avatarCabecera").attr("src", respuesta.avatar + "?v=" + Date.now());
-      } // Fin else
-      URL.revokeObjectURL(imagen);
-    }); //Fin ajax
+    })
+      .done(function (respuesta) {
+        if (respuesta.error) {
+          console.log(respuesta.error);
+          fallo(respuesta.error);
+        } else {
+          $("#avatarPerfil, #avatarCabecera").attr(
+            "src",
+            respuesta.avatar + "?v=" + Date.now(),
+          );
+        } // Fin else
+      })
+      .fail(function (jqXHR, textStatus, errorThrown) {
+        console.log("Error AJAX:", textStatus);
+        console.log("Error:", errorThrown);
+        console.log("Respuesta del servidor:", jqXHR.responseText);
+        fallo(
+          "No se pudo guardar el avatar. Es posible que la imagen sea demasiado grande para el servidor.",
+        );
+      })
+      .always(function () {
+        URL.revokeObjectURL(imagen);
+        // Se vacía para poder elegir otra vez el mismo archivo
+        $("#inputAvatar").val("");
+      }); // Fin ajax
   });
 
-  // Funcionalidad de editar el nombre del perfil: al pulsarlo se convierte en un cuadro de texto
+  // Funcionalidad de editar el nombre del perfil
   $("#editarNombrePerfil").click(function () {
     const boton = $(this);
     const actual = boton.find(".nombreUsuarioActual").text();
@@ -214,6 +257,7 @@ $(document).ready(function () {
     $("#inputNombrePerfil").remove();
     $("#editarNombrePerfil").removeClass("d-none");
     $("#mensajeNombre").addClass("d-none").text("");
+    $("#mensajeAvatar").addClass("d-none").text("");
   });
 
   // Descargar los datos de una categoría en un archivo CSV
@@ -252,5 +296,4 @@ $(document).ready(function () {
         enlace.text(textoOriginal).css("pointer-events", "");
       }); // Fin ajax
   });
-
 }); // Fin document.ready
