@@ -171,6 +171,25 @@
   opacity: 0.6;
 }
 
+/* ===== PERFIL: DATOS DE LA CUENTA (usuario y correo, con los que se inicia sesión; solo informativos) ===== */
+#modalPerfil .perfilCuenta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 16px;
+  margin: -8px 0 18px 0;
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0.7;
+}
+#modalPerfil .perfilCuenta > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#modalPerfil .perfilCuenta i {
+  margin-right: 5px;
+}
+
 /* ===== PERFIL: BOTÓN DE ESTADÍSTICAS ===== */
 #modalPerfil .perfilBoton {
   display: inline-block;

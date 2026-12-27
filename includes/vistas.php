@@ -24,3 +24,21 @@ function avatarMostrar()
 
     return 'images/noAvatar.jpg';
 } // Fin avatarMostrar()
+
+
+
+function usernameMostrar()
+{
+    if (!isset($_SESSION['idUsuario'])) {
+        return '';
+    }
+    return escapar($_SESSION['username'] ?? '');
+} // Fin usernameMostrar()
+
+function emailMostrar()
+{
+    if (!isset($_SESSION['idUsuario'])) {
+        return '';
+    }
+    return escapar($_SESSION['email'] ?? '');
+} // Fin emailMostrar()

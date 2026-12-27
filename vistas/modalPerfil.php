@@ -20,7 +20,15 @@
                 </h2>
                 <p id="mensajeNombre" class="perfilError d-none" role="alert"></p>
 
-                <a href="estadisticas.php" class="perfilBoton">Estadísticas</a>
+                <div class="perfilCuenta">
+                    <span title="Nombre de usuario"><i class="bi bi-person" aria-hidden="true"></i><span class="visually-hidden">Usuario: </span><?php echo usernameMostrar(); ?></span>
+                    <?php $emailCuenta = emailMostrar(); ?>
+                    <?php if ($emailCuenta !== ''): ?>
+                        <span title="Correo electrónico"><i class="bi bi-envelope" aria-hidden="true"></i><span class="visually-hidden">Correo: </span><?php echo $emailCuenta; ?></span>
+                    <?php endif; ?>
+                </div>
+
+                <a href="estadisticas.php" class="perfilBoton"><i class="bi bi-bar-chart-line"></i> Estadísticas</a>
 
                 <section class="perfilSeccion">
                     <h3 class="perfilTitulo"><i class="bi bi-download"></i>Descargar mis datos (CSV)</h3>

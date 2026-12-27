@@ -84,6 +84,7 @@ class Usuario
 
                 $_SESSION['idUsuario'] = $this->idUsuario;
                 $_SESSION['username'] = $this->username;
+                $_SESSION['email'] = $this->email;
                 $_SESSION['nombreUsuario'] = $this->nombreUsuario;
                 $_SESSION['avatar'] = $this->avatar;
 
@@ -137,6 +138,7 @@ class Usuario
                     // Actualizamos variables y también el objeto actual, para que se sepa qué usuario tiene sesión iniciado en cualquier página del proyecto
                     $_SESSION['idUsuario'] = $resultado[0]['idUsuario'];
                     $_SESSION['username'] = $resultado[0]['username'];
+                    $_SESSION['email'] = $resultado[0]['email'];
                     $_SESSION['nombreUsuario'] = $resultado[0]['nombreUsuario'];
                     $_SESSION['avatar'] = $resultado[0]['avatar'];
 
