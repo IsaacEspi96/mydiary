@@ -745,6 +745,24 @@ body.modal-open #header {
   outline: none;
 }
 
+/* Fecha (o fechas de comienzo y final) en la esquina inferior derecha del panel: sutil, es lo menos importante del panel */
+.menuCaratula.conFecha {
+  padding-bottom: 1.3rem;
+}
+.fechaMenuCaratula {
+  position: absolute;
+  right: 5px;
+  bottom: 4px;
+  max-width: calc(100% - 10px);
+  padding: 0;
+  font-size: 0.62rem;
+  line-height: 1.15;
+  text-align: right;
+  color: #ffffff;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
 /* Paginador de las carátulas (mismo aspecto que el de la tabla) */
 #paginadorCaratulas {
   display: flex;
@@ -1040,6 +1058,12 @@ body.modal-open #header {
   }
   .accionCaratula {
     font-size: 0.65rem;
+  }
+  .menuCaratula.conFecha {
+    padding-bottom: 2rem;
+  }
+  .fechaMenuCaratula {
+    font-size: 0.55rem;
   }
   #paginadorCaratulas {
     gap: 4px;

@@ -411,7 +411,6 @@ function esMovil() {
   return window.matchMedia("(max-width: 767.98px)").matches;
 } // Fin esMovil()
 
-// Vista que se muestra ahora: en móvil siempre carátulas, aunque en pantalla grande se haya elegido la tabla
 function vistaEfectiva() {
   return esMovil() ? "caratulas" : vistaActual;
 } // Fin vistaEfectiva()
@@ -701,13 +700,13 @@ function htmlCaratula(dato) {
     menu += accion("info", "Información", "modalPendiente");
     menu += accion(
       "favCaratula",
-      favorito ? "Quitar de favoritos" : "Añadir a favoritos",
+      favorito ? "Quitar de Favoritos" : "Añadir a Favoritos",
       "",
       ' data-fav="' + (favorito ? 1 : 0) + '"',
     );
     menu += accion(
       "notas",
-      tieneNotas ? "Ver notas" : "Añadir notas",
+      tieneNotas ? "Ver Notas" : "Añadir Notas",
       "modalNotas",
     );
     menu += accion("editarValoracion", "Editar Valoración", "modalEditar");
@@ -727,13 +726,38 @@ function htmlCaratula(dato) {
     menu += accion("eliminar", "Eliminar", "modalEliminar");
   }
 
+  // Fecha (o fechas, si el contenido tiene comienzo y final) para la esquina inferior del panel. Los pendientes no tienen
+  let fechaMenu = "";
+
+  if (!pendiente) {
+    const inicio = config.fechaInicio
+      ? cambiarFechaBarras(dato[config.fechaInicio])
+      : "";
+    const fin = cambiarFechaBarras(dato[config.fecha]);
+
+    if (inicio && fin) {
+      fechaMenu = inicio + " - " + fin;
+    } else if (inicio) {
+      fechaMenu = "Desde " + inicio;
+    } else {
+      fechaMenu = fin;
+    }
+  }
+
+  if (fechaMenu) {
+    menu +=
+      '<li class="fechaMenuCaratula" role="presentation">' +
+      fechaMenu +
+      "</li>";
+  }
+
   return `
         <div class="tarjetaCaratula">
             <div class="caratulaToggle" role="button" tabindex="0" aria-expanded="false" title="${nombre}" aria-label="${nombre}">
                 <img src="${escaparHTML(posterReducido(poster))}" alt="" loading="lazy" onerror="this.onerror=null;this.src='images/noPoster.jpeg'">
                 ${debajo}
             </div>
-            <ul class="menuCaratula" role="menu">${menu}</ul>
+            <ul class="menuCaratula${fechaMenu ? " conFecha" : ""}" role="menu">${menu}</ul>
         </div>`;
 } // Fin htmlCaratula()
 
@@ -1726,6 +1750,13 @@ function cambiarFecha(n) {
   const [ano, mes, dia] = n.split("-");
   return `${dia}-${mes}-${ano}`;
 } // Fin cambiarFecha()
+
+function cambiarFechaBarras(n) {
+  if (!n) return "";
+
+  const [ano, mes, dia] = n.split("-");
+  return `${dia}/${mes}/${ano}`;
+} // Fin cambiarFechaBarras()
 
 function cambiarFechaHora(n) {
   if (!n) return "";
