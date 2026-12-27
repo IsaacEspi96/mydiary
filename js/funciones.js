@@ -1616,6 +1616,15 @@ function actualizarTextos() {
   $("#notasModalLabel").text("Notas de " + config.nombreContenido);
 } // Fin actualizarTextos()
 
+function quitarValoracion(estrellas, campo, info) {
+  $(estrellas)
+    .find(".estrella")
+    .removeClass("bi-star-fill bi-star-half")
+    .addClass("bi-star");
+  $(campo).val("");
+  $(info).addClass("invisible");
+} // Fin quitarValoracion()
+
 function transformarRating(n) {
   let estrellas = "";
 

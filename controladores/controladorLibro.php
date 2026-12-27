@@ -325,7 +325,7 @@ switch ($_POST['orden']) {
         $usuarioxLibro = new UsuarioxLibro();
         $usuarioxLibro->idUsuarioLibro = $_POST['idUsuarioLibro'];
         $usuarioxLibro->idUsuario = $_SESSION['idUsuario'];
-        $usuarioxLibro->ratingLibro = $_POST['ratingLibro'];
+        $usuarioxLibro->ratingLibro = empty($_POST['ratingLibro']) ? null : $_POST['ratingLibro'];
 
         $resultado = $usuarioxLibro->editarVal();
 
@@ -334,6 +334,8 @@ switch ($_POST['orden']) {
         }
 
         echo json_encode($resultado);
+
+        break;
 
     case 'editarFecha':
 
@@ -351,6 +353,8 @@ switch ($_POST['orden']) {
 
         echo json_encode($resultado);
 
+        break;
+
     case 'editarNotas':
 
         $usuarioxLibro = new UsuarioxLibro();
@@ -365,6 +369,8 @@ switch ($_POST['orden']) {
         }
 
         echo json_encode($resultado);
+
+        break;
 
     case 'agregarPendTabla':
 

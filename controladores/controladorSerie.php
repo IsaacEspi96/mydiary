@@ -282,7 +282,7 @@ switch ($_POST['orden']) {
         $usuarioxSerie = new UsuarioxSerie();
         $usuarioxSerie->idUsuarioSerie = $_POST['idUsuarioSerie'];
         $usuarioxSerie->idUsuario = $_SESSION['idUsuario'];
-        $usuarioxSerie->ratingSerie = $_POST['ratingSerie'];
+        $usuarioxSerie->ratingSerie = empty($_POST['ratingSerie']) ? null : $_POST['ratingSerie'];
 
         $resultado = $usuarioxSerie->editarVal();
 

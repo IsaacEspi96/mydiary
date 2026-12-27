@@ -248,7 +248,7 @@ switch ($_POST['orden']) {
         $usuarioxPelicula = new UsuarioxPelicula();
         $usuarioxPelicula->idUsuarioPelicula = $_POST['idUsuarioPelicula'];
         $usuarioxPelicula->idUsuario = $_SESSION['idUsuario'];
-        $usuarioxPelicula->ratingPelicula = $_POST['ratingPelicula'];
+        $usuarioxPelicula->ratingPelicula = empty($_POST['ratingPelicula']) ? null : $_POST['ratingPelicula'];
         $resultado = $usuarioxPelicula->editarVal();
 
         if (!isset($resultado['error'])) {

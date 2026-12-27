@@ -314,6 +314,12 @@ $(document).ready(function(){
         $('#infoEstrellasAgregar').text(rating+' de 5');
     });
 
+    // Funcionalidad de quitar la valoración en agregar
+    $('#modalAgregar').on('click', '.quitarValoracion', function(event){
+        event.preventDefault();
+        quitarValoracion('#estrellasAgregar', '#ratingFormAgregar', '#infoEstrellasAgregar');
+    });
+
     // Funcionalidad de corazon en agregar
     $('#corazonFormAgregar').click(function(event){
         event.preventDefault();
@@ -880,7 +886,8 @@ $(document).ready(function(){
             }else{
                 $('#idFormEditar').val(id);
                 let rating = Number(respuesta[0][config.rating]);
-                $('#ratingFormEditar').val(rating);
+                $('#ratingFormEditar').val(rating > 0 ? rating : '');
+                $('#infoEstrellasEditar').addClass('invisible');
                 let estrellas = transformarRating(rating);
                 $('#estrellasEditar').html(estrellas);
             } // Fin else
@@ -908,6 +915,12 @@ $(document).ready(function(){
 
     });
 
+    // Funcionalidad de quitar la valoración en editar
+    $('#modalEditar').on('click', '.quitarValoracion', function(event){
+        event.preventDefault();
+        quitarValoracion('#estrellasEditar', '#ratingFormEditar', '#infoEstrellasEditar');
+    });
+
     // Funcionalidad de aceptar en editar valoracion
     $('#botFormEditarValAceptar').click(function(event){
         event.preventDefault();
@@ -933,7 +946,7 @@ $(document).ready(function(){
                 mostrarHistorial();
                 window.tabla.updateData([{
                     [config.idUsuarioContenido]: id,
-                    [config.rating]: rating
+                    [config.rating]: rating === '' ? null : rating
                 }]).then(refrescarVista);
 
                 $('#ratingFormEditar').val('');
@@ -1868,7 +1881,7 @@ $(document).ready(function(){
         if($('#corazonFormAgregar').hasClass('bi-heart-fill')){
             $('#corazonFormAgregar').removeClass('bi-heart-fill').addClass('bi-heart');
         }
-        $('#ratingFormAgregar').val('');
+        quitarValoracion('#estrellasAgregar', '#ratingFormAgregar', '#infoEstrellasAgregar');
         $('#notasFormAgregar').val('');
 
         if(configAnterior){

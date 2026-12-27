@@ -252,7 +252,7 @@ switch ($_POST['orden']) {
         $usuarioxJuego = new UsuarioxJuego();
         $usuarioxJuego->idUsuarioJuego = $_POST['idUsuarioJuego'];
         $usuarioxJuego->idUsuario = $_SESSION['idUsuario'];
-        $usuarioxJuego->ratingJuego = $_POST['ratingJuego'];
+        $usuarioxJuego->ratingJuego = empty($_POST['ratingJuego']) ? null : $_POST['ratingJuego'];
         $resultado = $usuarioxJuego->editarVal();
 
         if (!isset($resultado['error'])) {

@@ -330,7 +330,7 @@ switch ($_POST['orden']) {
         $usuarioxTemporada = new UsuarioxTemporada();
         $usuarioxTemporada->idUsuarioTemporada = $_POST['idUsuarioTemporada'];
         $usuarioxTemporada->idUsuario = $_SESSION['idUsuario'];
-        $usuarioxTemporada->ratingTemporada = $_POST['ratingTemporada'];
+        $usuarioxTemporada->ratingTemporada = empty($_POST['ratingTemporada']) ? null : $_POST['ratingTemporada'];
 
         $resultado = $usuarioxTemporada->editarVal();
 

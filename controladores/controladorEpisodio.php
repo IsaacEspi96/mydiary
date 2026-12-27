@@ -375,7 +375,7 @@ switch ($_POST['orden']) {
         $usuarioxEpisodio = new UsuarioxEpisodio();
         $usuarioxEpisodio->idUsuarioEpisodio = $_POST['idUsuarioEpisodio'];
         $usuarioxEpisodio->idUsuario = $_SESSION['idUsuario'];
-        $usuarioxEpisodio->ratingEpisodio = $_POST['ratingEpisodio'];
+        $usuarioxEpisodio->ratingEpisodio = empty($_POST['ratingEpisodio']) ? null : $_POST['ratingEpisodio'];
         $resultado = $usuarioxEpisodio->editarVal();
 
         if (!isset($resultado['error'])) {

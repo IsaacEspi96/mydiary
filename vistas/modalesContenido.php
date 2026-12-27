@@ -46,14 +46,17 @@
 
                                     <div class="d-flex flex-column align-items-center">
 
-                                        <div id="estrellasAgregar">
-                                            <i class="estrella bi bi-star fs-1" data-valor="1"></i>
-                                            <i class="estrella bi bi-star fs-1" data-valor="2"></i>
-                                            <i class="estrella bi bi-star fs-1" data-valor="3"></i>
-                                            <i class="estrella bi bi-star fs-1" data-valor="4"></i>
-                                            <i class="estrella bi bi-star fs-1" data-valor="5"></i>
+                                        <div class="estrellasConQuitar">
+                                            <div id="estrellasAgregar">
+                                                <i class="estrella bi bi-star fs-1" data-valor="1"></i>
+                                                <i class="estrella bi bi-star fs-1" data-valor="2"></i>
+                                                <i class="estrella bi bi-star fs-1" data-valor="3"></i>
+                                                <i class="estrella bi bi-star fs-1" data-valor="4"></i>
+                                                <i class="estrella bi bi-star fs-1" data-valor="5"></i>
 
-                                            <input type="hidden" id="ratingFormAgregar">
+                                                <input type="hidden" id="ratingFormAgregar">
+                                            </div>
+                                            <button type="button" class="quitarValoracion" title="Quitar valoración" aria-label="Quitar valoración"><i class="bi bi-x-lg"></i></button>
                                         </div>
 
                                         <span id="infoEstrellasAgregar" class="invisible mt-2"> 0 de 5 </span>
@@ -178,7 +181,10 @@
 
                 <form id="editarValForm" class="d-none">
                     <div class="d-flex flex-column align-items-center my-3">
-                        <div id="estrellasEditar" class="fs-1">
+                        <div class="estrellasConQuitar">
+                            <div id="estrellasEditar" class="fs-1">
+                            </div>
+                            <button type="button" class="quitarValoracion" title="Quitar valoración" aria-label="Quitar valoración"><i class="bi bi-x-lg"></i></button>
                         </div>
                         <span id="infoEstrellasEditar" class="invisible mt-2">0 de 5</span>
                     </div>
