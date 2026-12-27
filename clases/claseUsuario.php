@@ -202,9 +202,9 @@ class Usuario
         }
 
         // bcrypt solo usa los primeros 72 bytes de la contraseña
-        if (strlen($this->contrasena) < 8 || strlen($this->contrasena) > 72) {
+        if (strlen($this->contrasena) < 6 || strlen($this->contrasena) > 72) {
             return [
-                'error' => 'La contraseña debe tener entre 8 y 72 caracteres.',
+                'error' => 'La contraseña debe tener entre 6 y 72 caracteres.',
                 'caso' => 'contrasena'
             ];
         }
