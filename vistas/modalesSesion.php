@@ -50,7 +50,7 @@
                     </div>
                     <div class=" my-3">
                         <label for="contraFormRegistro">Contraseña:</label>
-                        <input class="form-control" id="contraFormRegistro" name="contraFormRegistro" type="password" required />
+                        <input class="form-control" id="contraFormRegistro" name="contraFormRegistro" type="password" autocomplete="new-password" required />
                         <div id="invalidContraRegistro" class="invalid-feedback" data-sb-feedback="name:required">Introduzca una contraseña válida por favor.</div>
                         <div id="invalidContra2Registro" class="invalid-feedback" data-sb-feedback="name:required">La contraseña no coincide.</div>
                     </div>

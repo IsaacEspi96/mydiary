@@ -20,8 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Database: `mydiary`
 --
-CREATE DATABASE IF NOT EXISTS `mydiary` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_es_0900_ai_ci;
-USE `mydiary`;
+CREATE DATABASE IF NOT EXISTS `mydiar` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_es_0900_ai_ci;
+USE `mydiar`;
 
 -- --------------------------------------------------------
 
@@ -452,49 +452,49 @@ ALTER TABLE `destacados`
 -- AUTO_INCREMENT for table `historial`
 --
 ALTER TABLE `historial`
-  MODIFY `idHistorial` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=79;
+  MODIFY `idHistorial` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `juegos`
 --
 ALTER TABLE `juegos`
-  MODIFY `idJuego` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `idJuego` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `libros`
 --
 ALTER TABLE `libros`
-  MODIFY `idLibro` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `idLibro` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `peliculas`
 --
 ALTER TABLE `peliculas`
-  MODIFY `idPelicula` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5326;
+  MODIFY `idPelicula` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `series`
 --
 ALTER TABLE `series`
-  MODIFY `idSerie` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `idSerie` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `seriesepisodios`
 --
 ALTER TABLE `seriesepisodios`
-  MODIFY `idEpisodio` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `idEpisodio` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `seriestemporadas`
 --
 ALTER TABLE `seriestemporadas`
-  MODIFY `idTemporada` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `idTemporada` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `idUsuario` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `idUsuario` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `usuariosxepisodios`

@@ -95,7 +95,7 @@ $tokenCSRF = generarTokenCSRF();
 		</header>
 
 		<footer id="footer">
-			<p class="copyright">&copy; MyDiary. Diseño: Isaac EA</a>.</p>
+			<p class="copyright">&copy; MyDiary. Diseño: Isaac EA.</p>
 		</footer>
 
 	</div>

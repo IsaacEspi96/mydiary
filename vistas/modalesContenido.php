@@ -238,7 +238,7 @@
             </div>
             <div class="modal-body d-flex justify-content-center">
                 <form id="eliminarForm">
-                    <button type="button" class="btn btn-secondary mx-2" data-bs-dismiss="modal" id="botFormEditarCerrar">No</button>
+                    <button type="button" class="btn btn-secondary mx-2" data-bs-dismiss="modal" id="botFormEliminarCerrar">No</button>
                     <button type="submit" class="btn btn-danger mx-2" id="botFormEliminarAceptar">Sí</button>
 
                     <input type="hidden" id="idFormEliminar" name="idFormEliminar">
