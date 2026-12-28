@@ -68,25 +68,6 @@ CREATE TABLE `historial` (
   `fechaHistorial` datetime DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
---
--- Dumping data for table `historial`
---
-
-INSERT INTO `historial` (`idHistorial`, `idUsuario`, `idUsuarioPelicula`, `idUsuarioSerie`, `idUsuarioTemporada`, `idUsuarioEpisodio`, `idUsuarioJuego`, `idUsuarioLibro`, `nombreHistorial`, `accionHistorial`, `fechaHistorial`) VALUES
-(79, 1, 1322, NULL, NULL, NULL, NULL, NULL, 'Rome, Open City', 'añadir', '2026-12-27 18:17:41'),
-(80, 1, NULL, NULL, NULL, NULL, 11, NULL, 'Outer Wilds', 'editarNotas', '2026-12-27 18:19:22'),
-(81, 1, NULL, NULL, NULL, NULL, 6, NULL, 'Red Dead Redemption 2', 'editarNotas', '2026-12-27 18:19:31'),
-(82, 1, NULL, NULL, NULL, NULL, 1, NULL, 'Silver Pines', 'editarNotas', '2026-12-27 18:19:39'),
-(83, 1, NULL, 2, NULL, NULL, NULL, NULL, 'Severance', 'fav', '2026-12-27 18:20:22'),
-(84, 1, NULL, 5, NULL, NULL, NULL, NULL, 'Dark', 'fav', '2026-12-27 18:20:28'),
-(85, 1, NULL, NULL, 6, NULL, NULL, NULL, 'Dark - Season 2', 'fav', '2026-12-27 18:20:43'),
-(86, 1, NULL, NULL, NULL, NULL, 7, NULL, 'Grand Theft Auto V', 'eliminar', '2026-12-27 18:21:19'),
-(87, 1, NULL, NULL, NULL, NULL, 16, NULL, 'Sea of Stars', 'añadir', '2026-12-27 18:22:02'),
-(88, 1, NULL, NULL, NULL, NULL, 10, NULL, 'Kingdom Hearts III', 'desfav', '2026-12-27 18:22:09'),
-(89, 1, NULL, NULL, NULL, NULL, 11, NULL, 'Outer Wilds', 'fav', '2026-12-27 18:22:14'),
-(90, 1, NULL, NULL, NULL, NULL, 15, NULL, 'The Last of Us', 'fav', '2026-12-27 18:22:19'),
-(91, 1, 1322, NULL, NULL, NULL, NULL, NULL, 'Rome, Open City', 'eliminar', '2026-12-27 18:23:20');
-
 -- --------------------------------------------------------
 
 --
