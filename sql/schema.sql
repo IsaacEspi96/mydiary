@@ -35,7 +35,7 @@ CREATE TABLE `destacados` (
   `tipoDestacado` varchar(20) COLLATE utf8mb4_es_0900_ai_ci NOT NULL,
   `posicionDestacado` tinyint NOT NULL,
   `idRegistroDestacado` int NOT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -228,7 +228,7 @@ CREATE TABLE `usuariosxepisodios` (
   `pendienteEpisodio` tinyint(1) NOT NULL DEFAULT '0',
   `fechaEpisodio` date DEFAULT NULL,
   `notasEpisodio` text COLLATE utf8mb4_es_0900_ai_ci
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -247,7 +247,7 @@ CREATE TABLE `usuariosxjuegos` (
   `fechaJuego` date DEFAULT NULL,
   `plataformaJuego` varchar(50) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
   `notasJuego` text COLLATE utf8mb4_es_0900_ai_ci
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -265,7 +265,7 @@ CREATE TABLE `usuariosxlibros` (
   `fechaInicioLibro` date DEFAULT NULL,
   `fechaLibro` date DEFAULT NULL,
   `notasLibro` text COLLATE utf8mb4_es_0900_ai_ci
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -282,7 +282,7 @@ CREATE TABLE `usuariosxpeliculas` (
   `pendientePelicula` tinyint(1) NOT NULL DEFAULT '0',
   `fechaPelicula` date DEFAULT NULL,
   `notasPelicula` text COLLATE utf8mb4_es_0900_ai_ci
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -300,7 +300,7 @@ CREATE TABLE `usuariosxseries` (
   `fechaSerie` date DEFAULT NULL,
   `estadoSerie` varchar(20) COLLATE utf8mb4_es_0900_ai_ci DEFAULT NULL,
   `notasSerie` text COLLATE utf8mb4_es_0900_ai_ci
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -317,7 +317,7 @@ CREATE TABLE `usuariosxtemporadas` (
   `pendienteTemporada` tinyint(1) NOT NULL DEFAULT '0',
   `fechaTemporada` date DEFAULT NULL,
   `notasTemporada` text COLLATE utf8mb4_es_0900_ai_ci
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_es_0900_ai_ci;
 
 --
 -- Indexes for dumped tables
