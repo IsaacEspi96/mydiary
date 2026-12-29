@@ -968,7 +968,7 @@ $(document).ready(function(){
         $('#editarFechaForm').removeClass('d-none');
         $('#botFecha').removeClass('d-none');
         $('#editarModalLabel').text('Editar fecha de '+config.accionFecha);
-        $('#nuevosEditarFecha').html('<div class=" colorJuego d-flex justify-content-center align-items-center py-4">Cargando...</div>');
+        $('#nuevosEditarFecha').html('<div class=" '+config.color+' d-flex justify-content-center align-items-center py-4">Cargando...</div>');
 
         $.ajax({
             method: "POST",
@@ -1544,12 +1544,12 @@ $(document).ready(function(){
                 $.ajax({
                     method: "POST",
                     url: config.controlador,
+                    dataType: "json",
                     data: {
                         [config.idContenido]: respuesta[0][config.idContenido],
                         "orden": 'comprobarContenido'
                     },
                 }).done(function(respuesta){
-                    respuesta=JSON.parse(respuesta);
                     if(respuesta.error){
                         mostrarError(respuesta.error);
                         console.log(respuesta.error_tecnico);

@@ -163,13 +163,13 @@ $(document).ready(function () {
 
   // Funcionalidad de Enter en formularios
   const botonesEnter = {
-    sesionForm: '#botFormSesionConfirmar',
-    registroForm: '#botFormRegistroConfirmar',
-    nombreForm: '#botFormNombreConfirmar'
+    sesionForm: "#botFormSesionConfirmar",
+    registroForm: "#botFormRegistroConfirmar",
+    nombreForm: "#botFormNombreConfirmar",
   };
-  $.each(botonesEnter, function(formulario, boton) {
-    $('#' + formulario).on('keydown', 'input', function(event) {
-      if (event.key == 'Enter') {
+  $.each(botonesEnter, function (formulario, boton) {
+    $("#" + formulario).on("keydown", "input", function (event) {
+      if (event.key == "Enter") {
         event.preventDefault();
         $(boton).click();
       }
