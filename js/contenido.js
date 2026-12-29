@@ -18,7 +18,7 @@ var cargandoDetalles = false;
 var vistaActual = 'caratulas';
 var datosCaratulas = [];
 var listaPendientes = [];
-var paginaCaratulas = 2;
+var paginaCaratulas = 1;
 var caratulasPorPagina = 1;
 const caratulasAncho = 150;
 const caratulasHueco = 10;
@@ -576,7 +576,7 @@ $(document).ready(function(){
         ){
 
             console.error(
-                'Error cargando temporada:',
+                'Error cargando episodio:',
                 textStatus,
                 errorThrown
             );
@@ -799,7 +799,7 @@ $(document).ready(function(){
         ){
 
             console.error(
-                'Error cargando temporada:',
+                'Error cargando episodio:',
                 textStatus,
                 errorThrown
             );

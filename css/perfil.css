@@ -133,16 +133,6 @@
   color: #f4b942 !important;
   cursor: text;
 }
-#modalPerfil .perfilNombreBoton i {
-  flex-shrink: 0;
-  font-size: 14px;
-  opacity: 0.4;
-  transition: opacity 0.2s ease-in-out;
-}
-#modalPerfil .perfilNombreBoton:hover i,
-#modalPerfil .perfilNombreBoton:focus-visible i {
-  opacity: 1;
-}
 #modalPerfil .perfilNombreInput {
   display: block;
   width: 100%;

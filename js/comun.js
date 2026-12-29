@@ -252,7 +252,7 @@ $(document).ready(function () {
     });
   });
 
-  // Al cerrar el perfil se cancela la edición del nombre que hubiera empezada
+  // Al cerrar el perfil se cancela la edición del nombre que hubiera empezado
   $("#modalPerfil").on("hidden.bs.modal", function () {
     $("#inputNombrePerfil").remove();
     $("#editarNombrePerfil").removeClass("d-none");

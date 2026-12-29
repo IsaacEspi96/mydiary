@@ -52,10 +52,6 @@ function crearTabla(lista, texto) {
       headerHozAlign: "center",
       hozAlign: "center",
     },
-    headerElement:
-      '<div class="text-center py-3 bg-primary text-white"><h2 class="m-0">' +
-      texto +
-      "</h2></div>",
     columns: config.columns,
   });
 
@@ -141,29 +137,6 @@ function celdaNombre(cell) {
     return codigo;
   }
 } // Fin celdaNombre()
-
-function celdaDosFechas(cell) {
-  let datos = cell.getRow().getData();
-
-  const fechaInicio = datos[config.fechaInicio];
-  const fechaFin = datos[config.fecha];
-
-  let html = "";
-
-  if (fechaInicio) {
-    html += cambiarFecha(fechaInicio);
-  }
-
-  if (fechaFin) {
-    if (fechaInicio) {
-      html += "<br>";
-    }
-
-    html += cambiarFecha(fechaFin);
-  }
-
-  return html;
-} // Fin celdaDosFechas()
 
 function celdaIconos(cell) {
   const datos = cell.getRow().getData();
@@ -251,7 +224,7 @@ function tablaGeneral() {
       console.log("Error:", errorThrown);
       console.log("Respuesta del servidor:", jqXHR.responseText);
     }); // Fin ajax
-} // Fin TablaGeneral()
+} // Fin tablaGeneral()
 
 function tablaEstrellas(i) {
   $.ajax({
@@ -282,7 +255,7 @@ function tablaEstrellas(i) {
       );
     } // Fin else
   }); // Fin ajax
-} // Fin tablaPelicula()
+} // Fin tablaEstrellas()
 
 function tablaFavoritas() {
   $.ajax({
@@ -395,7 +368,7 @@ function tablaPendientes() {
       }
       tablaActual = "pendientes";
       listaPendientes = respuesta;
-      tarjetas = crearTablaPendientes(respuesta);
+      const tarjetas = crearTablaPendientes(respuesta);
       $("#tablas").html(tarjetas);
 
       // Mostramos la vista elegida: la lista de nombres de siempre o las carátulas
@@ -406,7 +379,6 @@ function tablaPendientes() {
 
 // VISTA DE CARÁTULAS
 
-// Pantalla estrecha (la misma anchura en la que Bootstrap apila las columnas): en ella solo hay carátulas
 function esMovil() {
   return window.matchMedia("(max-width: 767.98px)").matches;
 } // Fin esMovil()
@@ -825,7 +797,6 @@ function resultadosApi(respuesta) {
   return html;
 } // Fin resultadosApi()
 
-// Obtener los detalles del contenido desde idUsuarioContenido
 function obtenerDetalles(id) {
   return $.ajax({
     method: "POST",
@@ -865,66 +836,6 @@ function obtenerDetalles(id) {
       mostrarError(error);
     });
 } // Fin obtenerDetalles()
-
-// Obtener los detalles de la Api desde idUsuarioContenido
-function obtenerDetalles2(id) {
-  // Ajax para obtener idPelicula desde idUsuarioContenido
-  return $.ajax({
-    method: "POST",
-    url: config.controlador,
-    dataType: "json",
-    data: {
-      [config.idUsuarioContenido]: id,
-      orden: "comprobar",
-    },
-  })
-    .then(function (respuesta) {
-      if (respuesta.error) {
-        throw respuesta.error;
-      }
-
-      let idContenido = respuesta[0][config.idContenido];
-
-      // Ajax para obtener idApi desde idPelicula
-      return $.ajax({
-        method: "POST",
-        url: config.controlador,
-        dataType: "json",
-        data: {
-          [config.idContenido]: idContenido,
-          orden: "comprobarContenido",
-        },
-      });
-    })
-    .then(function (respuesta) {
-      if (respuesta.error) {
-        throw respuesta.error;
-      }
-
-      let idApi = respuesta[0].idApi;
-
-      // Ajax para recoger los detalles desde idApi
-      return $.ajax({
-        method: "POST",
-        url: config.controlador,
-        dataType: "json",
-        data: {
-          idApi: idApi,
-          orden: "detallesApi",
-        },
-      });
-    })
-    .then(function (respuesta) {
-      if (respuesta.error) {
-        throw respuesta.error;
-      }
-      contenidoSeleccionado = respuesta;
-      return respuesta;
-    })
-    .catch(function (error) {
-      mostrarError(error);
-    });
-} // Fin obtenerDetalles2()
 
 // MODALES
 
@@ -1062,10 +973,6 @@ function mostrarDetalles(contenido, detalles, campoPoster = null) {
       }
 
       let claseColumna = "col-6 mb-3";
-
-      if (detalle.campo === "companiaPelicula") {
-        claseColumna = "col-12 mb-3";
-      }
 
       htmlAbajo += `
                 <div class="${claseColumna}">
@@ -1348,7 +1255,7 @@ function mostrarFormAgregar(form) {
   html += "</div>";
 
   return html;
-} // Fin mostrarForm()
+} // Fin mostrarFormAgregar()
 
 function mostrarFormFecha() {
   let html = '<div class="row g-3">';
@@ -1480,7 +1387,7 @@ function textoHistorial(accion) {
       return "Cambiaste la valoración de ";
 
     case "editarFecha":
-      return "Cambiaste la fecha de visualizacion de ";
+      return "Cambiaste la fecha de visualización de ";
 
     case "editarNotas":
       return "Cambiaste las notas de ";
@@ -1653,7 +1560,7 @@ function transformarRating(n) {
   let estrellas = "";
 
   if (Number.isInteger(n)) {
-    for (i = 1; i < n + 1; i++) {
+    for (let i = 1; i < n + 1; i++) {
       estrellas +=
         '<i data-valor="' +
         i +
@@ -1661,7 +1568,7 @@ function transformarRating(n) {
         i +
         '" class="estrella bi bi-star-fill"></i>';
     }
-    for (i = 1; i < 6 - n; i++) {
+    for (let i = 1; i < 6 - n; i++) {
       estrellas +=
         '<i data-valor="' +
         (n + i) +
@@ -1670,7 +1577,7 @@ function transformarRating(n) {
         '"class="estrella bi bi-star mx-1"></i>';
     }
   } else {
-    for (i = 1; i < n; i++) {
+    for (let i = 1; i < n; i++) {
       estrellas +=
         '<i data-valor="' +
         i +
@@ -1686,7 +1593,7 @@ function transformarRating(n) {
       Math.ceil(n) +
       '"class="estrella bi bi-star-half mx-1"></i>';
 
-    for (i = 1; i < 5 - n; i++) {
+    for (let i = 1; i < 5 - n; i++) {
       estrellas +=
         '<i data-valor="' +
         (Math.ceil(n) + i) +
